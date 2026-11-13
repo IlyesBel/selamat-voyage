@@ -1,9 +1,106 @@
 {
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "framework": "vite",
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/excursion/jetski",
+      "destination": "/asie/malaisie/langkawi/jetski/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/jetski/",
+      "destination": "/asie/malaisie/langkawi/jetski/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/bbq-cruise",
+      "destination": "/asie/malaisie/langkawi/bbq-cruise/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/bbq-cruise/",
+      "destination": "/asie/malaisie/langkawi/bbq-cruise/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/mangrove-tour",
+      "destination": "/asie/malaisie/langkawi/mangrove-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/mangrove-tour/",
+      "destination": "/asie/malaisie/langkawi/mangrove-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/skycab",
+      "destination": "/asie/malaisie/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/skycab/",
+      "destination": "/asie/malaisie/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/snorkeling-tioman",
+      "destination": "/asie/malaisie/tioman/snorkeling-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/snorkeling-tioman/",
+      "destination": "/asie/malaisie/tioman/snorkeling-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/via-ferrata",
+      "destination": "/asie/malaisie/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/via-ferrata/",
+      "destination": "/asie/malaisie/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/semporna",
+      "destination": "/asie/malaisie/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/semporna/",
+      "destination": "/asie/malaisie/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/kinabatangan",
+      "destination": "/asie/malaisie/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/kinabatangan/",
+      "destination": "/asie/malaisie/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/cameron-highlands",
+      "destination": "/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/cameron-highlands/",
+      "destination": "/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/elephant-sanctuary",
+      "destination": "/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "permanent": true
+    },
+    {
+      "source": "/excursion/elephant-sanctuary/",
+      "destination": "/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "permanent": true
+    }
+  ],
+  "framework": null
 }

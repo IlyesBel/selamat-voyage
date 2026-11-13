@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /planifier/
+
+Sitemap: https://selamatvoyage.com/sitemap.xml
