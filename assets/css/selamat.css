@@ -154,3 +154,9 @@ body:has(.subnav) .quiz { scroll-margin-top: 72px; }
 .ee-contact__field em { font-style: normal; font-weight: 400; color: var(--on-surface-variant); }
 .ee-contact__field input { height: 48px; padding: 0 14px; border: 1px solid var(--outline); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; font-weight: 400; }
 .ee-contact__field input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+
+/* Cartes du carrousel « expériences » : liens vers les fiches excursions */
+a.exp-card { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+a.exp-card img { transition: filter .25s; }
+a.exp-card:hover img, a.exp-card:focus-visible img { filter: brightness(1.08); }
+a.exp-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 12px; }

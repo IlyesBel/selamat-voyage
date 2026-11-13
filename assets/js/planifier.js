@@ -116,7 +116,7 @@
       var h = head("Où souhaitez-vous partir ?", "Vous pouvez choisir plusieurs pays.", false) + '<div class="ee-options">';
       ["malaisie", "vietnam", "thailande", "combine"].forEach(function (k, n) {
         var c = COUNTRIES[k];
-        h += photoOpt("dest", k, c.name, n === 0 ? "Notre spécialité : nous y vivons depuis 4 ans" : c.sub, c.thumb, S.dest.indexOf(k) > -1, n === 0);
+        h += photoOpt("dest", k, c.name, n === 0 ? "Notre spécialité : nous y vivons depuis 4 ans" : c.sub, c.thumb, S.dest.indexOf(k) > -1, false);
       });
       return h + "</div>";
     },
@@ -181,7 +181,7 @@
       var rows = recap().map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
       return '<div class="ee-done"><svg class="ee-done__icon" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 49l12 12 25-26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '<h2 class="ee-done__title">Votre demande d\'itinéraire est prête</h2>' +
-        '<p class="ee-done__text">Laissez-nous votre numéro WhatsApp : nous vous répondons en français avec un itinéraire sur-mesure, gratuit et sans engagement.</p>' +
+        '<p class="ee-done__text">Laissez-nous votre numéro WhatsApp : nous vous répondons en français avec un itinéraire sur-mesure et gratuit.</p>' +
         '<div class="ee-contact"><label class="ee-contact__field"><span>Votre numéro WhatsApp</span>' +
         '<input id="ee-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" value="' + esc(S.wa) + '" required></label>' +
         '<label class="ee-contact__field"><span>Votre e-mail <em>(facultatif)</em></span>' +

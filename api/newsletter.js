@@ -14,15 +14,8 @@
 const RESEND = "https://api.resend.com";
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,253}\.[a-z]{2,}$/i;
 
-const WELCOME_HTML = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#1d1d1b;max-width:560px">
-<p>Bonjour,</p>
-<p>Merci pour votre inscription à la newsletter de <b>Selamat Voyage</b> !</p>
-<p>Vous recevrez de temps en temps nos meilleures excursions, nos idées d'itinéraires et les conseils de l'équipe,
-en Malaisie, au Vietnam et en Thaïlande.</p>
-<p>Un projet de voyage ? Écrivez-nous sur WhatsApp, nous vous répondons en quelques minutes :
-<a href="https://wa.me/33756893198" style="color:#0e7c86">+33 7 56 89 31 98</a></p>
-<p>À bientôt,<br>L'équipe Selamat Voyage</p>
-</div>`;
+const { welcomeEmail } = require("./_email.js");
+const WELCOME_HTML = welcomeEmail();
 
 async function resend(path, body, key) {
   const r = await fetch(RESEND + path, {
@@ -78,7 +71,7 @@ module.exports = async function handler(req, res) {
     const from = process.env.NEWSLETTER_FROM;
     if (from && !already) {
       const mail = await resend("/emails", {
-        from, to: [email], subject: "Bienvenue chez Selamat Voyage", html: WELCOME_HTML,
+        from, to: [email], subject: "Bienvenue chez Selamat Voyage 🌴", html: WELCOME_HTML,
       }, key);
       if (!mail.ok) console.error("newsletter: e-mail de bienvenue non envoyé", mail.status, mail.data && mail.data.message);
     }
