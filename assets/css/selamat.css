@@ -160,3 +160,33 @@ a.exp-card { display: block; color: inherit; text-decoration: none; cursor: poin
 a.exp-card img { transition: filter .25s; }
 a.exp-card:hover img, a.exp-card:focus-visible img { filter: brightness(1.08); }
 a.exp-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 12px; }
+
+/* Boutons placés dans un texte enrichi (ex. page 404) : pas de soulignement de lien */
+.rich .btn { text-decoration: none; }
+
+/* --- Responsivité (vérification du 13/11/2026) --- */
+/* étiquettes des fiches excursions : un mot composé (« Jet-ski ») ne doit pas se couper sur deux lignes */
+.ttag { white-space: nowrap; }
+/* petits textes portés à 12 px minimum (lisibilité sur mobile) */
+.exp-card__who { font-size: 12px; }
+@media (max-width: 904.98px) { .tile__label { font-size: 12px; } }
+/* newsletter sur petit écran : champ e-mail et bouton l'un sous l'autre, le champ n'est plus tronqué */
+@media (max-width: 599.98px) {
+  .search--newsletter { flex-wrap: wrap; height: auto; padding: 8px; border-radius: 24px; gap: 8px; }
+  .search--newsletter .search__prefix { min-height: 48px; padding-left: 8px; }
+  .search--newsletter .search__input { flex: 1 1 calc(100% - 48px); height: 48px; }
+  .search--newsletter .search__suffix { flex: 1 1 100%; min-height: 0; }
+  .search--newsletter .search__suffix .btn { width: 100%; }
+}
+
+/* Sélecteur de langue (pied de page) : remplace l'ancien bouton « France » */
+.langs { position: relative; }
+.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.langs > summary::-webkit-details-marker { display: none; }
+.langs > summary::after { content: ""; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid currentColor; }
+.langs__globe { font-size: 16px; line-height: 1; }
+.langs__menu { position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 40; display: grid; grid-template-columns: repeat(2, minmax(110px, 1fr));
+  gap: 2px 12px; padding: 12px; background: var(--surface); border: 1px solid var(--outline-variant); border-radius: 12px; box-shadow: var(--shadow-e2); }
+.langs__menu a { padding: 6px 8px; border-radius: 8px; color: var(--on-surface); text-decoration: none; white-space: nowrap; }
+.langs__menu a:hover { background: var(--surface-container); }
+.langs__menu a[aria-current] { color: var(--primary); font-weight: 600; }

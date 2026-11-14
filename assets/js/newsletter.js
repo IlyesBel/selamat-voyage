@@ -1,6 +1,8 @@
 /* Newsletter Selamat Voyage : envoie l'adresse à /api/newsletter (fonction Vercel -> Resend), sans recharger la page. */
 (function () {
   "use strict";
+  var L = window.SV_L || {};
+  function t(x) { return L[x] || x; }
   document.querySelectorAll("form[data-newsletter]").forEach(function (form) {
     var input = form.querySelector('input[type="email"]');
     var btn = form.querySelector('button[type="submit"]');
@@ -19,10 +21,10 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var email = (input.value || "").trim();
-      if (!email || !input.checkValidity()) { say("Merci d'indiquer une adresse e-mail valide.", "error"); input.focus(); return; }
-      if (consent && !consent.checked) { say("Merci de cocher la case pour accepter de recevoir la newsletter.", "error"); consent.focus(); return; }
+      if (!email || !input.checkValidity()) { say(t("Merci d'indiquer une adresse e-mail valide."), "error"); input.focus(); return; }
+      if (consent && !consent.checked) { say(t("Merci de cocher la case pour accepter de recevoir la newsletter."), "error"); consent.focus(); return; }
       btn.disabled = true;
-      if (label) label.textContent = "Envoi…";
+      if (label) label.textContent = t("Envoi…");
       say("", "");
       var hp = form.querySelector('input[name="website"]');
       fetch(form.getAttribute("action"), {
@@ -32,17 +34,17 @@
       }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (data) {
           if (data && data.ok) {
-            say(data.already ? "Vous êtes déjà inscrit(e), merci ! À très vite dans votre boîte mail." :
-              "Merci, c'est fait ! Vous recevrez bientôt nos idées de voyage.", "ok");
+            say(data.already ? t("Vous êtes déjà inscrit(e), merci ! À très vite dans votre boîte mail.") :
+              t("Merci, c'est fait ! Vous recevrez bientôt nos idées de voyage."), "ok");
             form.reset();
             if (consent) consent.checked = false;
           } else if (data && data.error === "email") {
-            say("Cette adresse e-mail ne semble pas valide.", "error");
+            say(t("Cette adresse e-mail ne semble pas valide."), "error");
           } else {
-            say("L'inscription n'a pas fonctionné. Réessayez dans un instant, ou écrivez-nous sur WhatsApp.", "error");
+            say(t("L'inscription n'a pas fonctionné. Réessayez dans un instant, ou écrivez-nous sur WhatsApp."), "error");
           }
         })
-        .catch(function () { say("L'inscription n'a pas fonctionné. Vérifiez votre connexion et réessayez.", "error"); })
+        .catch(function () { say(t("L'inscription n'a pas fonctionné. Vérifiez votre connexion et réessayez."), "error"); })
         .then(function () { btn.disabled = false; if (label) label.textContent = initial; });
     });
   });

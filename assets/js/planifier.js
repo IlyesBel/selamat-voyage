@@ -37,26 +37,30 @@
     return '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + P[name] + "</g></svg>";
   }
   var STAR = '<svg class="ee-opt__star" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#7fd6a4" d="M12 4.5l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5L4.8 9.7l5-.6z"/></svg>';
+  // Textes traduits : les pages en d'autres langues chargent assets/js/i18n/<langue>.js (window.SV_L) ; sinon français.
+  var L = window.SV_L || {};
+  function t(s) { var k = s.trim(), v = L[s] || L[k]; return v ? s.replace(k, v.trim()) : s; }
+  var LANG = (document.documentElement.lang || "fr").slice(0, 2);
   var CHECK = '<span class="ee-check">' + ico("check") + "</span>";
 
   // ---------- données ----------
   var COUNTRIES = {
-    malaisie: { name: "Malaisie", photo: IMG + "malaisie-paysage-w1080.webp", thumb: IMG + "tioman-snorkeling-w500.webp" },
-    vietnam: { name: "Vietnam", photo: IMG + "vietnam/ha-giang-2-w1080.webp", thumb: IMG + "vietnam/ha-giang-2-w500.webp" },
-    thailande: { name: "Thaïlande", photo: TL + "thailand-krabi-maya-bay-1b154-w1080.webp", thumb: TL + "thailand-ang-thong-marine-nationalpark-b46f9-w480.webp" },
-    combine: { name: "Combiné", photo: IMG + "langkawi-croisiere-bbq-2-w1080.webp", thumb: IMG + "langkawi-croisiere-bbq-2-w500.webp", sub: "Malaisie + Thaïlande ou Vietnam" }
+    malaisie: { name: t("Malaisie"), photo: IMG + "malaisie-paysage-w1080.webp", thumb: IMG + "tioman-snorkeling-w500.webp" },
+    vietnam: { name: t("Vietnam"), photo: IMG + "vietnam/ha-giang-2-w1080.webp", thumb: IMG + "vietnam/ha-giang-2-w500.webp" },
+    thailande: { name: t("Thaïlande"), photo: TL + "thailand-krabi-maya-bay-1b154-w1080.webp", thumb: TL + "thailand-ang-thong-marine-nationalpark-b46f9-w480.webp" },
+    combine: { name: t("Combiné"), photo: IMG + "langkawi-croisiere-bbq-2-w1080.webp", thumb: IMG + "langkawi-croisiere-bbq-2-w500.webp", sub: t("Malaisie + Thaïlande ou Vietnam") }
   };
   var HIGHLIGHTS = {
     malaisie: [["Langkawi", IMG + "langkawi-skycab-w500.webp"], ["Tioman", IMG + "tioman-snorkeling-2-w500.webp"],
-               ["Semporna (Bornéo)", IMG + "borneo-semporna-w500.webp"], ["Kinabatangan (Bornéo)", IMG + "borneo-kinabatangan-w500.webp"],
-               ["Cameron Highlands", IMG + "cameron-the-w500.webp"], ["Kuala Lumpur et Kuala Gandah", IMG + "kuala-gandah-elephants-w500.webp"]],
-    vietnam: [["Boucle de Ha Giang", IMG + "vietnam/ha-giang-2-w500.webp"], ["Mui Né", IMG + "vietnam/mui-ne-1-w500.webp"],
-              ["Baie d'Halong", IMG + "vietnam/halong-3-w500.webp"], ["Hội An", IMG + "vietnam/hoi-an-4-w500.webp"]],
+               [t("Semporna (Bornéo)"), IMG + "borneo-semporna-w500.webp"], [t("Kinabatangan (Bornéo)"), IMG + "borneo-kinabatangan-w500.webp"],
+               ["Cameron Highlands", IMG + "cameron-the-w500.webp"], [t("Kuala Lumpur et Kuala Gandah"), IMG + "kuala-gandah-elephants-w500.webp"]],
+    vietnam: [[t("Boucle de Ha Giang"), IMG + "vietnam/ha-giang-2-w500.webp"], ["Mui Né", IMG + "vietnam/mui-ne-1-w500.webp"],
+              [t("Baie d'Halong"), IMG + "vietnam/halong-3-w500.webp"], ["Hội An", IMG + "vietnam/hoi-an-4-w500.webp"]],
     thailande: [["Koh Samui", TL + "thailand-ang-thong-marine-nationalpark-b46f9-w480.webp"], ["Phuket", TL + "tha-phuket-w600.webp"],
                 ["Krabi", TL + "thailand-railay-beach-b5b65-w800.webp"], ["Koh Lipe", TL + "thailand-krabi-koh-phi-phi-ed826-w480.webp"]]
   };
-  var MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-  var MONTHS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."].map(t);
+  var MONTHS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"].map(t);
 
   // ---------- état ----------
   var params = new URLSearchParams(location.search);
@@ -90,7 +94,7 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function destLabel() {
-    if (!S.dest.length) return "Asie du Sud-Est";
+    if (!S.dest.length) return t("Asie du Sud-Est");
     return S.dest.map(function (d) { return COUNTRIES[d].name; }).join(" + ");
   }
   function mainDest() { return S.dest.filter(function (d) { return d !== "combine"; })[0] || (S.dest[0] === "combine" ? "combine" : "malaisie"); }
@@ -105,38 +109,38 @@
       (sub ? '<span class="ee-opt__sub">' + esc(sub) + "</span>" : "") + "</span>" + CHECK + "</button>";
   }
   function head(q, hint, withTitle) {
-    return (withTitle ? '<h2 class="ee__title">Votre voyage – ' + esc(destLabel()) + "</h2>" : "") +
+    return (withTitle ? '<h2 class="ee__title">' + esc(t("Votre voyage – ") + destLabel()) + "</h2>" : "") +
       '<h2 class="ee__q">' + esc(q) + "</h2>" + (hint ? '<p class="ee__hint">' + ico("info") + "<span>" + esc(hint) + "</span></p>" : "");
   }
-  var RECO = '<p class="ee__note ee__note--star">' + STAR.replace('class="ee-opt__star"', 'width="20" height="20"') + "<span>Notre recommandation pour un premier voyage</span></p>";
+  var RECO = '<p class="ee__note ee__note--star">' + STAR.replace('class="ee-opt__star"', 'width="20" height="20"') + "<span>" + t("Notre recommandation pour un premier voyage") + "</span></p>";
 
   // ---------- écrans ----------
   var R = {
     destination: function () {
-      var h = head("Où souhaitez-vous partir ?", "Vous pouvez choisir plusieurs pays.", false) + '<div class="ee-options">';
+      var h = head(t("Où souhaitez-vous partir ?"), t("Vous pouvez choisir plusieurs pays."), false) + '<div class="ee-options">';
       ["malaisie", "vietnam", "thailande", "combine"].forEach(function (k, n) {
         var c = COUNTRIES[k];
-        h += photoOpt("dest", k, c.name, n === 0 ? "Notre spécialité : nous y vivons depuis 4 ans" : c.sub, c.thumb, S.dest.indexOf(k) > -1, false);
+        h += photoOpt("dest", k, c.name, n === 0 ? t("Notre spécialité : nous y vivons depuis 4 ans") : c.sub, c.thumb, S.dest.indexOf(k) > -1, false);
       });
       return h + "</div>";
     },
     travelers: function () {
       function row(key, label, sub, min) {
         return '<div class="ee-counter"><div><span class="ee-counter__label">' + label + '</span><span class="ee-counter__sub">' + sub + "</span></div>" +
-          '<div class="ee-counter__ctrl"><button type="button" class="ee-round" data-count="' + key + '" data-step="-1" aria-label="Retirer : ' + label + '"' + (S[key] <= min ? " disabled" : "") + ">" + ico("minus") + "</button>" +
+          '<div class="ee-counter__ctrl"><button type="button" class="ee-round" data-count="' + key + '" data-step="-1" aria-label="' + t("Retirer : ") + label + '"' + (S[key] <= min ? " disabled" : "") + ">" + ico("minus") + "</button>" +
           '<span class="ee-counter__val" aria-live="polite">' + S[key] + "</span>" +
-          '<button type="button" class="ee-round" data-count="' + key + '" data-step="1" aria-label="Ajouter : ' + label + '"' + (S[key] >= 12 ? " disabled" : "") + ">" + ico("plus") + "</button></div></div>";
+          '<button type="button" class="ee-round" data-count="' + key + '" data-step="1" aria-label="' + t("Ajouter : ") + label + '"' + (S[key] >= 12 ? " disabled" : "") + ">" + ico("plus") + "</button></div></div>";
       }
-      return head("Combien de personnes participeront à ce voyage ?", null, true) +
-        '<div class="ee-counters">' + row("adults", "Adultes", "À partir de 13 ans", 1) + row("children", "Enfants", "2 à 12 ans", 0) + row("babies", "Enfants en bas âge", "Moins de 2 ans", 0) + "</div>";
+      return head(t("Combien de personnes participeront à ce voyage ?"), null, true) +
+        '<div class="ee-counters">' + row("adults", t("Adultes"), t("À partir de 13 ans"), 1) + row("children", t("Enfants"), t("2 à 12 ans"), 0) + row("babies", t("Enfants en bas âge"), t("Moins de 2 ans"), 0) + "</div>";
     },
     dates: function () {
-      var h = head("Quand souhaitez-vous partir ?", null, false) +
-        '<div class="ee-toggle-row"><div class="ee-toggle" role="group" aria-label="Type de dates">' +
-        '<button type="button" data-datemode="flex" aria-pressed="' + (S.dateMode === "flex") + '">' + ico("check") + "Flexible</button>" +
-        '<button type="button" data-datemode="cal" aria-pressed="' + (S.dateMode === "cal") + '">' + ico("check") + "Calendrier</button></div></div>";
+      var h = head(t("Quand souhaitez-vous partir ?"), null, false) +
+        '<div class="ee-toggle-row"><div class="ee-toggle" role="group" aria-label="' + t("Type de dates") + '">' +
+        '<button type="button" data-datemode="flex" aria-pressed="' + (S.dateMode === "flex") + '">' + ico("check") + t("Flexible") + "</button>" +
+        '<button type="button" data-datemode="cal" aria-pressed="' + (S.dateMode === "cal") + '">' + ico("check") + t("Calendrier") + "</button></div></div>";
       if (S.dateMode === "flex") {
-        h += '<p class="ee__note">' + ico("info") + "<span>Maximum 3 mois consécutifs</span></p><div class=\"ee-months\">";
+        h += '<p class="ee__note">' + ico("info") + "<span>" + t("Maximum 3 mois consécutifs") + "</span></p><div class=\"ee-months\">";
         var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + 1);
         for (var n = 0; n < 12; n++) {
           var key = d.getFullYear() + "-" + (d.getMonth() + 1);
@@ -146,62 +150,62 @@
         h += "</div>";
       } else {
         var min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
-        h += '<div class="ee-dates"><label>Départ<input type="date" id="ee-from" min="' + min + '" value="' + S.from + '"></label>' +
-          '<label>Retour<input type="date" id="ee-to" min="' + (S.from || min) + '" value="' + S.to + '"></label></div>';
+        h += '<div class="ee-dates"><label>' + t("Départ") + '<input type="date" id="ee-from" min="' + min + '" value="' + S.from + '"></label>' +
+          '<label>' + t("Retour") + '<input type="date" id="ee-to" min="' + (S.from || min) + '" value="' + S.to + '"></label></div>';
       }
       return h;
     },
     duration: function () {
-      var o = [["3-5", "3 à 5 jours", "Un petit aperçu"], ["6-9", "6 à 9 jours", "Une bonne semaine"], ["10-14", "10 à 14 jours", "Le grand voyage"], ["15+", "15 jours et plus", "L'expédition complète"]];
-      return head("Combien de temps souhaitez-vous partir ?", null, false) + '<div class="ee-options ee-options--2">' +
+      var o = [["3-5", t("3 à 5 jours"), t("Un petit aperçu")], ["6-9", t("6 à 9 jours"), t("Une bonne semaine")], ["10-14", t("10 à 14 jours"), t("Le grand voyage")], ["15+", t("15 jours et plus"), t("L'expédition complète")]];
+      return head(t("Combien de temps souhaitez-vous partir ?"), null, false) + '<div class="ee-options ee-options--2">' +
         o.map(function (x) { return opt("duration", x[0], x[1], x[2], "cal", S.duration === x[0], x[0] === "10-14"); }).join("") + "</div>" + RECO;
     },
     highlights: function () {
       var keys = S.dest.filter(function (d) { return HIGHLIGHTS[d]; });
       if (S.dest.indexOf("combine") > -1 || !keys.length) keys = keys.length ? keys : ["malaisie"];
       if (S.dest.indexOf("combine") > -1 && keys.indexOf("malaisie") < 0) keys.unshift("malaisie");
-      var h = head("Qu'aimeriez-vous voir ?", "Sélectionnez les options de votre choix.", false) +
-        '<button type="button" role="checkbox" class="ee-dunno" data-dunno aria-checked="' + S.dunno + '">' + CHECK + "<span>Je ne sais pas – conseillez-moi</span></button><div class=\"ee-options\">";
+      var h = head(t("Qu'aimeriez-vous voir ?"), t("Sélectionnez les options de votre choix."), false) +
+        '<button type="button" role="checkbox" class="ee-dunno" data-dunno aria-checked="' + S.dunno + '">' + CHECK + "<span>" + t("Je ne sais pas – conseillez-moi") + "</span></button><div class=\"ee-options\">";
       keys.forEach(function (k) {
         HIGHLIGHTS[k].forEach(function (x) { h += photoOpt("hl", x[0], x[0], keys.length > 1 ? COUNTRIES[k].name : null, x[1], S.highlights.indexOf(x[0]) > -1); });
       });
       return h + "</div>";
     },
     budget: function () {
-      var o = [["Petit budget", "L'essentiel, bien choisi", "wallet"], ["Confort", "Le bon équilibre", "sofa"], ["Haut de gamme", "Les plus belles adresses", "gem"]];
-      return head("Quel est votre budget ?", "Vous pourrez modifier ces informations plus tard.", false) + '<div class="ee-options">' +
+      var o = [[t("Petit budget"), t("L'essentiel, bien choisi"), "wallet"], [t("Confort"), t("Le bon équilibre"), "sofa"], [t("Haut de gamme"), t("Les plus belles adresses"), "gem"]];
+      return head(t("Quel est votre budget ?"), t("Vous pourrez modifier ces informations plus tard."), false) + '<div class="ee-options">' +
         o.map(function (x) { return opt("budget", x[0], x[0], x[1], x[2], S.budget === x[0]); }).join("") + "</div>" +
-        '<p class="ee__note">' + ico("info") + "<span>Aucun prix n'est affiché sur le site : nous vous faisons une proposition personnalisée sur WhatsApp.</span></p>";
+        '<p class="ee__note">' + ico("info") + "<span>" + t("Aucun prix n'est affiché sur le site : nous vous faisons une proposition personnalisée sur WhatsApp.") + "</span></p>";
     },
     processing: function () {
-      return '<div class="ee-proc"><p class="ee-proc__label" id="ee-proc-label">Étape 1 sur 3</p><div class="ee-proc__bar"><i id="ee-proc-bar"></i></div>' +
-        '<p class="ee-proc__text" id="ee-proc-text">Analyse de vos envies</p><div class="ee-proc__dots"><i class="is-on"></i><i></i><i></i></div></div>';
+      return '<div class="ee-proc"><p class="ee-proc__label" id="ee-proc-label">' + t("Étape 1 sur 3") + '</p><div class="ee-proc__bar"><i id="ee-proc-bar"></i></div>' +
+        '<p class="ee-proc__text" id="ee-proc-text">' + t("Analyse de vos envies") + '</p><div class="ee-proc__dots"><i class="is-on"></i><i></i><i></i></div></div>';
     },
     done: function () {
       var rows = recap().map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
       return '<div class="ee-done"><svg class="ee-done__icon" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 49l12 12 25-26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '<h2 class="ee-done__title">Votre demande d\'itinéraire est prête</h2>' +
-        '<p class="ee-done__text">Laissez-nous votre numéro WhatsApp : nous vous répondons en français avec un itinéraire sur-mesure et gratuit.</p>' +
-        '<div class="ee-contact"><label class="ee-contact__field"><span>Votre numéro WhatsApp</span>' +
+        '<h2 class="ee-done__title">' + t("Votre demande d'itinéraire est prête") + '</h2>' +
+        '<p class="ee-done__text">' + t("Laissez-nous votre numéro WhatsApp : nous vous répondons en français avec un itinéraire sur‑mesure et gratuit.") + '</p>' +
+        '<div class="ee-contact"><label class="ee-contact__field"><span>' + t("Votre numéro WhatsApp") + '</span>' +
         '<input id="ee-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" value="' + esc(S.wa) + '" required></label>' +
-        '<label class="ee-contact__field"><span>Votre e-mail <em>(facultatif)</em></span>' +
-        '<input id="ee-email" type="email" autocomplete="email" placeholder="vous@exemple.fr" value="' + esc(S.email) + '"></label></div>' +
+        '<label class="ee-contact__field"><span>' + t("Votre e-mail") + ' <em>' + t("(facultatif)") + '</em></span>' +
+        '<input id="ee-email" type="email" autocomplete="email" placeholder="' + t("vous@exemple.fr") + '" value="' + esc(S.email) + '"></label></div>' +
         '<dl class="ee-recap">' + rows + "</dl></div>";
     }
   };
 
   function recap() {
-    var trav = S.adults + " adulte" + (S.adults > 1 ? "s" : "") +
-      (S.children ? ", " + S.children + " enfant" + (S.children > 1 ? "s" : "") : "") +
-      (S.babies ? ", " + S.babies + " bébé" + (S.babies > 1 ? "s" : "") : "");
+    var trav = S.adults + " " + (S.adults > 1 ? t("adultes") : t("adulte")) +
+      (S.children ? ", " + S.children + " " + (S.children > 1 ? t("enfants") : t("enfant")) : "") +
+      (S.babies ? ", " + S.babies + " " + (S.babies > 1 ? t("bébés") : t("bébé")) : "");
     var when;
-    if (S.dateMode === "cal" && S.from) when = "du " + fmt(S.from) + (S.to ? " au " + fmt(S.to) : "");
+    if (S.dateMode === "cal" && S.from) when = t("du ") + fmt(S.from) + (S.to ? t(" au ") + fmt(S.to) : "");
     else if (S.months.length) when = S.months.map(function (k) { var p = k.split("-"); return MONTHS_LONG[p[1] - 1] + " " + p[0]; }).join(", ");
-    else when = "Dates flexibles";
-    var DUR = { "3-5": "3 à 5 jours", "6-9": "6 à 9 jours", "10-14": "10 à 14 jours", "15+": "15 jours et plus" };
-    return [["Destination", destLabel()], ["Voyageurs", trav], ["Quand", when], ["Durée", DUR[S.duration] || "—"],
-            ["Envies", S.dunno && !S.highlights.length ? "Conseillez-moi" : S.highlights.join(", ") || "—"],
-            ["Budget", S.budget || "—"]];
+    else when = t("Dates flexibles");
+    var DUR = { "3-5": t("3 à 5 jours"), "6-9": t("6 à 9 jours"), "10-14": t("10 à 14 jours"), "15+": t("15 jours et plus") };
+    return [[t("Destination"), destLabel()], [t("Voyageurs"), trav], [t("Quand"), when], [t("Durée"), DUR[S.duration] || "—"],
+            [t("Envies"), S.dunno && !S.highlights.length ? t("Conseillez-moi") : S.highlights.join(", ") || "—"],
+            [t("Budget"), S.budget || "—"]];
   }
   function fmt(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
 
@@ -231,10 +235,10 @@
     var nav = document.getElementById("ee-nav");
     nav.classList.toggle("ee__nav--single", step === "done");
     back.hidden = step === "done";
-    next.querySelector(".btn__label").textContent = step === "done" ? "Recevoir mon itinéraire sur WhatsApp" : "Suivant";
+    next.querySelector(".btn__label").textContent = step === "done" ? t("Recevoir mon itinéraire sur WhatsApp") : t("Suivant");
     var c = COUNTRIES[mainDest()];
     if (photo.getAttribute("src") !== c.photo) photo.src = c.photo;
-    vtitle.textContent = S.dest.length ? "Votre voyage – " + destLabel() : "Votre voyage sur-mesure";
+    vtitle.textContent = S.dest.length ? t("Votre voyage – ") + destLabel() : t("Votre voyage sur‑mesure");
     if (step === "processing") runProcessing();
     var first = body.querySelector("button, input");
     if (render.focus && first) first.focus({ preventScroll: true });
@@ -242,10 +246,10 @@
   }
 
   function runProcessing() {
-    var texts = ["Analyse de vos envies", "Choix des étapes et des excursions", "Préparation de votre itinéraire"];
+    var texts = [t("Analyse de vos envies"), t("Choix des étapes et des excursions"), t("Préparation de votre itinéraire")];
     var n = 0;
     function tick() {
-      document.getElementById("ee-proc-label").textContent = "Étape " + (n + 1) + " sur 3";
+      document.getElementById("ee-proc-label").textContent = t("Étape ") + (n + 1) + t(" sur 3");
       document.getElementById("ee-proc-text").textContent = texts[n];
       var dots = body.querySelectorAll(".ee-proc__dots i");
       dots.forEach(function (d, k) { d.classList.toggle("is-on", k === n); });
@@ -275,9 +279,10 @@
     } catch (err) { /* ancien navigateur : WhatsApp s'ouvre quand même */ }
     // Mesure d'audience (analytics.js) : seulement les choix du questionnaire, jamais le numéro ni l'e-mail.
     if (window.posthog && window.posthog.capture) window.posthog.capture("quiz_completed", { answers: answers, with_email: !!S.email.trim() });
-    var lines = ["Bonjour Selamat Voyage ! Voici ma demande d'itinéraire sur-mesure :", ""];
+    // message WhatsApp : en français sur le site français, en anglais ailleurs (l'équipe répond en anglais)
+    var lines = [LANG === "fr" ? "Bonjour Selamat Voyage ! Voici ma demande d'itinéraire sur-mesure :" : "Hello Selamat Voyage! Here is my custom itinerary request:", ""];
     recap().forEach(function (r) { lines.push("• " + r[0] + " : " + r[1]); });
-    lines.push("", "Merci !");
+    lines.push("", LANG === "fr" ? "Merci !" : "Thank you!");
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
   }
 
@@ -351,7 +356,7 @@
   // avec le pays du lien coché (?dest=…).
   if (host) {
     document.addEventListener("click", function (e) {
-      var a = e.target.closest('a[href^="/planifier/"]');
+      var a = e.target.closest('a[href*="/planifier/"]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
       e.preventDefault();
       var q = new URL(a.href, location.href).searchParams;
