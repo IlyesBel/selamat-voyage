@@ -356,7 +356,7 @@
   // avec le pays du lien coché (?dest=…).
   if (host) {
     document.addEventListener("click", function (e) {
-      var a = e.target.closest('a[href*="/planifier/"]');
+      var a = e.target.closest('a[href*="' + (window.SV_PLAN || "/planifier/") + '"]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
       e.preventDefault();
       var q = new URL(a.href, location.href).searchParams;

@@ -1,9 +1,9 @@
 // Inscription à la newsletter Selamat Voyage (fonction serveur Vercel : POST /api/newsletter).
 //
-// Le formulaire de l'accueil envoie { email, consent, website } en JSON. La fonction :
+// Le formulaire de l'accueil envoie { email, consent, website, lang } en JSON (lang = langue de la page). La fonction :
 //   1. vérifie l'adresse, le consentement et le champ piège anti-robots (« website » doit rester vide) ;
 //   2. ajoute l'adresse aux contacts Resend (POST /contacts ; Resend n'utilise plus d'« audiences » depuis fin 2025) ;
-//   3. envoie un e-mail de bienvenue si NEWSLETTER_FROM est défini.
+//   3. envoie un e-mail de bienvenue dans la langue de la page si NEWSLETTER_FROM est défini.
 //
 // Variables d'environnement à définir dans Vercel (Settings > Environment Variables), jamais dans le code :
 //   RESEND_API_KEY      clé API Resend (re_...)
@@ -14,8 +14,7 @@
 const RESEND = "https://api.resend.com";
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,253}\.[a-z]{2,}$/i;
 
-const { welcomeEmail } = require("./_email.js");
-const WELCOME_HTML = welcomeEmail();
+const { welcomeEmail, welcomeSubject } = require("./_email.js");
 
 async function resend(path, body, key) {
   const r = await fetch(RESEND + path, {
@@ -71,7 +70,7 @@ module.exports = async function handler(req, res) {
     const from = process.env.NEWSLETTER_FROM;
     if (from && !already) {
       const mail = await resend("/emails", {
-        from, to: [email], subject: "Bienvenue chez Selamat Voyage 🌴", html: WELCOME_HTML,
+        from, to: [email], subject: welcomeSubject(body.lang), html: welcomeEmail(body.lang),
       }, key);
       if (!mail.ok) console.error("newsletter: e-mail de bienvenue non envoyé", mail.status, mail.data && mail.data.message);
     }

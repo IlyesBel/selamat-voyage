@@ -30,7 +30,7 @@
       fetch(form.getAttribute("action"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, consent: !!(consent && consent.checked), website: hp ? hp.value : "" })
+        body: JSON.stringify({ email: email, consent: !!(consent && consent.checked), website: hp ? hp.value : "", lang: document.documentElement.lang || "fr" })
       }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (data) {
           if (data && data.ok) {

@@ -100,6 +100,3801 @@
       "source": "/excursion/elephant-sanctuary/",
       "destination": "/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
       "permanent": true
+    },
+    {
+      "source": "/en/activites/aventure/",
+      "destination": "/en/activities/adventure/",
+      "permanent": true
+    },
+    {
+      "source": "/es/activites/aventure/",
+      "destination": "/es/actividades/aventura/",
+      "permanent": true
+    },
+    {
+      "source": "/de/activites/aventure/",
+      "destination": "/de/aktivitaeten/abenteuer/",
+      "permanent": true
+    },
+    {
+      "source": "/it/activites/aventure/",
+      "destination": "/it/attivita/avventura/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/activites/aventure/",
+      "destination": "/nl/activiteiten/avontuur/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/activites/aventure/",
+      "destination": "/pt/atividades/aventura/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/activites/aventure/",
+      "destination": "/pl/atrakcje/przygoda/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/activites/aventure/",
+      "destination": "/sv/aktiviteter/aventyr/",
+      "permanent": true
+    },
+    {
+      "source": "/da/activites/aventure/",
+      "destination": "/da/aktiviteter/eventyr/",
+      "permanent": true
+    },
+    {
+      "source": "/no/activites/aventure/",
+      "destination": "/no/aktiviteter/eventyr/",
+      "permanent": true
+    },
+    {
+      "source": "/en/activites/bateau/",
+      "destination": "/en/activities/boat/",
+      "permanent": true
+    },
+    {
+      "source": "/es/activites/bateau/",
+      "destination": "/es/actividades/barco/",
+      "permanent": true
+    },
+    {
+      "source": "/de/activites/bateau/",
+      "destination": "/de/aktivitaeten/boot/",
+      "permanent": true
+    },
+    {
+      "source": "/it/activites/bateau/",
+      "destination": "/it/attivita/barca/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/activites/bateau/",
+      "destination": "/nl/activiteiten/boot/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/activites/bateau/",
+      "destination": "/pt/atividades/barco/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/activites/bateau/",
+      "destination": "/pl/atrakcje/lodz/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/activites/bateau/",
+      "destination": "/sv/aktiviteter/bat/",
+      "permanent": true
+    },
+    {
+      "source": "/da/activites/bateau/",
+      "destination": "/da/aktiviteter/bad/",
+      "permanent": true
+    },
+    {
+      "source": "/no/activites/bateau/",
+      "destination": "/no/aktiviteter/bat/",
+      "permanent": true
+    },
+    {
+      "source": "/en/activites/culture/",
+      "destination": "/en/activities/culture/",
+      "permanent": true
+    },
+    {
+      "source": "/es/activites/culture/",
+      "destination": "/es/actividades/cultura/",
+      "permanent": true
+    },
+    {
+      "source": "/de/activites/culture/",
+      "destination": "/de/aktivitaeten/kultur/",
+      "permanent": true
+    },
+    {
+      "source": "/it/activites/culture/",
+      "destination": "/it/attivita/cultura/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/activites/culture/",
+      "destination": "/nl/activiteiten/cultuur/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/activites/culture/",
+      "destination": "/pt/atividades/cultura/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/activites/culture/",
+      "destination": "/pl/atrakcje/kultura/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/activites/culture/",
+      "destination": "/sv/aktiviteter/kultur/",
+      "permanent": true
+    },
+    {
+      "source": "/da/activites/culture/",
+      "destination": "/da/aktiviteter/kultur/",
+      "permanent": true
+    },
+    {
+      "source": "/no/activites/culture/",
+      "destination": "/no/aktiviteter/kultur/",
+      "permanent": true
+    },
+    {
+      "source": "/en/activites/",
+      "destination": "/en/activities/",
+      "permanent": true
+    },
+    {
+      "source": "/es/activites/",
+      "destination": "/es/actividades/",
+      "permanent": true
+    },
+    {
+      "source": "/de/activites/",
+      "destination": "/de/aktivitaeten/",
+      "permanent": true
+    },
+    {
+      "source": "/it/activites/",
+      "destination": "/it/attivita/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/activites/",
+      "destination": "/nl/activiteiten/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/activites/",
+      "destination": "/pt/atividades/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/activites/",
+      "destination": "/pl/atrakcje/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/activites/",
+      "destination": "/sv/aktiviteter/",
+      "permanent": true
+    },
+    {
+      "source": "/da/activites/",
+      "destination": "/da/aktiviteter/",
+      "permanent": true
+    },
+    {
+      "source": "/no/activites/",
+      "destination": "/no/aktiviteter/",
+      "permanent": true
+    },
+    {
+      "source": "/en/activites/nature/",
+      "destination": "/en/activities/nature/",
+      "permanent": true
+    },
+    {
+      "source": "/es/activites/nature/",
+      "destination": "/es/actividades/naturaleza/",
+      "permanent": true
+    },
+    {
+      "source": "/de/activites/nature/",
+      "destination": "/de/aktivitaeten/natur/",
+      "permanent": true
+    },
+    {
+      "source": "/it/activites/nature/",
+      "destination": "/it/attivita/natura/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/activites/nature/",
+      "destination": "/nl/activiteiten/natuur/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/activites/nature/",
+      "destination": "/pt/atividades/natureza/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/activites/nature/",
+      "destination": "/pl/atrakcje/przyroda/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/activites/nature/",
+      "destination": "/sv/aktiviteter/natur/",
+      "permanent": true
+    },
+    {
+      "source": "/da/activites/nature/",
+      "destination": "/da/aktiviteter/natur/",
+      "permanent": true
+    },
+    {
+      "source": "/no/activites/nature/",
+      "destination": "/no/aktiviteter/natur/",
+      "permanent": true
+    },
+    {
+      "source": "/en/activites/plongee/",
+      "destination": "/en/activities/diving/",
+      "permanent": true
+    },
+    {
+      "source": "/es/activites/plongee/",
+      "destination": "/es/actividades/buceo/",
+      "permanent": true
+    },
+    {
+      "source": "/de/activites/plongee/",
+      "destination": "/de/aktivitaeten/tauchen/",
+      "permanent": true
+    },
+    {
+      "source": "/it/activites/plongee/",
+      "destination": "/it/attivita/immersioni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/activites/plongee/",
+      "destination": "/nl/activiteiten/duiken/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/activites/plongee/",
+      "destination": "/pt/atividades/mergulho/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/activites/plongee/",
+      "destination": "/pl/atrakcje/nurkowanie/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/activites/plongee/",
+      "destination": "/sv/aktiviteter/dykning/",
+      "permanent": true
+    },
+    {
+      "source": "/da/activites/plongee/",
+      "destination": "/da/aktiviteter/dykning/",
+      "permanent": true
+    },
+    {
+      "source": "/no/activites/plongee/",
+      "destination": "/no/aktiviteter/dykking/",
+      "permanent": true
+    },
+    {
+      "source": "/en/activites/quad-moto/",
+      "destination": "/en/activities/quad-bike/",
+      "permanent": true
+    },
+    {
+      "source": "/es/activites/quad-moto/",
+      "destination": "/es/actividades/quad-moto/",
+      "permanent": true
+    },
+    {
+      "source": "/de/activites/quad-moto/",
+      "destination": "/de/aktivitaeten/quad-motorrad/",
+      "permanent": true
+    },
+    {
+      "source": "/it/activites/quad-moto/",
+      "destination": "/it/attivita/quad-moto/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/activites/quad-moto/",
+      "destination": "/nl/activiteiten/quad-motor/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/activites/quad-moto/",
+      "destination": "/pt/atividades/moto-quatro/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/activites/quad-moto/",
+      "destination": "/pl/atrakcje/quady-motocykle/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/activites/quad-moto/",
+      "destination": "/sv/aktiviteter/fyrhjuling-motorcykel/",
+      "permanent": true
+    },
+    {
+      "source": "/da/activites/quad-moto/",
+      "destination": "/da/aktiviteter/atv-motorcykel/",
+      "permanent": true
+    },
+    {
+      "source": "/no/activites/quad-moto/",
+      "destination": "/no/aktiviteter/atv-motorsykkel/",
+      "permanent": true
+    },
+    {
+      "source": "/en/activites/randonnee/",
+      "destination": "/en/activities/hiking/",
+      "permanent": true
+    },
+    {
+      "source": "/es/activites/randonnee/",
+      "destination": "/es/actividades/senderismo/",
+      "permanent": true
+    },
+    {
+      "source": "/de/activites/randonnee/",
+      "destination": "/de/aktivitaeten/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/it/activites/randonnee/",
+      "destination": "/it/attivita/trekking/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/activites/randonnee/",
+      "destination": "/nl/activiteiten/wandelen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/activites/randonnee/",
+      "destination": "/pt/atividades/caminhadas/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/activites/randonnee/",
+      "destination": "/pl/atrakcje/wedrowki/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/activites/randonnee/",
+      "destination": "/sv/aktiviteter/vandring/",
+      "permanent": true
+    },
+    {
+      "source": "/da/activites/randonnee/",
+      "destination": "/da/aktiviteter/vandring/",
+      "permanent": true
+    },
+    {
+      "source": "/no/activites/randonnee/",
+      "destination": "/no/aktiviteter/fotturer/",
+      "permanent": true
+    },
+    {
+      "source": "/en/activites/snorkeling/",
+      "destination": "/en/activities/snorkelling/",
+      "permanent": true
+    },
+    {
+      "source": "/es/activites/snorkeling/",
+      "destination": "/es/actividades/esnorquel/",
+      "permanent": true
+    },
+    {
+      "source": "/de/activites/snorkeling/",
+      "destination": "/de/aktivitaeten/schnorcheln/",
+      "permanent": true
+    },
+    {
+      "source": "/it/activites/snorkeling/",
+      "destination": "/it/attivita/snorkeling/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/activites/snorkeling/",
+      "destination": "/nl/activiteiten/snorkelen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/activites/snorkeling/",
+      "destination": "/pt/atividades/snorkeling/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/activites/snorkeling/",
+      "destination": "/pl/atrakcje/snorkeling/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/activites/snorkeling/",
+      "destination": "/sv/aktiviteter/snorkling/",
+      "permanent": true
+    },
+    {
+      "source": "/da/activites/snorkeling/",
+      "destination": "/da/aktiviteter/snorkling/",
+      "permanent": true
+    },
+    {
+      "source": "/no/activites/snorkeling/",
+      "destination": "/no/aktiviteter/snorkling/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/",
+      "destination": "/en/asia/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/",
+      "destination": "/es/asia/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/",
+      "destination": "/de/asien/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/",
+      "destination": "/it/asia/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/",
+      "destination": "/nl/azie/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/",
+      "destination": "/pt/asia/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/",
+      "destination": "/pl/azja/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/",
+      "destination": "/sv/asien/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/",
+      "destination": "/da/asien/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/",
+      "destination": "/no/asia/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/borneo/",
+      "destination": "/en/asia/malaysia/borneo/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/borneo/",
+      "destination": "/es/asia/malasia/borneo/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/borneo/",
+      "destination": "/de/asien/malaysia/borneo/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/borneo/",
+      "destination": "/it/asia/malesia/borneo/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/borneo/",
+      "destination": "/nl/azie/maleisie/borneo/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/borneo/",
+      "destination": "/pt/asia/malasia/borneu/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/borneo/",
+      "destination": "/pl/azja/malezja/borneo/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/borneo/",
+      "destination": "/sv/asien/malaysia/borneo/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/borneo/",
+      "destination": "/da/asien/malaysia/borneo/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/borneo/",
+      "destination": "/no/asia/malaysia/borneo/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/en/asia/malaysia/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/es/asia/malasia/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/de/asien/malaysia/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/it/asia/malesia/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/nl/azie/maleisie/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/pt/asia/malasia/borneu/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/pl/azja/malezja/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/sv/asien/malaysia/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/da/asien/malaysia/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/borneo/kinabatangan/",
+      "destination": "/no/asia/malaysia/borneo/kinabatangan/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/borneo/semporna/",
+      "destination": "/en/asia/malaysia/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/borneo/semporna/",
+      "destination": "/es/asia/malasia/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/borneo/semporna/",
+      "destination": "/de/asien/malaysia/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/borneo/semporna/",
+      "destination": "/it/asia/malesia/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/borneo/semporna/",
+      "destination": "/nl/azie/maleisie/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/borneo/semporna/",
+      "destination": "/pt/asia/malasia/borneu/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/borneo/semporna/",
+      "destination": "/pl/azja/malezja/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/borneo/semporna/",
+      "destination": "/sv/asien/malaysia/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/borneo/semporna/",
+      "destination": "/da/asien/malaysia/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/borneo/semporna/",
+      "destination": "/no/asia/malaysia/borneo/semporna/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/borneo-8-jours/",
+      "destination": "/en/asia/malaysia/borneo-8-days/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/borneo-8-jours/",
+      "destination": "/es/asia/malasia/borneo-8-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/borneo-8-jours/",
+      "destination": "/de/asien/malaysia/borneo-8-tage/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/borneo-8-jours/",
+      "destination": "/it/asia/malesia/borneo-8-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/borneo-8-jours/",
+      "destination": "/nl/azie/maleisie/borneo-8-dagen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/borneo-8-jours/",
+      "destination": "/pt/asia/malasia/borneu-8-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/borneo-8-jours/",
+      "destination": "/pl/azja/malezja/borneo-8-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/borneo-8-jours/",
+      "destination": "/sv/asien/malaysia/borneo-8-dagar/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/borneo-8-jours/",
+      "destination": "/da/asien/malaysia/borneo-8-dage/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/borneo-8-jours/",
+      "destination": "/no/asia/malaysia/borneo-8-dager/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/en/asia/malaysia/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/es/asia/malasia/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/de/asien/malaysia/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/it/asia/malesia/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/nl/azie/maleisie/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/pt/asia/malasia/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/pl/azja/malezja/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/sv/asien/malaysia/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/da/asien/malaysia/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/cameron-highlands/cameron-highlands/",
+      "destination": "/no/asia/malaysia/cameron-highlands/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/cameron-highlands/",
+      "destination": "/en/asia/malaysia/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/cameron-highlands/",
+      "destination": "/es/asia/malasia/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/cameron-highlands/",
+      "destination": "/de/asien/malaysia/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/cameron-highlands/",
+      "destination": "/it/asia/malesia/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/cameron-highlands/",
+      "destination": "/nl/azie/maleisie/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/cameron-highlands/",
+      "destination": "/pt/asia/malasia/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/cameron-highlands/",
+      "destination": "/pl/azja/malezja/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/cameron-highlands/",
+      "destination": "/sv/asien/malaysia/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/cameron-highlands/",
+      "destination": "/da/asien/malaysia/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/cameron-highlands/",
+      "destination": "/no/asia/malaysia/cameron-highlands/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/duree-voyage/",
+      "destination": "/en/asia/malaysia/trip-length/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/duree-voyage/",
+      "destination": "/es/asia/malasia/duracion-viaje/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/duree-voyage/",
+      "destination": "/de/asien/malaysia/reisedauer/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/duree-voyage/",
+      "destination": "/it/asia/malesia/durata-viaggio/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/duree-voyage/",
+      "destination": "/nl/azie/maleisie/reisduur/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/duree-voyage/",
+      "destination": "/pt/asia/malasia/duracao-viagem/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/duree-voyage/",
+      "destination": "/pl/azja/malezja/dlugosc-podrozy/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/duree-voyage/",
+      "destination": "/sv/asien/malaysia/resans-langd/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/duree-voyage/",
+      "destination": "/da/asien/malaysia/rejsens-laengde/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/duree-voyage/",
+      "destination": "/no/asia/malaysia/reisens-lengde/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/famille-7-jours/",
+      "destination": "/en/asia/malaysia/family-7-days/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/famille-7-jours/",
+      "destination": "/es/asia/malasia/familia-7-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/famille-7-jours/",
+      "destination": "/de/asien/malaysia/familie-7-tage/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/famille-7-jours/",
+      "destination": "/it/asia/malesia/famiglia-7-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/famille-7-jours/",
+      "destination": "/nl/azie/maleisie/gezin-7-dagen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/famille-7-jours/",
+      "destination": "/pt/asia/malasia/familia-7-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/famille-7-jours/",
+      "destination": "/pl/azja/malezja/rodzina-7-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/famille-7-jours/",
+      "destination": "/sv/asien/malaysia/familj-7-dagar/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/famille-7-jours/",
+      "destination": "/da/asien/malaysia/familie-7-dage/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/famille-7-jours/",
+      "destination": "/no/asia/malaysia/familie-7-dager/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/en/asia/malaysia/malaysia-grand-tour-14-days/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/es/asia/malasia/gran-tour-malasia-14-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/de/asien/malaysia/malaysia-rundreise-14-tage/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/it/asia/malesia/grand-tour-malesia-14-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/nl/azie/maleisie/grote-rondreis-maleisie-14-dagen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/pt/asia/malasia/grande-volta-malasia-14-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/pl/azja/malezja/wielka-podroz-malezja-14-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/sv/asien/malaysia/stora-rundresan-malaysia-14-dagar/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/da/asien/malaysia/stor-rundrejse-malaysia-14-dage/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/grand-tour-malaisie-14-jours/",
+      "destination": "/no/asia/malaysia/stor-rundreise-malaysia-14-dager/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/",
+      "destination": "/en/asia/malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/",
+      "destination": "/es/asia/malasia/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/",
+      "destination": "/de/asien/malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/",
+      "destination": "/it/asia/malesia/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/",
+      "destination": "/nl/azie/maleisie/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/",
+      "destination": "/pt/asia/malasia/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/",
+      "destination": "/pl/azja/malezja/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/",
+      "destination": "/sv/asien/malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/",
+      "destination": "/da/asien/malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/",
+      "destination": "/no/asia/malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/en/asia/malaysia/kuala-lumpur/elephant-sanctuary/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/es/asia/malasia/kuala-lumpur/santuario-elefantes/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/de/asien/malaysia/kuala-lumpur/elefanten-schutzgebiet/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/it/asia/malesia/kuala-lumpur/santuario-elefanti/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/nl/azie/maleisie/kuala-lumpur/olifantenopvang/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/pt/asia/malasia/kuala-lumpur/santuario-elefantes/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/pl/azja/malezja/kuala-lumpur/sanktuarium-sloni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/sv/asien/malaysia/kuala-lumpur/elefantreservat/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/da/asien/malaysia/kuala-lumpur/elefantreservat/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/kuala-lumpur/elephant-sanctuary/",
+      "destination": "/no/asia/malaysia/kuala-lumpur/elefantreservat/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/kuala-lumpur/",
+      "destination": "/en/asia/malaysia/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/kuala-lumpur/",
+      "destination": "/es/asia/malasia/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/kuala-lumpur/",
+      "destination": "/de/asien/malaysia/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/kuala-lumpur/",
+      "destination": "/it/asia/malesia/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/kuala-lumpur/",
+      "destination": "/nl/azie/maleisie/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/kuala-lumpur/",
+      "destination": "/pt/asia/malasia/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/kuala-lumpur/",
+      "destination": "/pl/azja/malezja/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/kuala-lumpur/",
+      "destination": "/sv/asien/malaysia/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/kuala-lumpur/",
+      "destination": "/da/asien/malaysia/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/kuala-lumpur/",
+      "destination": "/no/asia/malaysia/kuala-lumpur/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/en/asia/malaysia/langkawi/bbq-cruise/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/es/asia/malasia/langkawi/crucero-barbacoa/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/de/asien/malaysia/langkawi/bbq-kreuzfahrt/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/it/asia/malesia/langkawi/crociera-barbecue/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/nl/azie/maleisie/langkawi/bbq-cruise/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/pt/asia/malasia/langkawi/cruzeiro-churrasco/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/pl/azja/malezja/langkawi/rejs-z-grillem/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/sv/asien/malaysia/langkawi/bbq-kryssning/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/da/asien/malaysia/langkawi/bbq-krydstogt/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/langkawi/bbq-cruise/",
+      "destination": "/no/asia/malaysia/langkawi/bbq-cruise/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/langkawi/",
+      "destination": "/en/asia/malaysia/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/langkawi/",
+      "destination": "/es/asia/malasia/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/langkawi/",
+      "destination": "/de/asien/malaysia/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/langkawi/",
+      "destination": "/it/asia/malesia/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/langkawi/",
+      "destination": "/nl/azie/maleisie/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/langkawi/",
+      "destination": "/pt/asia/malasia/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/langkawi/",
+      "destination": "/pl/azja/malezja/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/langkawi/",
+      "destination": "/sv/asien/malaysia/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/langkawi/",
+      "destination": "/da/asien/malaysia/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/langkawi/",
+      "destination": "/no/asia/malaysia/langkawi/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/langkawi/jetski/",
+      "destination": "/en/asia/malaysia/langkawi/jet-ski/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/langkawi/jetski/",
+      "destination": "/es/asia/malasia/langkawi/moto-de-agua/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/langkawi/jetski/",
+      "destination": "/de/asien/malaysia/langkawi/jetski/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/langkawi/jetski/",
+      "destination": "/it/asia/malesia/langkawi/moto-dacqua/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/langkawi/jetski/",
+      "destination": "/nl/azie/maleisie/langkawi/jetski/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/langkawi/jetski/",
+      "destination": "/pt/asia/malasia/langkawi/mota-de-agua/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/langkawi/jetski/",
+      "destination": "/pl/azja/malezja/langkawi/skuter-wodny/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/langkawi/jetski/",
+      "destination": "/sv/asien/malaysia/langkawi/vattenskoter/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/langkawi/jetski/",
+      "destination": "/da/asien/malaysia/langkawi/jetski/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/langkawi/jetski/",
+      "destination": "/no/asia/malaysia/langkawi/vannscooter/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/en/asia/malaysia/langkawi/mangrove-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/es/asia/malasia/langkawi/tour-manglares/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/de/asien/malaysia/langkawi/mangroven-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/it/asia/malesia/langkawi/tour-mangrovie/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/nl/azie/maleisie/langkawi/mangrovetour/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/pt/asia/malasia/langkawi/passeio-mangais/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/pl/azja/malezja/langkawi/wycieczka-namorzyny/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/sv/asien/malaysia/langkawi/mangrovetur/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/da/asien/malaysia/langkawi/mangrovetur/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/langkawi/mangrove-tour/",
+      "destination": "/no/asia/malaysia/langkawi/mangrovetur/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/langkawi/skycab/",
+      "destination": "/en/asia/malaysia/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/langkawi/skycab/",
+      "destination": "/es/asia/malasia/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/langkawi/skycab/",
+      "destination": "/de/asien/malaysia/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/langkawi/skycab/",
+      "destination": "/it/asia/malesia/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/langkawi/skycab/",
+      "destination": "/nl/azie/maleisie/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/langkawi/skycab/",
+      "destination": "/pt/asia/malasia/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/langkawi/skycab/",
+      "destination": "/pl/azja/malezja/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/langkawi/skycab/",
+      "destination": "/sv/asien/malaysia/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/langkawi/skycab/",
+      "destination": "/da/asien/malaysia/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/langkawi/skycab/",
+      "destination": "/no/asia/malaysia/langkawi/skycab/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/langkawi-6-jours/",
+      "destination": "/en/asia/malaysia/langkawi-6-days/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/langkawi-6-jours/",
+      "destination": "/es/asia/malasia/langkawi-6-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/langkawi-6-jours/",
+      "destination": "/de/asien/malaysia/langkawi-6-tage/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/langkawi-6-jours/",
+      "destination": "/it/asia/malesia/langkawi-6-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/langkawi-6-jours/",
+      "destination": "/nl/azie/maleisie/langkawi-6-dagen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/langkawi-6-jours/",
+      "destination": "/pt/asia/malasia/langkawi-6-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/langkawi-6-jours/",
+      "destination": "/pl/azja/malezja/langkawi-6-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/langkawi-6-jours/",
+      "destination": "/sv/asien/malaysia/langkawi-6-dagar/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/langkawi-6-jours/",
+      "destination": "/da/asien/malaysia/langkawi-6-dage/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/langkawi-6-jours/",
+      "destination": "/no/asia/malaysia/langkawi-6-dager/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/preparer-son-voyage/",
+      "destination": "/en/asia/malaysia/preparing-your-trip/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/preparer-son-voyage/",
+      "destination": "/es/asia/malasia/preparar-viaje/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/preparer-son-voyage/",
+      "destination": "/de/asien/malaysia/reise-vorbereiten/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/preparer-son-voyage/",
+      "destination": "/it/asia/malesia/preparare-viaggio/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/preparer-son-voyage/",
+      "destination": "/nl/azie/maleisie/reis-voorbereiden/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/preparer-son-voyage/",
+      "destination": "/pt/asia/malasia/preparar-viagem/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/preparer-son-voyage/",
+      "destination": "/pl/azja/malezja/przygotowanie-podrozy/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/preparer-son-voyage/",
+      "destination": "/sv/asien/malaysia/forbereda-resan/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/preparer-son-voyage/",
+      "destination": "/da/asien/malaysia/forbered-rejsen/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/preparer-son-voyage/",
+      "destination": "/no/asia/malaysia/forbered-reisen/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/quand-partir/",
+      "destination": "/en/asia/malaysia/when-to-go/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/quand-partir/",
+      "destination": "/es/asia/malasia/cuando-ir/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/quand-partir/",
+      "destination": "/de/asien/malaysia/beste-reisezeit/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/quand-partir/",
+      "destination": "/it/asia/malesia/quando-andare/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/quand-partir/",
+      "destination": "/nl/azie/maleisie/wanneer-gaan/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/quand-partir/",
+      "destination": "/pt/asia/malasia/quando-ir/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/quand-partir/",
+      "destination": "/pl/azja/malezja/kiedy-jechac/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/quand-partir/",
+      "destination": "/sv/asien/malaysia/nar-ska-man-aka/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/quand-partir/",
+      "destination": "/da/asien/malaysia/hvornaar-rejse/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/quand-partir/",
+      "destination": "/no/asia/malaysia/nar-reise/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/tioman/",
+      "destination": "/en/asia/malaysia/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/tioman/",
+      "destination": "/es/asia/malasia/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/tioman/",
+      "destination": "/de/asien/malaysia/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/tioman/",
+      "destination": "/it/asia/malesia/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/tioman/",
+      "destination": "/nl/azie/maleisie/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/tioman/",
+      "destination": "/pt/asia/malasia/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/tioman/",
+      "destination": "/pl/azja/malezja/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/tioman/",
+      "destination": "/sv/asien/malaysia/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/tioman/",
+      "destination": "/da/asien/malaysia/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/tioman/",
+      "destination": "/no/asia/malaysia/tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/en/asia/malaysia/tioman/snorkelling-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/es/asia/malasia/tioman/esnorquel-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/de/asien/malaysia/tioman/schnorcheln-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/it/asia/malesia/tioman/snorkeling-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/nl/azie/maleisie/tioman/snorkelen-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/pt/asia/malasia/tioman/snorkeling-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/pl/azja/malezja/tioman/snorkeling-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/sv/asien/malaysia/tioman/snorkling-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/da/asien/malaysia/tioman/snorkling-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/tioman/snorkeling-tioman/",
+      "destination": "/no/asia/malaysia/tioman/snorkling-tioman/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/en/asia/malaysia/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/es/asia/malasia/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/de/asien/malaysia/tioman/klettersteig/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/it/asia/malesia/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/nl/azie/maleisie/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/pt/asia/malasia/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/pl/azja/malezja/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/sv/asien/malaysia/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/da/asien/malaysia/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/tioman/via-ferrata/",
+      "destination": "/no/asia/malaysia/tioman/via-ferrata/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/malaisie/tioman-5-jours/",
+      "destination": "/en/asia/malaysia/tioman-5-days/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/malaisie/tioman-5-jours/",
+      "destination": "/es/asia/malasia/tioman-5-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/malaisie/tioman-5-jours/",
+      "destination": "/de/asien/malaysia/tioman-5-tage/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/malaisie/tioman-5-jours/",
+      "destination": "/it/asia/malesia/tioman-5-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/malaisie/tioman-5-jours/",
+      "destination": "/nl/azie/maleisie/tioman-5-dagen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/malaisie/tioman-5-jours/",
+      "destination": "/pt/asia/malasia/tioman-5-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/malaisie/tioman-5-jours/",
+      "destination": "/pl/azja/malezja/tioman-5-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/malaisie/tioman-5-jours/",
+      "destination": "/sv/asien/malaysia/tioman-5-dagar/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/malaisie/tioman-5-jours/",
+      "destination": "/da/asien/malaysia/tioman-5-dage/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/malaisie/tioman-5-jours/",
+      "destination": "/no/asia/malaysia/tioman-5-dager/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/bangkok/",
+      "destination": "/en/asia/thailand/bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/bangkok/",
+      "destination": "/es/asia/tailandia/bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/bangkok/",
+      "destination": "/de/asien/thailand/bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/bangkok/",
+      "destination": "/it/asia/thailandia/bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/bangkok/",
+      "destination": "/nl/azie/thailand/bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/bangkok/",
+      "destination": "/pt/asia/tailandia/banguecoque/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/bangkok/",
+      "destination": "/pl/azja/tajlandia/bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/bangkok/",
+      "destination": "/sv/asien/thailand/bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/bangkok/",
+      "destination": "/da/asien/thailand/bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/bangkok/",
+      "destination": "/no/asia/thailand/bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/",
+      "destination": "/en/asia/thailand/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/",
+      "destination": "/es/asia/tailandia/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/",
+      "destination": "/de/asien/thailand/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/",
+      "destination": "/it/asia/thailandia/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/",
+      "destination": "/nl/azie/thailand/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/",
+      "destination": "/pt/asia/tailandia/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/",
+      "destination": "/pl/azja/tajlandia/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/",
+      "destination": "/sv/asien/thailand/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/",
+      "destination": "/da/asien/thailand/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/",
+      "destination": "/no/asia/thailand/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/khao-sok/",
+      "destination": "/en/asia/thailand/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/khao-sok/",
+      "destination": "/es/asia/tailandia/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/khao-sok/",
+      "destination": "/de/asien/thailand/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/khao-sok/",
+      "destination": "/it/asia/thailandia/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/khao-sok/",
+      "destination": "/nl/azie/thailand/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/khao-sok/",
+      "destination": "/pt/asia/tailandia/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/khao-sok/",
+      "destination": "/pl/azja/tajlandia/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/khao-sok/",
+      "destination": "/sv/asien/thailand/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/khao-sok/",
+      "destination": "/da/asien/thailand/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/khao-sok/",
+      "destination": "/no/asia/thailand/khao-sok/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/koh-lipe/",
+      "destination": "/en/asia/thailand/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/koh-lipe/",
+      "destination": "/es/asia/tailandia/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/koh-lipe/",
+      "destination": "/de/asien/thailand/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/koh-lipe/",
+      "destination": "/it/asia/thailandia/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/koh-lipe/",
+      "destination": "/nl/azie/thailand/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/koh-lipe/",
+      "destination": "/pt/asia/tailandia/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/koh-lipe/",
+      "destination": "/pl/azja/tajlandia/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/koh-lipe/",
+      "destination": "/sv/asien/thailand/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/koh-lipe/",
+      "destination": "/da/asien/thailand/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/koh-lipe/",
+      "destination": "/no/asia/thailand/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/koh-samui/",
+      "destination": "/en/asia/thailand/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/koh-samui/",
+      "destination": "/es/asia/tailandia/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/koh-samui/",
+      "destination": "/de/asien/thailand/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/koh-samui/",
+      "destination": "/it/asia/thailandia/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/koh-samui/",
+      "destination": "/nl/azie/thailand/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/koh-samui/",
+      "destination": "/pt/asia/tailandia/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/koh-samui/",
+      "destination": "/pl/azja/tajlandia/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/koh-samui/",
+      "destination": "/sv/asien/thailand/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/koh-samui/",
+      "destination": "/da/asien/thailand/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/koh-samui/",
+      "destination": "/no/asia/thailand/koh-samui/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/koh-samui-7-jours/",
+      "destination": "/en/asia/thailand/koh-samui-7-days/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/koh-samui-7-jours/",
+      "destination": "/es/asia/tailandia/koh-samui-7-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/koh-samui-7-jours/",
+      "destination": "/de/asien/thailand/koh-samui-7-tage/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/koh-samui-7-jours/",
+      "destination": "/it/asia/thailandia/koh-samui-7-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/koh-samui-7-jours/",
+      "destination": "/nl/azie/thailand/koh-samui-7-dagen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/koh-samui-7-jours/",
+      "destination": "/pt/asia/tailandia/koh-samui-7-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/koh-samui-7-jours/",
+      "destination": "/pl/azja/tajlandia/koh-samui-7-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/koh-samui-7-jours/",
+      "destination": "/sv/asien/thailand/koh-samui-7-dagar/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/koh-samui-7-jours/",
+      "destination": "/da/asien/thailand/koh-samui-7-dage/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/koh-samui-7-jours/",
+      "destination": "/no/asia/thailand/koh-samui-7-dager/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/krabi/",
+      "destination": "/en/asia/thailand/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/krabi/",
+      "destination": "/es/asia/tailandia/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/krabi/",
+      "destination": "/de/asien/thailand/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/krabi/",
+      "destination": "/it/asia/thailandia/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/krabi/",
+      "destination": "/nl/azie/thailand/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/krabi/",
+      "destination": "/pt/asia/tailandia/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/krabi/",
+      "destination": "/pl/azja/tajlandia/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/krabi/",
+      "destination": "/sv/asien/thailand/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/krabi/",
+      "destination": "/da/asien/thailand/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/krabi/",
+      "destination": "/no/asia/thailand/krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/krabi-8-jours/",
+      "destination": "/en/asia/thailand/krabi-8-days/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/krabi-8-jours/",
+      "destination": "/es/asia/tailandia/krabi-8-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/krabi-8-jours/",
+      "destination": "/de/asien/thailand/krabi-8-tage/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/krabi-8-jours/",
+      "destination": "/it/asia/thailandia/krabi-8-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/krabi-8-jours/",
+      "destination": "/nl/azie/thailand/krabi-8-dagen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/krabi-8-jours/",
+      "destination": "/pt/asia/tailandia/krabi-8-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/krabi-8-jours/",
+      "destination": "/pl/azja/tajlandia/krabi-8-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/krabi-8-jours/",
+      "destination": "/sv/asien/thailand/krabi-8-dagar/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/krabi-8-jours/",
+      "destination": "/da/asien/thailand/krabi-8-dage/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/krabi-8-jours/",
+      "destination": "/no/asia/thailand/krabi-8-dager/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/phuket/",
+      "destination": "/en/asia/thailand/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/phuket/",
+      "destination": "/es/asia/tailandia/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/phuket/",
+      "destination": "/de/asien/thailand/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/phuket/",
+      "destination": "/it/asia/thailandia/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/phuket/",
+      "destination": "/nl/azie/thailand/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/phuket/",
+      "destination": "/pt/asia/tailandia/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/phuket/",
+      "destination": "/pl/azja/tajlandia/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/phuket/",
+      "destination": "/sv/asien/thailand/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/phuket/",
+      "destination": "/da/asien/thailand/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/phuket/",
+      "destination": "/no/asia/thailand/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/phuket-ou-krabi/",
+      "destination": "/en/asia/thailand/phuket-or-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/phuket-ou-krabi/",
+      "destination": "/es/asia/tailandia/phuket-o-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/phuket-ou-krabi/",
+      "destination": "/de/asien/thailand/phuket-oder-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/phuket-ou-krabi/",
+      "destination": "/it/asia/thailandia/phuket-o-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/phuket-ou-krabi/",
+      "destination": "/nl/azie/thailand/phuket-of-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/phuket-ou-krabi/",
+      "destination": "/pt/asia/tailandia/phuket-ou-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/phuket-ou-krabi/",
+      "destination": "/pl/azja/tajlandia/phuket-czy-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/phuket-ou-krabi/",
+      "destination": "/sv/asien/thailand/phuket-eller-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/phuket-ou-krabi/",
+      "destination": "/da/asien/thailand/phuket-eller-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/phuket-ou-krabi/",
+      "destination": "/no/asia/thailand/phuket-eller-krabi/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/quand-partir/",
+      "destination": "/en/asia/thailand/when-to-go/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/quand-partir/",
+      "destination": "/es/asia/tailandia/cuando-ir/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/quand-partir/",
+      "destination": "/de/asien/thailand/beste-reisezeit/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/quand-partir/",
+      "destination": "/it/asia/thailandia/quando-andare/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/quand-partir/",
+      "destination": "/nl/azie/thailand/wanneer-gaan/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/quand-partir/",
+      "destination": "/pt/asia/tailandia/quando-ir/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/quand-partir/",
+      "destination": "/pl/azja/tajlandia/kiedy-jechac/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/quand-partir/",
+      "destination": "/sv/asien/thailand/nar-ska-man-aka/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/quand-partir/",
+      "destination": "/da/asien/thailand/hvornaar-rejse/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/quand-partir/",
+      "destination": "/no/asia/thailand/nar-reise/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/en/asia/vietnam/ha-giang/3-day-loop/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/es/asia/vietnam/ha-giang/ruta-3-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/de/asien/vietnam/ha-giang/3-tage-schleife/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/it/asia/vietnam/ha-giang/giro-3-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/nl/azie/vietnam/ha-giang/3-daagse-loop/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/pt/asia/vietname/ha-giang/circuito-3-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/pl/azja/wietnam/ha-giang/petla-3-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/sv/asien/vietnam/ha-giang/3-dagars-slinga/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/da/asien/vietnam/ha-giang/3-dages-loekke/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/ha-giang/boucle-3-jours/",
+      "destination": "/no/asia/vietnam/ha-giang/3-dagers-sloyfe/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/en/asia/vietnam/ha-giang/4-day-loop/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/es/asia/vietnam/ha-giang/ruta-4-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/de/asien/vietnam/ha-giang/4-tage-schleife/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/it/asia/vietnam/ha-giang/giro-4-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/nl/azie/vietnam/ha-giang/4-daagse-loop/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/pt/asia/vietname/ha-giang/circuito-4-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/pl/azja/wietnam/ha-giang/petla-4-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/sv/asien/vietnam/ha-giang/4-dagars-slinga/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/da/asien/vietnam/ha-giang/4-dages-loekke/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/ha-giang/boucle-4-jours/",
+      "destination": "/no/asia/vietnam/ha-giang/4-dagers-sloyfe/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/ha-giang/guide/",
+      "destination": "/en/asia/vietnam/ha-giang/guide/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/ha-giang/guide/",
+      "destination": "/es/asia/vietnam/ha-giang/guia/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/ha-giang/guide/",
+      "destination": "/de/asien/vietnam/ha-giang/reisefuehrer/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/ha-giang/guide/",
+      "destination": "/it/asia/vietnam/ha-giang/guida/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/ha-giang/guide/",
+      "destination": "/nl/azie/vietnam/ha-giang/gids/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/ha-giang/guide/",
+      "destination": "/pt/asia/vietname/ha-giang/guia/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/ha-giang/guide/",
+      "destination": "/pl/azja/wietnam/ha-giang/przewodnik/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/ha-giang/guide/",
+      "destination": "/sv/asien/vietnam/ha-giang/guide/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/ha-giang/guide/",
+      "destination": "/da/asien/vietnam/ha-giang/guide/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/ha-giang/guide/",
+      "destination": "/no/asia/vietnam/ha-giang/guide/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/ha-giang/",
+      "destination": "/en/asia/vietnam/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/ha-giang/",
+      "destination": "/es/asia/vietnam/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/ha-giang/",
+      "destination": "/de/asien/vietnam/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/ha-giang/",
+      "destination": "/it/asia/vietnam/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/ha-giang/",
+      "destination": "/nl/azie/vietnam/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/ha-giang/",
+      "destination": "/pt/asia/vietname/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/ha-giang/",
+      "destination": "/pl/azja/wietnam/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/ha-giang/",
+      "destination": "/sv/asien/vietnam/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/ha-giang/",
+      "destination": "/da/asien/vietnam/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/ha-giang/",
+      "destination": "/no/asia/vietnam/ha-giang/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/halong/",
+      "destination": "/en/asia/vietnam/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/halong/",
+      "destination": "/es/asia/vietnam/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/halong/",
+      "destination": "/de/asien/vietnam/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/halong/",
+      "destination": "/it/asia/vietnam/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/halong/",
+      "destination": "/nl/azie/vietnam/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/halong/",
+      "destination": "/pt/asia/vietname/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/halong/",
+      "destination": "/pl/azja/wietnam/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/halong/",
+      "destination": "/sv/asien/vietnam/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/halong/",
+      "destination": "/da/asien/vietnam/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/halong/",
+      "destination": "/no/asia/vietnam/halong/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/hanoi/",
+      "destination": "/en/asia/vietnam/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/hanoi/",
+      "destination": "/es/asia/vietnam/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/hanoi/",
+      "destination": "/de/asien/vietnam/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/hanoi/",
+      "destination": "/it/asia/vietnam/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/hanoi/",
+      "destination": "/nl/azie/vietnam/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/hanoi/",
+      "destination": "/pt/asia/vietname/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/hanoi/",
+      "destination": "/pl/azja/wietnam/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/hanoi/",
+      "destination": "/sv/asien/vietnam/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/hanoi/",
+      "destination": "/da/asien/vietnam/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/hanoi/",
+      "destination": "/no/asia/vietnam/hanoi/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/hoi-an/",
+      "destination": "/en/asia/vietnam/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/hoi-an/",
+      "destination": "/es/asia/vietnam/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/hoi-an/",
+      "destination": "/de/asien/vietnam/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/hoi-an/",
+      "destination": "/it/asia/vietnam/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/hoi-an/",
+      "destination": "/nl/azie/vietnam/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/hoi-an/",
+      "destination": "/pt/asia/vietname/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/hoi-an/",
+      "destination": "/pl/azja/wietnam/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/hoi-an/",
+      "destination": "/sv/asien/vietnam/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/hoi-an/",
+      "destination": "/da/asien/vietnam/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/hoi-an/",
+      "destination": "/no/asia/vietnam/hoi-an/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/",
+      "destination": "/en/asia/vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/",
+      "destination": "/es/asia/vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/",
+      "destination": "/de/asien/vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/",
+      "destination": "/it/asia/vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/",
+      "destination": "/nl/azie/vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/",
+      "destination": "/pt/asia/vietname/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/",
+      "destination": "/pl/azja/wietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/",
+      "destination": "/sv/asien/vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/",
+      "destination": "/da/asien/vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/",
+      "destination": "/no/asia/vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/mui-ne/",
+      "destination": "/en/asia/vietnam/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/mui-ne/",
+      "destination": "/es/asia/vietnam/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/mui-ne/",
+      "destination": "/de/asien/vietnam/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/mui-ne/",
+      "destination": "/it/asia/vietnam/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/mui-ne/",
+      "destination": "/nl/azie/vietnam/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/mui-ne/",
+      "destination": "/pt/asia/vietname/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/mui-ne/",
+      "destination": "/pl/azja/wietnam/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/mui-ne/",
+      "destination": "/sv/asien/vietnam/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/mui-ne/",
+      "destination": "/da/asien/vietnam/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/mui-ne/",
+      "destination": "/no/asia/vietnam/mui-ne/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/en/asia/vietnam/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/es/asia/vietnam/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/de/asien/vietnam/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/it/asia/vietnam/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/nl/azie/vietnam/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/pt/asia/vietname/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/pl/azja/wietnam/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/sv/asien/vietnam/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/da/asien/vietnam/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/mui-ne-da-lat/",
+      "destination": "/no/asia/vietnam/mui-ne-da-lat/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/ninh-binh/",
+      "destination": "/en/asia/vietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/ninh-binh/",
+      "destination": "/es/asia/vietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/ninh-binh/",
+      "destination": "/de/asien/vietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/ninh-binh/",
+      "destination": "/it/asia/vietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/ninh-binh/",
+      "destination": "/nl/azie/vietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/ninh-binh/",
+      "destination": "/pt/asia/vietname/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/ninh-binh/",
+      "destination": "/pl/azja/wietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/ninh-binh/",
+      "destination": "/sv/asien/vietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/ninh-binh/",
+      "destination": "/da/asien/vietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/ninh-binh/",
+      "destination": "/no/asia/vietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/en/asia/vietnam/north-to-south-15-days/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/es/asia/vietnam/norte-a-sur-15-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/de/asien/vietnam/nord-nach-sued-15-tage/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/it/asia/vietnam/da-nord-a-sud-15-giorni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/nl/azie/vietnam/noord-naar-zuid-15-dagen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/pt/asia/vietname/norte-a-sul-15-dias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/pl/azja/wietnam/z-polnocy-na-poludnie-15-dni/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/sv/asien/vietnam/norr-till-soder-15-dagar/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/da/asien/vietnam/nord-til-syd-15-dage/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/nord-au-sud-15-jours/",
+      "destination": "/no/asia/vietnam/nord-til-sor-15-dager/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/quand-partir/",
+      "destination": "/en/asia/vietnam/when-to-go/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/quand-partir/",
+      "destination": "/es/asia/vietnam/cuando-ir/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/quand-partir/",
+      "destination": "/de/asien/vietnam/beste-reisezeit/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/quand-partir/",
+      "destination": "/it/asia/vietnam/quando-andare/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/quand-partir/",
+      "destination": "/nl/azie/vietnam/wanneer-gaan/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/quand-partir/",
+      "destination": "/pt/asia/vietname/quando-ir/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/quand-partir/",
+      "destination": "/pl/azja/wietnam/kiedy-jechac/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/quand-partir/",
+      "destination": "/sv/asien/vietnam/nar-ska-man-aka/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/quand-partir/",
+      "destination": "/da/asien/vietnam/hvornaar-rejse/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/quand-partir/",
+      "destination": "/no/asia/vietnam/nar-reise/",
+      "permanent": true
+    },
+    {
+      "source": "/en/avis/",
+      "destination": "/en/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/es/avis/",
+      "destination": "/es/opiniones/",
+      "permanent": true
+    },
+    {
+      "source": "/de/avis/",
+      "destination": "/de/bewertungen/",
+      "permanent": true
+    },
+    {
+      "source": "/it/avis/",
+      "destination": "/it/recensioni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/avis/",
+      "destination": "/nl/beoordelingen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/avis/",
+      "destination": "/pt/opinioes/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/avis/",
+      "destination": "/pl/opinie/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/avis/",
+      "destination": "/sv/omdomen/",
+      "permanent": true
+    },
+    {
+      "source": "/da/avis/",
+      "destination": "/da/anmeldelser/",
+      "permanent": true
+    },
+    {
+      "source": "/no/avis/",
+      "destination": "/no/omtaler/",
+      "permanent": true
+    },
+    {
+      "source": "/en/cgv/",
+      "destination": "/en/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/es/cgv/",
+      "destination": "/es/condiciones/",
+      "permanent": true
+    },
+    {
+      "source": "/de/cgv/",
+      "destination": "/de/agb/",
+      "permanent": true
+    },
+    {
+      "source": "/it/cgv/",
+      "destination": "/it/condizioni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/cgv/",
+      "destination": "/nl/voorwaarden/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/cgv/",
+      "destination": "/pt/condicoes/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/cgv/",
+      "destination": "/pl/regulamin/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/cgv/",
+      "destination": "/sv/villkor/",
+      "permanent": true
+    },
+    {
+      "source": "/da/cgv/",
+      "destination": "/da/betingelser/",
+      "permanent": true
+    },
+    {
+      "source": "/no/cgv/",
+      "destination": "/no/vilkar/",
+      "permanent": true
+    },
+    {
+      "source": "/es/destinations/",
+      "destination": "/es/destinos/",
+      "permanent": true
+    },
+    {
+      "source": "/de/destinations/",
+      "destination": "/de/reiseziele/",
+      "permanent": true
+    },
+    {
+      "source": "/it/destinations/",
+      "destination": "/it/destinazioni/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/destinations/",
+      "destination": "/nl/bestemmingen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/destinations/",
+      "destination": "/pt/destinos/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/destinations/",
+      "destination": "/pl/kierunki/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/destinations/",
+      "destination": "/sv/resmal/",
+      "permanent": true
+    },
+    {
+      "source": "/da/destinations/",
+      "destination": "/da/rejsemaal/",
+      "permanent": true
+    },
+    {
+      "source": "/no/destinations/",
+      "destination": "/no/reisemal/",
+      "permanent": true
+    },
+    {
+      "source": "/en/mentions-legales/",
+      "destination": "/en/legal-notice/",
+      "permanent": true
+    },
+    {
+      "source": "/es/mentions-legales/",
+      "destination": "/es/aviso-legal/",
+      "permanent": true
+    },
+    {
+      "source": "/de/mentions-legales/",
+      "destination": "/de/impressum/",
+      "permanent": true
+    },
+    {
+      "source": "/it/mentions-legales/",
+      "destination": "/it/note-legali/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/mentions-legales/",
+      "destination": "/nl/juridische-informatie/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/mentions-legales/",
+      "destination": "/pt/informacao-legal/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/mentions-legales/",
+      "destination": "/pl/nota-prawna/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/mentions-legales/",
+      "destination": "/sv/juridisk-information/",
+      "permanent": true
+    },
+    {
+      "source": "/da/mentions-legales/",
+      "destination": "/da/juridisk-information/",
+      "permanent": true
+    },
+    {
+      "source": "/no/mentions-legales/",
+      "destination": "/no/juridisk-informasjon/",
+      "permanent": true
+    },
+    {
+      "source": "/en/planifier/",
+      "destination": "/en/plan/",
+      "permanent": true
+    },
+    {
+      "source": "/es/planifier/",
+      "destination": "/es/planificar/",
+      "permanent": true
+    },
+    {
+      "source": "/de/planifier/",
+      "destination": "/de/planen/",
+      "permanent": true
+    },
+    {
+      "source": "/it/planifier/",
+      "destination": "/it/pianifica/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/planifier/",
+      "destination": "/nl/plannen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/planifier/",
+      "destination": "/pt/planear/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/planifier/",
+      "destination": "/pl/zaplanuj/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/planifier/",
+      "destination": "/sv/planera/",
+      "permanent": true
+    },
+    {
+      "source": "/da/planifier/",
+      "destination": "/da/planlaeg/",
+      "permanent": true
+    },
+    {
+      "source": "/no/planifier/",
+      "destination": "/no/planlegg/",
+      "permanent": true
+    },
+    {
+      "source": "/en/protection-des-donnees-personnelles/",
+      "destination": "/en/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/es/protection-des-donnees-personnelles/",
+      "destination": "/es/proteccion-datos/",
+      "permanent": true
+    },
+    {
+      "source": "/de/protection-des-donnees-personnelles/",
+      "destination": "/de/datenschutz/",
+      "permanent": true
+    },
+    {
+      "source": "/it/protection-des-donnees-personnelles/",
+      "destination": "/it/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/protection-des-donnees-personnelles/",
+      "destination": "/nl/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/protection-des-donnees-personnelles/",
+      "destination": "/pt/protecao-dados/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/protection-des-donnees-personnelles/",
+      "destination": "/pl/ochrona-danych/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/protection-des-donnees-personnelles/",
+      "destination": "/sv/integritetspolicy/",
+      "permanent": true
+    },
+    {
+      "source": "/da/protection-des-donnees-personnelles/",
+      "destination": "/da/privatlivspolitik/",
+      "permanent": true
+    },
+    {
+      "source": "/no/protection-des-donnees-personnelles/",
+      "destination": "/no/personvern/",
+      "permanent": true
+    },
+    {
+      "source": "/en/qui-sommes-nous/",
+      "destination": "/en/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/es/qui-sommes-nous/",
+      "destination": "/es/quienes-somos/",
+      "permanent": true
+    },
+    {
+      "source": "/de/qui-sommes-nous/",
+      "destination": "/de/ueber-uns/",
+      "permanent": true
+    },
+    {
+      "source": "/it/qui-sommes-nous/",
+      "destination": "/it/chi-siamo/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/qui-sommes-nous/",
+      "destination": "/nl/over-ons/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/qui-sommes-nous/",
+      "destination": "/pt/quem-somos/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/qui-sommes-nous/",
+      "destination": "/pl/o-nas/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/qui-sommes-nous/",
+      "destination": "/sv/om-oss/",
+      "permanent": true
+    },
+    {
+      "source": "/da/qui-sommes-nous/",
+      "destination": "/da/om-os/",
+      "permanent": true
+    },
+    {
+      "source": "/no/qui-sommes-nous/",
+      "destination": "/no/om-oss/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/aventure/",
+      "destination": "/en/travel-styles/adventure/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/aventure/",
+      "destination": "/es/estilos-de-viaje/aventura/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/aventure/",
+      "destination": "/de/reisestile/abenteuer/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/aventure/",
+      "destination": "/it/stili-di-viaggio/avventura/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/aventure/",
+      "destination": "/nl/reisstijlen/avontuur/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/aventure/",
+      "destination": "/pt/estilos-de-viagem/aventura/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/aventure/",
+      "destination": "/pl/style-podrozy/przygoda/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/aventure/",
+      "destination": "/sv/resstilar/aventyr/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/aventure/",
+      "destination": "/da/rejsestile/eventyr/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/aventure/",
+      "destination": "/no/reisestiler/eventyr/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/entre-amis/",
+      "destination": "/en/travel-styles/with-friends/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/entre-amis/",
+      "destination": "/es/estilos-de-viaje/con-amigos/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/entre-amis/",
+      "destination": "/de/reisestile/mit-freunden/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/entre-amis/",
+      "destination": "/it/stili-di-viaggio/tra-amici/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/entre-amis/",
+      "destination": "/nl/reisstijlen/met-vrienden/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/entre-amis/",
+      "destination": "/pt/estilos-de-viagem/entre-amigos/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/entre-amis/",
+      "destination": "/pl/style-podrozy/z-przyjaciolmi/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/entre-amis/",
+      "destination": "/sv/resstilar/med-vanner/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/entre-amis/",
+      "destination": "/da/rejsestile/med-venner/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/entre-amis/",
+      "destination": "/no/reisestiler/med-venner/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/famille/",
+      "destination": "/en/travel-styles/family/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/famille/",
+      "destination": "/es/estilos-de-viaje/familia/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/famille/",
+      "destination": "/de/reisestile/familie/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/famille/",
+      "destination": "/it/stili-di-viaggio/famiglia/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/famille/",
+      "destination": "/nl/reisstijlen/gezin/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/famille/",
+      "destination": "/pt/estilos-de-viagem/familia/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/famille/",
+      "destination": "/pl/style-podrozy/rodzina/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/famille/",
+      "destination": "/sv/resstilar/familj/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/famille/",
+      "destination": "/da/rejsestile/familie/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/famille/",
+      "destination": "/no/reisestiler/familie/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/iles-et-plages/",
+      "destination": "/en/travel-styles/islands-and-beaches/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/iles-et-plages/",
+      "destination": "/es/estilos-de-viaje/islas-y-playas/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/iles-et-plages/",
+      "destination": "/de/reisestile/inseln-und-straende/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/iles-et-plages/",
+      "destination": "/it/stili-di-viaggio/isole-e-spiagge/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/iles-et-plages/",
+      "destination": "/nl/reisstijlen/eilanden-en-stranden/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/iles-et-plages/",
+      "destination": "/pt/estilos-de-viagem/ilhas-e-praias/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/iles-et-plages/",
+      "destination": "/pl/style-podrozy/wyspy-i-plaze/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/iles-et-plages/",
+      "destination": "/sv/resstilar/oar-och-strander/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/iles-et-plages/",
+      "destination": "/da/rejsestile/oer-og-strande/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/iles-et-plages/",
+      "destination": "/no/reisestiler/oyer-og-strender/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/",
+      "destination": "/en/travel-styles/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/",
+      "destination": "/es/estilos-de-viaje/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/",
+      "destination": "/de/reisestile/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/",
+      "destination": "/it/stili-di-viaggio/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/",
+      "destination": "/nl/reisstijlen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/",
+      "destination": "/pt/estilos-de-viagem/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/",
+      "destination": "/pl/style-podrozy/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/",
+      "destination": "/sv/resstilar/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/",
+      "destination": "/da/rejsestile/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/",
+      "destination": "/no/reisestiler/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/voyage-combine/",
+      "destination": "/en/travel-styles/combined-trip/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/voyage-combine/",
+      "destination": "/es/estilos-de-viaje/viaje-combinado/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/voyage-combine/",
+      "destination": "/de/reisestile/kombireise/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/voyage-combine/",
+      "destination": "/it/stili-di-viaggio/viaggio-combinato/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/voyage-combine/",
+      "destination": "/nl/reisstijlen/combinatiereis/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/voyage-combine/",
+      "destination": "/pt/estilos-de-viagem/viagem-combinada/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/voyage-combine/",
+      "destination": "/pl/style-podrozy/podroz-laczona/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/voyage-combine/",
+      "destination": "/sv/resstilar/kombinerad-resa/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/voyage-combine/",
+      "destination": "/da/rejsestile/kombineret-rejse/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/voyage-combine/",
+      "destination": "/no/reisestiler/kombinert-reise/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/en/travel-styles/combined-trip/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/es/estilos-de-viaje/viaje-combinado/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/de/reisestile/kombireise/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/it/stili-di-viaggio/viaggio-combinato/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/nl/reisstijlen/combinatiereis/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/pt/estilos-de-viagem/viagem-combinada/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/pl/style-podrozy/podroz-laczona/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/sv/resstilar/kombinerad-resa/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/da/rejsestile/kombineret-rejse/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/voyage-combine/kuala-lumpur-vietnam/",
+      "destination": "/no/reisestiler/kombinert-reise/kuala-lumpur-vietnam/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/en/travel-styles/combined-trip/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/es/estilos-de-viaje/viaje-combinado/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/de/reisestile/kombireise/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/it/stili-di-viaggio/viaggio-combinato/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/nl/reisstijlen/combinatiereis/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/pt/estilos-de-viagem/viagem-combinada/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/pl/style-podrozy/podroz-laczona/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/sv/resstilar/kombinerad-resa/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/da/rejsestile/kombineret-rejse/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/voyage-combine/langkawi-koh-lipe/",
+      "destination": "/no/reisestiler/kombinert-reise/langkawi-koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/en/travel-styles/combined-trip/thailand-malaysia-3-weeks/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/es/estilos-de-viaje/viaje-combinado/tailandia-malasia-3-semanas/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/de/reisestile/kombireise/thailand-malaysia-3-wochen/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/it/stili-di-viaggio/viaggio-combinato/thailandia-malesia-3-settimane/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/nl/reisstijlen/combinatiereis/thailand-maleisie-3-weken/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/pt/estilos-de-viagem/viagem-combinada/tailandia-malasia-3-semanas/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/pl/style-podrozy/podroz-laczona/tajlandia-malezja-3-tygodnie/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/sv/resstilar/kombinerad-resa/thailand-malaysia-3-veckor/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/da/rejsestile/kombineret-rejse/thailand-malaysia-3-uger/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/voyage-combine/thailande-malaisie-3-semaines/",
+      "destination": "/no/reisestiler/kombinert-reise/thailand-malaysia-3-uker/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/voyage-de-noces/",
+      "destination": "/en/travel-styles/honeymoon/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/voyage-de-noces/",
+      "destination": "/es/estilos-de-viaje/luna-de-miel/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/voyage-de-noces/",
+      "destination": "/de/reisestile/flitterwochen/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/voyage-de-noces/",
+      "destination": "/it/stili-di-viaggio/viaggio-di-nozze/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/voyage-de-noces/",
+      "destination": "/nl/reisstijlen/huwelijksreis/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/voyage-de-noces/",
+      "destination": "/pt/estilos-de-viagem/lua-de-mel/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/voyage-de-noces/",
+      "destination": "/pl/style-podrozy/podroz-poslubna/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/voyage-de-noces/",
+      "destination": "/sv/resstilar/brollopsresa/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/voyage-de-noces/",
+      "destination": "/da/rejsestile/bryllupsrejse/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/voyage-de-noces/",
+      "destination": "/no/reisestiler/bryllupsreise/",
+      "permanent": true
+    },
+    {
+      "source": "/en/styles-de-voyage/voyage-solo/",
+      "destination": "/en/travel-styles/solo-travel/",
+      "permanent": true
+    },
+    {
+      "source": "/es/styles-de-voyage/voyage-solo/",
+      "destination": "/es/estilos-de-viaje/viaje-solo/",
+      "permanent": true
+    },
+    {
+      "source": "/de/styles-de-voyage/voyage-solo/",
+      "destination": "/de/reisestile/alleinreise/",
+      "permanent": true
+    },
+    {
+      "source": "/it/styles-de-voyage/voyage-solo/",
+      "destination": "/it/stili-di-viaggio/viaggio-da-soli/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/styles-de-voyage/voyage-solo/",
+      "destination": "/nl/reisstijlen/alleen-reizen/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/styles-de-voyage/voyage-solo/",
+      "destination": "/pt/estilos-de-viagem/viagem-a-solo/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/styles-de-voyage/voyage-solo/",
+      "destination": "/pl/style-podrozy/podroz-solo/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/styles-de-voyage/voyage-solo/",
+      "destination": "/sv/resstilar/soloresa/",
+      "permanent": true
+    },
+    {
+      "source": "/da/styles-de-voyage/voyage-solo/",
+      "destination": "/da/rejsestile/solorejse/",
+      "permanent": true
+    },
+    {
+      "source": "/no/styles-de-voyage/voyage-solo/",
+      "destination": "/no/reisestiler/alenereise/",
+      "permanent": true
     }
   ],
   "framework": null
