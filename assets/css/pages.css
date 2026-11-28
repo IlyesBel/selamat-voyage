@@ -17,6 +17,9 @@
   text-wrap: balance;
   hyphens: auto;
 }
+/* 28/11/2026 : pas de mot coupé dans les grands titres en français (« expé-riences ») ; la césure reste dans les autres
+   langues, dont les mots longs (allemand « maßgeschneiderten ») déborderaient sinon sur téléphone. */
+:lang(fr) .h2s { hyphens: manual; }
 .block__text { display: flex; flex-direction: column; gap: 24px; margin-top: -8px; }
 .rich p + p { margin-top: 0; }
 .rich a, .block__text > p a { color: var(--primary); font-weight: 600; text-decoration: underline; }

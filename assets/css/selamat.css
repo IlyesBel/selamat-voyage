@@ -190,3 +190,8 @@ a.exp-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 3p
 .langs__menu a { padding: 6px 8px; border-radius: 8px; color: var(--on-surface); text-decoration: none; white-space: nowrap; }
 .langs__menu a:hover { background: var(--surface-container); }
 .langs__menu a[aria-current] { color: var(--primary); font-weight: 600; }
+
+/* 28/11/2026 : dans les langues aux mots longs (allemand « maßgeschneiderten »…), les titres peuvent se couper pour ne pas
+   déborder sur les petits téléphones (le titre de l'accueil allemand dépassait de 14 px à 360 px). Le français garde des
+   titres sans césure. */
+html:not([lang="fr"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word; }

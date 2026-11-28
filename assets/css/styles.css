@@ -127,6 +127,9 @@ table { border-collapse: separate; border-spacing: 0; }
   text-wrap: balance;
   hyphens: auto;
 }
+/* 28/11/2026 : pas de mot coupé dans les grands titres en français (« expé-riences ») ; la césure reste dans les autres
+   langues, dont les mots longs (allemand « maßgeschneiderten ») déborderaient sinon sur téléphone. */
+:lang(fr) .h2 { hyphens: manual; }
 
 /* ---------- Boutons (avec calque d'état Material) ---------- */
 .btn {

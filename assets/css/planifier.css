@@ -187,3 +187,10 @@
   .ee__trust { order: 4; }
   .ee-page ~ .wa-fab { display: none; }
 }
+
+/* 28/11/2026 : sur téléphone, les 3 chiffres passent à la ligne ; sans trait de séparation (il restait seul en début de
+   ligne devant « 100 % en français »), simplement espacés. */
+@media (max-width: 599.98px) {
+  .ee__trust { column-gap: 20px; }
+  .ee__trust span + span { padding-left: 0; border-left: 0; }
+}
