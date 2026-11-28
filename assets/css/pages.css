@@ -187,8 +187,10 @@
 .tcard__nav--prev { left: 16px; }
 .tcard__nav--next { right: 16px; }
 .tcard__media:hover .tcard__nav { opacity: 1; }
-.tcard__dots { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: center; gap: 8px; padding-bottom: 16px; }
-.tcard__dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--white); opacity: .65; }
+/* points du carrousel : zone de clic de 24 px (règle « target-size »), point visible de 8 px dessiné par ::before */
+.tcard__dots { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: center; gap: 0; padding-bottom: 8px; }
+.tcard__dot { position: relative; width: 24px; height: 24px; border-radius: 9999px; background: none; opacity: .65; }
+.tcard__dot::before { content: ""; position: absolute; inset: 8px; border-radius: 9999px; background: var(--white); }
 .tcard__dot.is-active { opacity: 1; }
 .tcard__body { display: flex; flex: 1 0 168px; flex-direction: column; justify-content: space-between; gap: 8px; padding: 16px; background: var(--surface); }
 .tcard__top { display: flex; flex-direction: column; gap: 8px; }

@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /planifier/
 
 # Moteurs de recherche et assistants IA : bienvenus
 User-agent: GPTBot
@@ -17,6 +16,5 @@ User-agent: Bingbot
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
 Allow: /
-Disallow: /planifier/
 
 Sitemap: https://www.selamatvoyage.com/sitemap.xml

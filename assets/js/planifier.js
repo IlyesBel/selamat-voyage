@@ -1,6 +1,6 @@
 /* Questionnaire Selamat Voyage.
-   Aucun prix, aucune donnée envoyée à un serveur : la fin ouvre WhatsApp avec un message
-   pré-rempli contenant les réponses. ?dest=malaisie|vietnam|thailande (ou plusieurs, séparés par des virgules) pré-sélectionne les pays. */
+   Aucun prix. La fin enregistre la demande (/api/lead/ : numéro, e-mail facultatif, réponses) puis ouvre WhatsApp
+   avec un message pré-rempli contenant les réponses. ?dest=malaisie|vietnam|thailande (ou plusieurs, séparés par des virgules) pré-sélectionne les pays. */
 (function () {
   "use strict";
 
@@ -91,6 +91,13 @@
   var bar = document.getElementById("ee-progress");
   var photo = document.getElementById("ee-photo");
   var vtitle = document.getElementById("ee-visual-title");
+
+  // Mesure du questionnaire (analytics.js, sans cookie) : démarrage, chaque étape franchie, fin. Jamais le numéro ni l'e-mail.
+  function track(ev, props) {
+    if (window.posthog && window.posthog.capture) window.posthog.capture(ev, Object.assign({ page: location.pathname, embedded: !!host }, props || {}));
+  }
+  var started = false;
+  function trackStart() { if (!started) { started = true; track("quiz_started", { step: STEPS[i] }); } }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function destLabel() {
@@ -273,12 +280,15 @@
     var answers = {};
     recap().forEach(function (r) { answers[r[0]] = r[1]; });
     try {
-      fetch("/api/lead", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+      // « /api/lead/ » avec la barre finale : le site ajoute cette barre à toutes les adresses (trailingSlash),
+      // sans elle la demande passait par une redirection en plus.
+      fetch("/api/lead/", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ whatsapp: S.wa.trim(), email: S.email.trim(), answers: answers, source: location.pathname }) })
-        .catch(function () {});
+        .then(function (r) { if (!r.ok) track("lead_save_failed", { status: r.status }); })
+        .catch(function () { track("lead_save_failed", { status: "network" }); });
     } catch (err) { /* ancien navigateur : WhatsApp s'ouvre quand même */ }
     // Mesure d'audience (analytics.js) : seulement les choix du questionnaire, jamais le numéro ni l'e-mail.
-    if (window.posthog && window.posthog.capture) window.posthog.capture("quiz_completed", { answers: answers, with_email: !!S.email.trim() });
+    track("quiz_completed", { answers: answers, with_email: !!S.email.trim() });
     // message WhatsApp : en français sur le site français, en anglais ailleurs (l'équipe répond en anglais)
     var lines = [LANG === "fr" ? "Bonjour Selamat Voyage ! Voici ma demande d'itinéraire sur-mesure :" : "Hello Selamat Voyage! Here is my custom itinerary request:", ""];
     recap().forEach(function (r) { lines.push("• " + r[0] + " : " + r[1]); });
@@ -290,6 +300,7 @@
   body.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
+    trackStart();
     var g = b.dataset.group, v = b.dataset.value;
     if (g === "dest") {
       var at = S.dest.indexOf(v);
@@ -340,6 +351,8 @@
     e.preventDefault();
     if (!valid()) return;
     if (STEPS[i] === "done") { sendWhatsApp(); return; }
+    trackStart();
+    track("quiz_answered", { step: STEPS[i], step_index: i + 1 });
     i++;
     render();
     if (!host) window.scrollTo({ top: 0, behavior: "smooth" });

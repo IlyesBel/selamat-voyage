@@ -55,7 +55,7 @@
 
 /* ---------- Design tokens ---------- */
 :root {
-  --primary: #0e7c86;
+  --primary: #0a6c75; /* 28/11/2026 : un peu plus foncé (#0e7c86 avant) pour un contraste suffisant sur les fonds clairs */
   --on-primary: #fff;
   --secondary-container: #d3eef1;
   --on-secondary-container: #06282b;
@@ -66,7 +66,7 @@
   --surface-variant: #dce5dc;
   --on-surface: #1b1c17;
   --on-surface-variant: #404942;
-  --outline: #717972;
+  --outline: #5e655f; /* 28/11/2026 : plus foncé (#717972 avant), contraste suffisant pour le texte */
   --outline-variant: #c0c9c0;
   --inverse-surface: #1b1c17;
   --white: #fff;
