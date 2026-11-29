@@ -1952,6 +1952,56 @@
       "permanent": true
     },
     {
+      "source": "/en/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/en/asia/thailand/khao-sok/cheow-lan-lake/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/es/asia/tailandia/khao-sok/lago-cheow-lan/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/de/asien/thailand/khao-sok/cheow-lan-see/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/it/asia/thailandia/khao-sok/lago-cheow-lan/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/nl/azie/thailand/khao-sok/cheow-lan-meer/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/pt/asia/tailandia/khao-sok/lago-cheow-lan/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/pl/azja/tajlandia/khao-sok/jezioro-cheow-lan/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/sv/asien/thailand/khao-sok/cheow-lan-sjon/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/da/asien/thailand/khao-sok/cheow-lan-soen/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/khao-sok/lac-cheow-lan/",
+      "destination": "/no/asia/thailand/khao-sok/cheow-lan-sjoen/",
+      "permanent": true
+    },
+    {
       "source": "/en/asie/thailande/koh-lipe/",
       "destination": "/en/asia/thailand/koh-lipe/",
       "permanent": true
@@ -1999,6 +2049,56 @@
     {
       "source": "/no/asie/thailande/koh-lipe/",
       "destination": "/no/asia/thailand/koh-lipe/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/en/asia/thailand/koh-samui/ang-thong/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/es/asia/tailandia/koh-samui/ang-thong/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/de/asien/thailand/koh-samui/ang-thong/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/it/asia/thailandia/koh-samui/ang-thong/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/nl/azie/thailand/koh-samui/ang-thong/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/pt/asia/tailandia/koh-samui/ang-thong/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/pl/azja/tajlandia/koh-samui/ang-thong/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/sv/asien/thailand/koh-samui/ang-thong/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/da/asien/thailand/koh-samui/ang-thong/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/koh-samui/ang-thong/",
+      "destination": "/no/asia/thailand/koh-samui/ang-thong/",
       "permanent": true
     },
     {
@@ -2152,6 +2252,56 @@
       "permanent": true
     },
     {
+      "source": "/en/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/en/asia/thailand/krabi/4-islands-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/es/asia/tailandia/krabi/tour-4-islas/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/de/asien/thailand/krabi/4-inseln-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/it/asia/thailandia/krabi/tour-4-isole/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/nl/azie/thailand/krabi/4-eilanden-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/pt/asia/tailandia/krabi/tour-4-ilhas/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/pl/azja/tajlandia/krabi/wycieczka-4-wyspy/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/sv/asien/thailand/krabi/4-oar-tur/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/da/asien/thailand/krabi/4-oer-tur/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/krabi/tour-4-iles/",
+      "destination": "/no/asia/thailand/krabi/4-oyer-tur/",
+      "permanent": true
+    },
+    {
       "source": "/en/asie/thailande/krabi-8-jours/",
       "destination": "/en/asia/thailand/krabi-8-days/",
       "permanent": true
@@ -2249,6 +2399,56 @@
     {
       "source": "/no/asie/thailande/phuket/",
       "destination": "/no/asia/thailand/phuket/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/en/asia/thailand/phuket/phi-phi-maya-bay/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/es/asia/tailandia/phuket/phi-phi-maya-bay/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/de/asien/thailand/phuket/phi-phi-maya-bay/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/it/asia/thailandia/phuket/phi-phi-maya-bay/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/nl/azie/thailand/phuket/phi-phi-maya-bay/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/pt/asia/tailandia/phuket/phi-phi-maya-bay/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/pl/azja/tajlandia/phuket/phi-phi-maya-bay/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/sv/asien/thailand/phuket/phi-phi-maya-bay/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/da/asien/thailand/phuket/phi-phi-maya-bay/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/thailande/phuket/phi-phi-maya-bay/",
+      "destination": "/no/asia/thailand/phuket/phi-phi-maya-bay/",
       "permanent": true
     },
     {
@@ -2552,6 +2752,56 @@
       "permanent": true
     },
     {
+      "source": "/en/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/en/asia/vietnam/halong/lan-ha-overnight-cruise/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/es/asia/vietnam/halong/crucero-lan-ha/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/de/asien/vietnam/halong/lan-ha-kreuzfahrt/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/it/asia/vietnam/halong/crociera-lan-ha/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/nl/azie/vietnam/halong/lan-ha-cruise/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/pt/asia/vietname/halong/cruzeiro-lan-ha/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/pl/azja/wietnam/halong/rejs-lan-ha/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/sv/asien/vietnam/halong/lan-ha-kryssning/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/da/asien/vietnam/halong/lan-ha-krydstogt/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/halong/croisiere-lan-ha/",
+      "destination": "/no/asia/vietnam/halong/lan-ha-cruise/",
+      "permanent": true
+    },
+    {
       "source": "/en/asie/vietnam/halong/",
       "destination": "/en/asia/vietnam/halong/",
       "permanent": true
@@ -2702,6 +2952,56 @@
       "permanent": true
     },
     {
+      "source": "/en/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/en/asia/vietnam/hoi-an/basket-boat-cooking-class/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/es/asia/vietnam/hoi-an/barca-cesta-clase-cocina/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/de/asien/vietnam/hoi-an/korbboot-kochkurs/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/it/asia/vietnam/hoi-an/barca-cesta-corso-cucina/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/nl/azie/vietnam/hoi-an/mandboot-kookles/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/pt/asia/vietname/hoi-an/barco-cesto-aula-culinaria/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/pl/azja/wietnam/hoi-an/lodz-koszyk-lekcja-gotowania/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/sv/asien/vietnam/hoi-an/korgbat-matlagningskurs/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/da/asien/vietnam/hoi-an/kurvebad-madlavningskursus/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/hoi-an/panier-bateau-cuisine/",
+      "destination": "/no/asia/vietnam/hoi-an/kurvbat-matlagingskurs/",
+      "permanent": true
+    },
+    {
       "source": "/en/asie/vietnam/",
       "destination": "/en/asia/vietnam/",
       "permanent": true
@@ -2802,6 +3102,56 @@
       "permanent": true
     },
     {
+      "source": "/en/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/en/asia/vietnam/mui-ne/sunrise-dunes-jeep/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/es/asia/vietnam/mui-ne/dunas-en-jeep/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/de/asien/vietnam/mui-ne/duenen-im-jeep/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/it/asia/vietnam/mui-ne/dune-in-jeep/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/nl/azie/vietnam/mui-ne/duinen-per-jeep/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/pt/asia/vietname/mui-ne/dunas-de-jipe/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/pl/azja/wietnam/mui-ne/wydmy-jeepem/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/sv/asien/vietnam/mui-ne/sanddyner-med-jeep/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/da/asien/vietnam/mui-ne/klitter-i-jeep/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/mui-ne/jeep-dunes/",
+      "destination": "/no/asia/vietnam/mui-ne/sanddyner-med-jeep/",
+      "permanent": true
+    },
+    {
       "source": "/en/asie/vietnam/mui-ne-da-lat/",
       "destination": "/en/asia/vietnam/mui-ne-da-lat/",
       "permanent": true
@@ -2899,6 +3249,56 @@
     {
       "source": "/no/asie/vietnam/ninh-binh/",
       "destination": "/no/asia/vietnam/ninh-binh/",
+      "permanent": true
+    },
+    {
+      "source": "/en/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/en/asia/vietnam/ninh-binh/trang-an-mua-cave/",
+      "permanent": true
+    },
+    {
+      "source": "/es/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/es/asia/vietnam/ninh-binh/trang-an-cueva-mua/",
+      "permanent": true
+    },
+    {
+      "source": "/de/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/de/asien/vietnam/ninh-binh/trang-an-mua-hoehle/",
+      "permanent": true
+    },
+    {
+      "source": "/it/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/it/asia/vietnam/ninh-binh/trang-an-grotta-mua/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/nl/azie/vietnam/ninh-binh/trang-an-mua-grot/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/pt/asia/vietname/ninh-binh/trang-an-gruta-mua/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/pl/azja/wietnam/ninh-binh/trang-an-jaskinia-mua/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/sv/asien/vietnam/ninh-binh/trang-an-mua-grottan/",
+      "permanent": true
+    },
+    {
+      "source": "/da/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/da/asien/vietnam/ninh-binh/trang-an-mua-hulen/",
+      "permanent": true
+    },
+    {
+      "source": "/no/asie/vietnam/ninh-binh/trang-an-mua/",
+      "destination": "/no/asia/vietnam/ninh-binh/trang-an-mua-grotten/",
       "permanent": true
     },
     {
