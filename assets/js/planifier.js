@@ -122,6 +122,7 @@
   var next = document.getElementById("ee-next");
   var bar = document.getElementById("ee-progress");
   var photo = document.getElementById("ee-photo");
+  var mobilePhoto = photo?.parentElement.querySelector("[data-sv-quiz-photo]");
   var vtitle = document.getElementById("ee-visual-title");
 
   // Mesure du questionnaire (analytics.js, sans cookie) : démarrage, chaque étape franchie, fin. Jamais le numéro ni l'e-mail.
@@ -295,7 +296,12 @@
     var nav = document.getElementById("ee-nav");
     nav.hidden = step === "done" || step === "sent";
     next.querySelector(".btn__label").textContent = t("Suivant");
-    var c = COUNTRIES[mainDest()];
+    var country = mainDest();
+    var c = COUNTRIES[country];
+    if (mobilePhoto) {
+      var mobileURL = "/assets/img/mobile-heroes/quiz-" + country + "-w560.avif";
+      if (mobilePhoto.getAttribute("srcset") !== mobileURL) mobilePhoto.srcset = mobileURL;
+    }
     if (photo.getAttribute("src") !== c.photo) photo.src = c.photo;
     vtitle.textContent = S.dest.length ? t("Votre voyage – ") + destLabel() : t("Votre voyage sur‑mesure");
     if (i > 0) preloadHighlights();
