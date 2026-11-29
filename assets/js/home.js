@@ -5,6 +5,7 @@
   if (!hero || !box || !col) return;
   function fit() {
     hero.style.height = ''; col.style.top = '';
+    if (matchMedia('(max-width: 599px)').matches) return;
     var hb = hero.getBoundingClientRect();
     var extra = Math.ceil(box.getBoundingClientRect().bottom - hb.top + 28 - (col.getBoundingClientRect().top - hb.top));
     if (extra <= 0) return;
