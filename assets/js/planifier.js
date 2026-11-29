@@ -339,6 +339,9 @@
     var feedback = document.getElementById("ee-save-error");
     var label = button.querySelector(".btn__label");
     var idle = label.textContent;
+    var fields = body.querySelectorAll(".ee-contact input, .ee-contact select");
+    fields.forEach(function (field) { field.disabled = true; });
+    body.setAttribute("aria-busy", "true");
     button.disabled = true;
     feedback.hidden = true;
     label.textContent = t("Envoi…");
@@ -357,6 +360,8 @@
       return;
     } finally {
       submitting = false;
+      fields.forEach(function (field) { field.disabled = false; });
+      body.removeAttribute("aria-busy");
       button.disabled = !phoneOK();
     }
     track("quiz_completed", {});
