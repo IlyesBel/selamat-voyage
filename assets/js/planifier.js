@@ -72,16 +72,40 @@
     adults: 2, children: 0, babies: 0,
     dateMode: "flex", months: [], from: "", to: "",
     duration: null, highlights: [], dunno: true,
-    budget: null, wa: "", email: ""
+    budget: null, wa: "", email: "", cc: "", waTouched: false
   };
-  var PHONE_RE = /^\+?[0-9 ().-]{6,24}$/;
+  // Indicatifs proposés devant le numéro WhatsApp : [code, drapeau, indicatif, exemple de numéro national]. Le numéro est
+  // envoyé au format international (+33 6…) : l'équipe en Malaisie ne peut rien faire d'un « 06… » sans indicatif.
+  var CC = [["FR", "🇫🇷", "33", "6 12 34 56 78"], ["BE", "🇧🇪", "32", "470 12 34 56"], ["CH", "🇨🇭", "41", "78 123 45 67"],
+            ["LU", "🇱🇺", "352", "621 123 456"], ["CA", "🇨🇦", "1", "514 123 4567"], ["GB", "🇬🇧", "44", "7400 123456"],
+            ["DE", "🇩🇪", "49", "1512 3456789"], ["ES", "🇪🇸", "34", "612 34 56 78"], ["IT", "🇮🇹", "39", "312 345 6789"],
+            ["NL", "🇳🇱", "31", "6 12345678"], ["PT", "🇵🇹", "351", "912 345 678"], ["PL", "🇵🇱", "48", "512 345 678"],
+            ["SE", "🇸🇪", "46", "70 123 45 67"], ["DK", "🇩🇰", "45", "20 12 34 56"], ["NO", "🇳🇴", "47", "412 34 567"],
+            ["MY", "🇲🇾", "60", "12 345 6789"], ["US", "🇺🇸", "1", "202 555 0123"]];
+  S.cc = { fr: "FR", en: "GB", de: "DE", es: "ES", it: "IT", nl: "NL", pt: "PT", pl: "PL", sv: "SE", da: "DK", nb: "NO", no: "NO" }[LANG] || "FR";
+  function ccInfo() { return CC.filter(function (c) { return c[0] === S.cc; })[0] || CC[0]; }
+  function phoneIntl() {
+    var raw = S.wa.trim(), digits = raw.replace(/\D/g, "");
+    if (/^(\+|00)/.test(raw)) return "+" + digits.replace(/^00/, "");
+    return "+" + ccInfo()[2] + digits.replace(/^0+/, "");
+  }
+  function phoneShow() {  // numéro lisible pour l'écran de confirmation : « +33 6 12 34 56 78 »
+    var raw = S.wa.trim().replace(/\s+/g, " ");
+    return /^(\+|00)/.test(raw) ? raw.replace(/^00/, "+") : "+" + ccInfo()[2] + " " + raw.replace(/^0+/, "");
+  }
+  function phoneOK() {
+    var raw = S.wa.trim(), all = phoneIntl().replace(/\D/g, "");
+    var national = /^(\+|00)/.test(raw) ? all : raw.replace(/\D/g, "").replace(/^0+/, "");
+    return /^[0-9 ().+\/-]{6,24}$/.test(raw) && national.length >= 6 && all.length >= 8 && all.length <= 15;
+  }
 
   ["adults", "children", "babies"].forEach(function (k) { // nombre de voyageurs venant d'une page pays
     var v = parseInt(params.get(k), 10);
     if (!isNaN(v)) S[k] = Math.max(k === "adults" ? 1 : 0, Math.min(12, v));
   });
 
-  var STEPS = ["destination", "travelers", "dates", "duration", "highlights", "budget", "processing", "done"];
+  // 28/11/2026 : plus d'écran « Analyse de vos envies » (5 s d'attente pour rien) ; « sent » = confirmation après l'envoi
+  var STEPS = ["destination", "travelers", "dates", "duration", "highlights", "budget", "done", "sent"];
   var i = preset.length ? 1 : 0;
 
   var body = document.getElementById("ee-body");
@@ -98,6 +122,21 @@
   }
   var started = false;
   function trackStart() { if (!started) { started = true; track("quiz_started", { step: STEPS[i] }); } }
+
+  function origin() {
+    try { var a = JSON.parse(sessionStorage.getItem("sv_attr") || "null"); if (a) return a; } catch (err) { /* stockage bloqué */ }
+    var ref = "";
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (err) { /* adresse illisible */ }
+    return { landing: location.pathname, ref: ref };
+  }
+  function originText() {
+    var a = origin(), parts = [];
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (a[k]) parts.push(k.slice(4) + "=" + a[k]); });
+    if (a.app) parts.push("app=" + a.app);
+    if (a.ref) parts.push("ref=" + a.ref);
+    if (a.landing) parts.push("arrivée=" + a.landing);
+    return parts.join(" ").slice(0, 280) || "direct";
+  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function destLabel() {
@@ -184,20 +223,31 @@
         o.map(function (x) { return opt("budget", x[0], x[0], x[1], x[2], S.budget === x[0]); }).join("") + "</div>" +
         '<p class="ee__note">' + ico("info") + "<span>" + t("Aucun prix n'est affiché sur le site : nous vous faisons une proposition personnalisée sur WhatsApp.") + "</span></p>";
     },
-    processing: function () {
-      return '<div class="ee-proc"><p class="ee-proc__label" id="ee-proc-label">' + t("Étape 1 sur 3") + '</p><div class="ee-proc__bar"><i id="ee-proc-bar"></i></div>' +
-        '<p class="ee-proc__text" id="ee-proc-text">' + t("Analyse de vos envies") + '</p><div class="ee-proc__dots"><i class="is-on"></i><i></i><i></i></div></div>';
-    },
     done: function () {
       var rows = recap().map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
-      return '<div class="ee-done"><svg class="ee-done__icon" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 49l12 12 25-26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '<h2 class="ee-done__title">' + t("Votre demande d'itinéraire est prête") + '</h2>' +
-        '<p class="ee-done__text">' + t("Laissez-nous votre numéro WhatsApp : nous vous répondons en français avec un itinéraire sur‑mesure et gratuit.") + '</p>' +
-        '<div class="ee-contact"><label class="ee-contact__field"><span>' + t("Votre numéro WhatsApp") + '</span>' +
-        '<input id="ee-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" value="' + esc(S.wa) + '" required></label>' +
-        '<label class="ee-contact__field"><span>' + t("Votre e-mail") + ' <em>' + t("(facultatif)") + '</em></span>' +
+      var c = ccInfo(), bad = S.waTouched && !phoneOK();
+      var opts = CC.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === S.cc ? " selected" : "") + ">" + x[1] + " +" + x[2] + "</option>"; }).join("");
+      return '<div class="ee-done">' +
+        '<h2 class="ee-done__title">' + t("Dernière étape : où vous envoyer votre itinéraire ?") + "</h2>" +
+        '<p class="ee-done__text">' + t("Nous vous répondons en français sur WhatsApp avec un itinéraire sur‑mesure et gratuit.") + "</p>" +
+        '<div class="ee-contact"><div class="ee-contact__field"><label for="ee-wa">' + t("Votre numéro WhatsApp") + "</label>" +
+        '<div class="ee-phone"><select id="ee-cc" aria-label="' + t("Indicatif du pays") + '">' + opts + "</select>" +
+        '<input id="ee-wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="' + c[3] + '" value="' + esc(S.wa) + '" required aria-describedby="ee-wa-err"' + (bad ? ' aria-invalid="true"' : "") + "></div>" +
+        '<p class="ee-err" id="ee-wa-err" role="alert"' + (bad ? "" : " hidden") + ">" + t("Numéro incomplet. Exemple :") + " " + c[3] + "</p></div>" +
+        '<label class="ee-contact__field"><span>' + t("Votre e-mail") + " <em>" + t("(facultatif)") + "</em></span>" +
         '<input id="ee-email" type="email" autocomplete="email" placeholder="' + t("vous@exemple.fr") + '" value="' + esc(S.email) + '"></label></div>' +
-        '<dl class="ee-recap">' + rows + "</dl></div>";
+        '<button class="btn btn--filled btn--lg ee-send" type="submit"' + (phoneOK() ? "" : " disabled") + '><span class="btn__label">' + t("Recevoir mon itinéraire sur WhatsApp") + "</span></button>" +
+        '<details class="ee-recap-wrap"><summary>' + t("Voir le récapitulatif de ma demande") + '</summary><dl class="ee-recap">' + rows + "</dl></details>" +
+        '<button type="button" class="ee-link" data-back>' + t("Modifier mes réponses") + "</button></div>";
+    },
+    sent: function () {
+      return '<div class="ee-done ee-sent"><svg class="ee-done__icon" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 49l12 12 25-26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '<h2 class="ee-done__title">' + t("C'est envoyé, merci !") + "</h2>" +
+        '<p class="ee-done__text">' + t("Nous vous écrivons sur WhatsApp au numéro") + " <b>" + esc(phoneShow()) + "</b> " + t("dans les minutes qui viennent.") + "</p>" +
+        '<a class="btn btn--filled btn--lg ee-send" href="' + esc(waURL()) + '" target="_blank" rel="noopener"><span class="btn__label">' + t("Ouvrir WhatsApp") + "</span></a>" +
+        '<p class="ee-small">' + t("WhatsApp ne s'est pas ouvert ? Touchez le bouton ci-dessus pour nous envoyer votre demande.") + "</p>" +
+        '<p class="ee-small">' + t("Pas de WhatsApp sur cet appareil ?") + ' <a href="' + esc(mailURL()) + '">' + t("Envoyez-nous votre demande par e-mail") + "</a></p>" +
+        '<button type="button" class="ee-link" data-back>' + t("Modifier ma demande") + "</button></div>";
     }
   };
 
@@ -223,7 +273,7 @@
       case "duration": return !!S.duration;
       case "highlights": return S.dunno || S.highlights.length > 0;
       case "budget": return !!S.budget;
-      case "done": return PHONE_RE.test(S.wa.trim());
+      case "done": return phoneOK();
       default: return true;
     }
   }
@@ -238,34 +288,24 @@
     bar.style.width = Math.min(100, Math.round((Math.min(i, questions) + 1) / (questions + 1) * 100)) + "%";
     back.disabled = i === 0;
     next.disabled = !valid();
-    foot.hidden = step === "processing";
     var nav = document.getElementById("ee-nav");
-    nav.classList.toggle("ee__nav--single", step === "done");
-    back.hidden = step === "done";
-    next.querySelector(".btn__label").textContent = step === "done" ? t("Recevoir mon itinéraire sur WhatsApp") : t("Suivant");
+    nav.hidden = step === "done" || step === "sent";
+    next.querySelector(".btn__label").textContent = t("Suivant");
     var c = COUNTRIES[mainDest()];
     if (photo.getAttribute("src") !== c.photo) photo.src = c.photo;
     vtitle.textContent = S.dest.length ? t("Votre voyage – ") + destLabel() : t("Votre voyage sur‑mesure");
-    if (step === "processing") runProcessing();
+    if (i > 0) preloadHighlights();
     var first = body.querySelector("button, input");
     if (render.focus && first) first.focus({ preventScroll: true });
     render.focus = true;
   }
 
-  function runProcessing() {
-    var texts = [t("Analyse de vos envies"), t("Choix des étapes et des excursions"), t("Préparation de votre itinéraire")];
-    var n = 0;
-    function tick() {
-      document.getElementById("ee-proc-label").textContent = t("Étape ") + (n + 1) + t(" sur 3");
-      document.getElementById("ee-proc-text").textContent = texts[n];
-      var dots = body.querySelectorAll(".ee-proc__dots i");
-      dots.forEach(function (d, k) { d.classList.toggle("is-on", k === n); });
-      var b = document.getElementById("ee-proc-bar");
-      b.style.transition = "none"; b.style.width = "0";
-      requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.transition = ""; b.style.width = "100%"; }); });
-      setTimeout(function () { if (++n < 3) tick(); else { i++; render(); } }, 1700);
-    }
-    tick();
+  // Photos de l'étape « Qu'aimeriez-vous voir ? » chargées dès le choix du pays (elles apparaissaient avec un temps de retard)
+  var preloaded = {};
+  function preloadHighlights() {
+    (S.dest.length ? S.dest : []).concat(["malaisie"]).forEach(function (d) {
+      (HIGHLIGHTS[d] || []).forEach(function (x) { if (!preloaded[x[1]]) { preloaded[x[1]] = 1; new Image().src = x[1]; } });
+    });
   }
 
   function consecutive(list) {
@@ -274,32 +314,51 @@
     return true;
   }
 
-  function sendWhatsApp() {
-    // Enregistre la demande (base du VPS + notification Discord, via /api/lead) sans attendre la réponse,
-    // pour que l'ouverture de WhatsApp reste liée au clic (sinon le navigateur la bloque).
-    var answers = {};
-    recap().forEach(function (r) { answers[r[0]] = r[1]; });
-    try {
-      // « /api/lead/ » avec la barre finale : le site ajoute cette barre à toutes les adresses (trailingSlash),
-      // sans elle la demande passait par une redirection en plus.
-      fetch("/api/lead/", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ whatsapp: S.wa.trim(), email: S.email.trim(), answers: answers, source: location.pathname }) })
-        .then(function (r) { if (!r.ok) track("lead_save_failed", { status: r.status }); })
-        .catch(function () { track("lead_save_failed", { status: "network" }); });
-    } catch (err) { /* ancien navigateur : WhatsApp s'ouvre quand même */ }
-    // Mesure d'audience (analytics.js) : seulement les choix du questionnaire, jamais le numéro ni l'e-mail.
-    track("quiz_completed", { answers: answers, with_email: !!S.email.trim() });
-    // message WhatsApp : en français sur le site français, en anglais ailleurs (l'équipe répond en anglais)
+  function messageLines() {
     var lines = [LANG === "fr" ? "Bonjour Selamat Voyage ! Voici ma demande d'itinéraire sur-mesure :" : "Hello Selamat Voyage! Here is my custom itinerary request:", ""];
     recap().forEach(function (r) { lines.push("• " + r[0] + " : " + r[1]); });
     lines.push("", LANG === "fr" ? "Merci !" : "Thank you!");
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    return lines;
+  }
+  function waURL() { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(messageLines().join("\n")); }
+  function mailURL() {
+    var lines = messageLines().concat(["", "WhatsApp : " + phoneIntl()]);
+    return "mailto:selamatvoyage@gmail.com?subject=" + encodeURIComponent(LANG === "fr" ? "Ma demande d'itinéraire" : "My itinerary request") +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function sendWhatsApp() {
+    // Enregistre la demande (base du VPS, via /api/lead/) sans attendre la réponse, pour que l'ouverture de WhatsApp
+    // reste liée au clic (sinon le navigateur la bloque). Puis écran de confirmation avec un bouton « Ouvrir WhatsApp »
+    // de secours : dans le navigateur intégré d'Instagram ou de Facebook, l'ouverture automatique peut échouer.
+    var answers = {};
+    recap().forEach(function (r) { answers[r[0]] = r[1]; });
+    answers.Origine = originText();
+    try {
+      // « /api/lead/ » avec la barre finale : le site ajoute cette barre à toutes les adresses (trailingSlash).
+      fetch("/api/lead/", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ whatsapp: phoneIntl(), email: S.email.trim(), answers: answers, source: (location.pathname + " | " + originText()).slice(0, 200) }) })
+        .then(function (r) { if (!r.ok) track("lead_save_failed", { status: r.status }); })
+        .catch(function () { track("lead_save_failed", { status: "network" }); });
+    } catch (err) { /* ancien navigateur : WhatsApp s'ouvre quand même */ }
+    // Mesure d'audience (analytics.js) : seulement les choix du questionnaire et l'origine, jamais le numéro ni l'e-mail.
+    var o = origin();
+    track("quiz_completed", { answers: answers, with_email: !!S.email.trim(), country_code: ccInfo()[0],
+      utm_source: o.utm_source || null, utm_campaign: o.utm_campaign || null, in_app: o.app || null });
+    var w = null;
+    try { w = window.open(waURL(), "_blank", "noopener"); } catch (err) { /* bloqué */ }
+    track("whatsapp_open", { from: "quiz" });
+    i = STEPS.indexOf("sent");
+    render();
+    var box = host || document.getElementById("ee");
+    if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: "smooth" });
   }
 
   // ---------- interactions ----------
   body.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
+    if (b.hasAttribute("data-back")) { i = STEPS[i] === "sent" ? STEPS.indexOf("done") : 0; render(); return; }
     trackStart();
     var g = b.dataset.group, v = b.dataset.value;
     if (g === "dest") {
@@ -339,18 +398,39 @@
       (b.hasAttribute("data-dunno") && body.querySelector("[data-dunno]"));
     if (again && !again.disabled) again.focus({ preventScroll: true });
   });
+  // État du numéro : bouton d'envoi actif seulement si le numéro est complet ; message d'aide affiché après la saisie
+  // (en quittant le champ ou en essayant d'envoyer), et retiré dès que le numéro devient valide.
+  function phoneState(show) {
+    var ok = phoneOK(), send = body.querySelector(".ee-send"), err = document.getElementById("ee-wa-err"), inp = document.getElementById("ee-wa");
+    if (send && send.tagName === "BUTTON") send.disabled = !ok;
+    if (show && S.wa.trim()) S.waTouched = true;
+    if (err) err.hidden = ok || !S.waTouched;
+    if (inp) { if (!ok && S.waTouched) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid"); }
+  }
+  body.addEventListener("focusout", function (e) { if (e.target.id === "ee-wa") phoneState(true); });
   body.addEventListener("change", function (e) {
+    if (e.target.id === "ee-cc") {
+      S.cc = e.target.value;
+      var inp = document.getElementById("ee-wa"), err = document.getElementById("ee-wa-err");
+      if (inp) inp.placeholder = ccInfo()[3];
+      if (err) err.textContent = t("Numéro incomplet. Exemple :") + " " + ccInfo()[3];
+      phoneState(false);
+    }
     if (e.target.id === "ee-from") { S.from = e.target.value; if (S.to && S.to < S.from) S.to = ""; render.focus = false; render(); }
     if (e.target.id === "ee-to") { S.to = e.target.value; next.disabled = !valid(); }
   });
   body.addEventListener("input", function (e) {
-    if (e.target.id === "ee-wa") { S.wa = e.target.value; next.disabled = !valid(); }
+    if (e.target.id === "ee-wa") { S.wa = e.target.value; phoneState(false); }
     if (e.target.id === "ee-email") { S.email = e.target.value; }
   });
   document.getElementById("ee").addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!valid()) return;
-    if (STEPS[i] === "done") { sendWhatsApp(); return; }
+    if (STEPS[i] === "sent") return;
+    if (!valid()) {
+      if (STEPS[i] === "done") { S.waTouched = true; phoneState(true); var inp = document.getElementById("ee-wa"); if (inp) inp.focus(); }
+      return;
+    }
+    if (STEPS[i] === "done") { track("quiz_answered", { step: "done", step_index: i + 1 }); sendWhatsApp(); return; }
     trackStart();
     track("quiz_answered", { step: STEPS[i], step_index: i + 1 });
     i++;
@@ -361,7 +441,6 @@
   back.addEventListener("click", function () {
     if (i === 0) return;
     i--;
-    if (STEPS[i] === "processing") i--;
     render();
   });
 
@@ -380,6 +459,11 @@
       render();
       host.scrollIntoView({ behavior: "smooth" });
     });
+  }
+
+  var fab = document.querySelector(".wa-fab"), form = document.getElementById("ee");
+  if (fab && form && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { fab.classList.toggle("wa-fab--away", en[0].isIntersecting); }, { threshold: 0.1 }).observe(form);
   }
 
   render.focus = false;

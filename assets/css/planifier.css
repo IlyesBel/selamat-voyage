@@ -194,3 +194,23 @@
   .ee__trust { column-gap: 20px; }
   .ee__trust span + span { padding-left: 0; border-left: 0; }
 }
+
+/* ---------- Fin du questionnaire (28/11/2026) : numéro au format international, envoi juste sous le numéro,
+   récapitulatif repliable, écran de confirmation avec WhatsApp et e-mail en secours ---------- */
+.ee-done .ee-contact { width: 100%; text-align: left; }
+.ee-contact__field label { font-size: 14px; font-weight: 500; }
+.ee-phone { display: flex; gap: 8px; margin-top: 6px; }
+.ee-phone select { flex: 0 0 auto; height: 48px; padding: 0 8px; border: 1px solid var(--outline); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; color: inherit; }
+.ee-phone input { flex: 1 1 auto; min-width: 0; }
+.ee-phone input[aria-invalid="true"] { border-color: #b3261e; }
+.ee-err { margin-top: 6px; color: #b3261e; font-size: 13px; line-height: 18px; text-align: left; }
+.ee-send { width: 100%; }
+.ee-send:disabled { opacity: .45; cursor: default; }
+.ee-send.btn--filled:disabled::before { opacity: 0; }
+.ee-recap-wrap { width: 100%; text-align: left; }
+.ee-recap-wrap summary { cursor: pointer; padding: 8px 0; color: var(--primary); font-size: 14px; font-weight: 500; }
+.ee-recap-wrap[open] summary { margin-bottom: 8px; }
+.ee-link { padding: 8px; color: var(--on-surface-variant); font-size: 14px; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+.ee-small { max-width: 340px; color: var(--on-surface-variant); font-size: 13px; line-height: 18px; }
+.ee-small a { color: var(--primary); text-decoration: underline; }
+.ee-sent .ee-done__text b { color: var(--on-surface); white-space: nowrap; }
