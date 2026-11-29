@@ -1,4 +1,8 @@
 @media (max-width: 599px) {
+  :root {
+    --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+  }
   .site-header .hero:has(.hcta) { height: auto; }
   .hero:has(.hcta) .hero__title-wrap { min-width: 0; }
   .hero:has(.hcta) .hero__title {
