@@ -1,0 +1,32 @@
+.nav { position: relative; }
+.langs--header { position: relative; flex: 0 0 auto; margin-inline-start: .65rem; }
+.langs--header .market { white-space: nowrap; padding: .45rem .6rem; color: inherit; cursor: pointer; }
+.langs--header .langs__menu { position: absolute; z-index: 31; top: calc(100% + .3rem); bottom: auto; right: 0; left: auto; margin: 0; max-height: min(60vh, 22rem); overflow: auto; }
+.langs--header:not([open]) .langs__menu { display: none; }
+.ee-locale-header { position: absolute; top: 0; right: 0; z-index: 10; margin: .6rem .9rem; }
+.ee-locale-header .langs--header .market { background: #f8f6ef; border-radius: .5rem; }
+.wa-fab--overlap { opacity: 0; visibility: hidden; pointer-events: none; }
+.compare__scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.quality-entry { max-width: 52rem; margin: 2rem auto; padding-inline: 1rem; }
+.quality-entry h2, .quality-feature-title { font: inherit; font-weight: 650; }
+.quality-entry ul { list-style: none; display: flex; flex-wrap: wrap; padding: 0; gap: .6rem 1.1rem; }
+.tmosaic__side:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.tmosaic__side:has(> :only-child) { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.tmosaic__side > :nth-child(3):last-child { grid-column: span 2; }
+.ee-done .ee-small { overflow-wrap: anywhere; }
+.ee-phone select { width: min(42%, 8.8rem); }
+.ee-done .ee-send { max-width: 100%; min-width: 0; min-height: 40px; height: auto; white-space: normal; }
+.ee-done .ee-send .btn__label { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+.ee-done .ee-contact, .ee-done .ee-contact__field, .ee-done input { max-width: 100%; min-width: 0; }
+.ee-small > a { text-decoration: underline; text-underline-offset: .12em; }
+.tsticky .btn__label { white-space: normal; text-align: center; }
+@media (max-width: 767px) {
+  .nav > .langs--header { position: absolute; right: 3.25rem; top: 50%; transform: translateY(-50%); margin: 0; }
+  .ee-locale-header { position: relative; display: flex; justify-content: flex-end; margin: 0; padding: .25rem .75rem; }
+  .langs--header .market { padding-inline: .22rem; font-size: .8rem; }
+  .langs--header .langs__globe { display: none; }
+  .tsticky .btn__label { font-size: .84rem; }
+}
+@media (max-width: 400px) {
+  body:has(.hcta a[href*="wa.me/"]) .wa-fab { display: none; }
+}

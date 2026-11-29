@@ -1,6 +1,5 @@
-/* Questionnaire Selamat Voyage.
-   Aucun prix. La fin enregistre la demande (/api/lead/ : numéro, e-mail facultatif, réponses) puis ouvre WhatsApp
-   avec un message pré-rempli contenant les réponses. ?dest=malaisie|vietnam|thailande (ou plusieurs, séparés par des virgules) pré-sélectionne les pays. */
+/* Questionnaire Selamat Voyage. L'API confirme l'enregistrement avant d'afficher le succès.
+   Le voyageur peut aussi prendre contact par e-mail ou ouvrir un brouillon WhatsApp. */
 (function () {
   "use strict";
 
@@ -47,8 +46,7 @@
   var COUNTRIES = {
     malaisie: { name: t("Malaisie"), photo: IMG + "malaisie-paysage-w1080.webp", thumb: IMG + "tioman-snorkeling-w500.webp" },
     vietnam: { name: t("Vietnam"), photo: IMG + "vietnam/ha-giang-2-w1080.webp", thumb: IMG + "vietnam/ha-giang-2-w500.webp" },
-    thailande: { name: t("Thaïlande"), photo: TL + "thailand-krabi-maya-bay-1b154-w1080.webp", thumb: TL + "thailand-ang-thong-marine-nationalpark-b46f9-w480.webp" },
-    combine: { name: t("Combiné"), photo: IMG + "langkawi-croisiere-bbq-2-w1080.webp", thumb: IMG + "langkawi-croisiere-bbq-2-w500.webp", sub: t("Malaisie + Thaïlande ou Vietnam") }
+    thailande: { name: t("Thaïlande"), photo: TL + "thailand-krabi-maya-bay-1b154-w1080.webp", thumb: TL + "thailand-ang-thong-marine-nationalpark-b46f9-w480.webp" }
   };
   var HIGHLIGHTS = {
     malaisie: [["Langkawi", IMG + "langkawi-skycab-w500.webp"], ["Tioman", IMG + "tioman-snorkeling-2-w500.webp"],
@@ -66,7 +64,16 @@
   var params = new URLSearchParams(location.search);
   // Questionnaire intégré en section (#quiz) sur les pages du site : le pays de la page est présélectionné.
   var host = document.getElementById("quiz");
-  var preset = (params.get("dest") || (host && host.getAttribute("data-dest")) || "").split(",").filter(function (d) { return COUNTRIES[d]; });
+  function selectedCountries(value) {
+    var keys = (value || "").split(",");
+    var countries = ["malaisie", "vietnam", "thailande"].filter(function (d) { return keys.includes(d); });
+    return !countries.length && keys.includes("combine") ? ["malaisie"] : countries;
+  }
+  var requested = params.get("dest") || (host && host.getAttribute("data-dest")) || "";
+  var preset = selectedCountries(requested);
+  var chooseCombination = requested === "combine";
+  var submitting = false;
+  var saveFailed = false;
   var S = {
     dest: preset,
     adults: 2, children: 0, babies: 0,
@@ -83,20 +90,21 @@
             ["SE", "🇸🇪", "46", "70 123 45 67"], ["DK", "🇩🇰", "45", "20 12 34 56"], ["NO", "🇳🇴", "47", "412 34 567"],
             ["MY", "🇲🇾", "60", "12 345 6789"], ["US", "🇺🇸", "1", "202 555 0123"]];
   S.cc = { fr: "FR", en: "GB", de: "DE", es: "ES", it: "IT", nl: "NL", pt: "PT", pl: "PL", sv: "SE", da: "DK", nb: "NO", no: "NO" }[LANG] || "FR";
+  var regionNames = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames([LANG], { type: "region" }) : null;
   function ccInfo() { return CC.filter(function (c) { return c[0] === S.cc; })[0] || CC[0]; }
   function phoneIntl() {
     var raw = S.wa.trim(), digits = raw.replace(/\D/g, "");
     if (/^(\+|00)/.test(raw)) return "+" + digits.replace(/^00/, "");
-    return "+" + ccInfo()[2] + digits.replace(/^0+/, "");
+    return "+" + ccInfo()[2] + (S.cc === "IT" ? digits : digits.replace(/^0+/, ""));
   }
   function phoneShow() {  // numéro lisible pour l'écran de confirmation : « +33 6 12 34 56 78 »
     var raw = S.wa.trim().replace(/\s+/g, " ");
-    return /^(\+|00)/.test(raw) ? raw.replace(/^00/, "+") : "+" + ccInfo()[2] + " " + raw.replace(/^0+/, "");
+    return /^(\+|00)/.test(raw) ? raw.replace(/^00/, "+") : "+" + ccInfo()[2] + " " + (S.cc === "IT" ? raw : raw.replace(/^0+/, ""));
   }
   function phoneOK() {
     var raw = S.wa.trim(), all = phoneIntl().replace(/\D/g, "");
     var national = /^(\+|00)/.test(raw) ? all : raw.replace(/\D/g, "").replace(/^0+/, "");
-    return /^[0-9 ().+\/-]{6,24}$/.test(raw) && national.length >= 6 && all.length >= 8 && all.length <= 15;
+    return /^\+?[0-9 ().-]{6,24}$/.test(raw) && national.length >= 6 && /^[1-9]\d{7,14}$/.test(all);
   }
 
   ["adults", "children", "babies"].forEach(function (k) { // nombre de voyageurs venant d'une page pays
@@ -106,7 +114,7 @@
 
   // 28/11/2026 : plus d'écran « Analyse de vos envies » (5 s d'attente pour rien) ; « sent » = confirmation après l'envoi
   var STEPS = ["destination", "travelers", "dates", "duration", "highlights", "budget", "done", "sent"];
-  var i = preset.length ? 1 : 0;
+  var i = preset.length && !chooseCombination ? 1 : 0;
 
   var body = document.getElementById("ee-body");
   var foot = document.getElementById("ee-foot");
@@ -123,27 +131,12 @@
   var started = false;
   function trackStart() { if (!started) { started = true; track("quiz_started", { step: STEPS[i] }); } }
 
-  function origin() {
-    try { var a = JSON.parse(sessionStorage.getItem("sv_attr") || "null"); if (a) return a; } catch (err) { /* stockage bloqué */ }
-    var ref = "";
-    try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (err) { /* adresse illisible */ }
-    return { landing: location.pathname, ref: ref };
-  }
-  function originText() {
-    var a = origin(), parts = [];
-    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (a[k]) parts.push(k.slice(4) + "=" + a[k]); });
-    if (a.app) parts.push("app=" + a.app);
-    if (a.ref) parts.push("ref=" + a.ref);
-    if (a.landing) parts.push("arrivée=" + a.landing);
-    return parts.join(" ").slice(0, 280) || "direct";
-  }
-
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function destLabel() {
     if (!S.dest.length) return t("Asie du Sud-Est");
     return S.dest.map(function (d) { return COUNTRIES[d].name; }).join(" + ");
   }
-  function mainDest() { return S.dest.filter(function (d) { return d !== "combine"; })[0] || (S.dest[0] === "combine" ? "combine" : "malaisie"); }
+  function mainDest() { return S.dest[0] || "malaisie"; }
 
   function opt(group, value, label, sub, icon, selected, star) {
     return '<button type="button" class="ee-opt' + (sub ? " ee-opt--tall" : "") + '" data-group="' + group + '" data-value="' + esc(value) + '" aria-pressed="' + (selected ? "true" : "false") + '">' +
@@ -164,11 +157,11 @@
   var R = {
     destination: function () {
       var h = head(t("Où souhaitez-vous partir ?"), t("Vous pouvez choisir plusieurs pays."), false) + '<div class="ee-options">';
-      ["malaisie", "vietnam", "thailande", "combine"].forEach(function (k, n) {
+      ["malaisie", "vietnam", "thailande"].forEach(function (k, n) {
         var c = COUNTRIES[k];
         h += photoOpt("dest", k, c.name, n === 0 ? t("Notre spécialité : nous y vivons depuis 4 ans") : c.sub, c.thumb, S.dest.indexOf(k) > -1, false);
       });
-      return h + "</div>";
+      return h + "</div>" + (chooseCombination ? '<p class="ee-small">' + t("Choisissez au moins deux pays pour combiner votre voyage.") + "</p>" : "");
     },
     travelers: function () {
       function row(key, label, sub, min) {
@@ -195,9 +188,10 @@
         }
         h += "</div>";
       } else {
-        var min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
-        h += '<div class="ee-dates"><label>' + t("Départ") + '<input type="date" id="ee-from" min="' + min + '" value="' + S.from + '"></label>' +
-          '<label>' + t("Retour") + '<input type="date" id="ee-to" min="' + (S.from || min) + '" value="' + S.to + '"></label></div>';
+        var min = localDay();
+        h += '<div class="ee-dates"><label>' + t("Départ") + '<input type="date" id="ee-from" min="' + min + '" value="' + S.from + '" aria-describedby="ee-date-error"></label>' +
+          '<label>' + t("Retour") + '<input type="date" id="ee-to" min="' + (S.from >= min ? S.from : min) + '" value="' + S.to + '" aria-describedby="ee-date-error"></label></div>' +
+          '<p class="ee-err" id="ee-date-error" role="alert"' + (datesInvalid() ? "" : " hidden") + ">" + t("Vérifiez que le départ est à venir et que le retour n’est pas avant le départ.") + "</p>";
       }
       return h;
     },
@@ -207,9 +201,7 @@
         o.map(function (x) { return opt("duration", x[0], x[1], x[2], "cal", S.duration === x[0], x[0] === "10-14"); }).join("") + "</div>" + RECO;
     },
     highlights: function () {
-      var keys = S.dest.filter(function (d) { return HIGHLIGHTS[d]; });
-      if (S.dest.indexOf("combine") > -1 || !keys.length) keys = keys.length ? keys : ["malaisie"];
-      if (S.dest.indexOf("combine") > -1 && keys.indexOf("malaisie") < 0) keys.unshift("malaisie");
+      var keys = S.dest.length ? S.dest : ["malaisie"];
       var h = head(t("Qu'aimeriez-vous voir ?"), t("Sélectionnez les options de votre choix."), false) +
         '<button type="button" role="checkbox" class="ee-dunno" data-dunno aria-checked="' + S.dunno + '">' + CHECK + "<span>" + t("Je ne sais pas – conseillez-moi") + "</span></button><div class=\"ee-options\">";
       keys.forEach(function (k) {
@@ -226,28 +218,32 @@
     done: function () {
       var rows = recap().map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
       var c = ccInfo(), bad = S.waTouched && !phoneOK();
-      var opts = CC.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === S.cc ? " selected" : "") + ">" + x[1] + " +" + x[2] + "</option>"; }).join("");
+      var opts = CC.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === S.cc ? " selected" : "") + ">" + esc((regionNames ? regionNames.of(x[0]) : x[0]) + " +" + x[2]) + "</option>"; }).join("");
       return '<div class="ee-done">' +
         '<h2 class="ee-done__title">' + t("Dernière étape : où vous envoyer votre itinéraire ?") + "</h2>" +
         '<p class="ee-done__text">' + t("Nous vous répondons en français sur WhatsApp avec un itinéraire sur‑mesure et gratuit.") + "</p>" +
         '<div class="ee-contact"><div class="ee-contact__field"><label for="ee-wa">' + t("Votre numéro WhatsApp") + "</label>" +
         '<div class="ee-phone"><select id="ee-cc" aria-label="' + t("Indicatif du pays") + '">' + opts + "</select>" +
-        '<input id="ee-wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="' + c[3] + '" value="' + esc(S.wa) + '" required aria-describedby="ee-wa-err"' + (bad ? ' aria-invalid="true"' : "") + "></div>" +
+        '<input id="ee-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="' + c[3] + '" value="' + esc(S.wa) + '" required aria-describedby="ee-wa-err ee-phone-help"' + (bad ? ' aria-invalid="true"' : "") + "></div>" +
+        '<p class="ee-small" id="ee-phone-help">' + t("Vous pouvez aussi saisir votre numéro international avec +.") + '</p>' +
         '<p class="ee-err" id="ee-wa-err" role="alert"' + (bad ? "" : " hidden") + ">" + t("Numéro incomplet. Exemple :") + " " + c[3] + "</p></div>" +
         '<label class="ee-contact__field"><span>' + t("Votre e-mail") + " <em>" + t("(facultatif)") + "</em></span>" +
         '<input id="ee-email" type="email" autocomplete="email" placeholder="' + t("vous@exemple.fr") + '" value="' + esc(S.email) + '"></label></div>' +
         '<button class="btn btn--filled btn--lg ee-send" type="submit"' + (phoneOK() ? "" : " disabled") + '><span class="btn__label">' + t("Recevoir mon itinéraire sur WhatsApp") + "</span></button>" +
+        '<p class="ee-err" id="ee-save-error" role="alert"' + (saveFailed ? "" : " hidden") + ">" + t("L’enregistrement a échoué. Vos réponses sont conservées ici. Réessayez ou contactez-nous directement.") + '</p>' +
+        '<p class="ee-small"><a href="' + esc(mailURL()) + '">' + t("Envoyez-nous votre demande par e-mail") + '</a> · <a href="' + esc(waURL()) + '" target="_blank" rel="noopener">' + t("Ouvrir WhatsApp") + '</a></p>' +
+        '<p class="ee-small"><a href="' + esc(document.querySelector('a[data-sv-privacy]')?.getAttribute("href") || "/protection-des-donnees-personnelles/") + '">' + t("Protection des données personnelles") + '</a></p>' +
         '<details class="ee-recap-wrap"><summary>' + t("Voir le récapitulatif de ma demande") + '</summary><dl class="ee-recap">' + rows + "</dl></details>" +
         '<button type="button" class="ee-link" data-back>' + t("Modifier mes réponses") + "</button></div>";
     },
     sent: function () {
       return '<div class="ee-done ee-sent"><svg class="ee-done__icon" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 49l12 12 25-26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '<h2 class="ee-done__title">' + t("C'est envoyé, merci !") + "</h2>" +
-        '<p class="ee-done__text">' + t("Nous vous écrivons sur WhatsApp au numéro") + " <b>" + esc(phoneShow()) + "</b> " + t("dans les minutes qui viennent.") + "</p>" +
+        '<h2 class="ee-done__title" tabindex="-1">' + t("Votre demande est enregistrée.") + "</h2>" +
+        '<p class="ee-done__text">' + t("Nous vous écrivons sur WhatsApp au numéro") + " <b>" + esc(phoneShow()) + "</b>.</p>" +
         '<a class="btn btn--filled btn--lg ee-send" href="' + esc(waURL()) + '" target="_blank" rel="noopener"><span class="btn__label">' + t("Ouvrir WhatsApp") + "</span></a>" +
-        '<p class="ee-small">' + t("WhatsApp ne s'est pas ouvert ? Touchez le bouton ci-dessus pour nous envoyer votre demande.") + "</p>" +
+        '<p class="ee-small">' + t("Pour ouvrir la conversation, utilisez ce bouton. Le message reste à envoyer dans WhatsApp.") + "</p>" +
         '<p class="ee-small">' + t("Pas de WhatsApp sur cet appareil ?") + ' <a href="' + esc(mailURL()) + '">' + t("Envoyez-nous votre demande par e-mail") + "</a></p>" +
-        '<button type="button" class="ee-link" data-back>' + t("Modifier ma demande") + "</button></div>";
+        "</div>";
     }
   };
 
@@ -260,16 +256,24 @@
     else if (S.months.length) when = S.months.map(function (k) { var p = k.split("-"); return MONTHS_LONG[p[1] - 1] + " " + p[0]; }).join(", ");
     else when = t("Dates flexibles");
     var DUR = { "3-5": t("3 à 5 jours"), "6-9": t("6 à 9 jours"), "10-14": t("10 à 14 jours"), "15+": t("15 jours et plus") };
-    return [[t("Destination"), destLabel()], [t("Voyageurs"), trav], [t("Quand"), when], [t("Durée"), DUR[S.duration] || "—"],
+    var days = exactDays();
+    return [[t("Destination"), destLabel()], [t("Voyageurs"), trav], [t("Quand"), when], [t("Durée"), days ? days + (days === 1 ? t(" jour") : t(" jours")) : DUR[S.duration] || "—"],
             [t("Envies"), S.dunno && !S.highlights.length ? t("Conseillez-moi") : S.highlights.join(", ") || "—"],
             [t("Budget"), S.budget || "—"]];
   }
-  function fmt(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function fmt(iso) { return new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(iso)); }
+
+  function localDay() {
+    var now = new Date();
+    return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  function datesInvalid() { return Boolean((S.from && S.from < localDay()) || (S.from && S.to && S.to < S.from)); }
+  function exactDays() { return S.dateMode === "cal" && S.from && S.to && !datesInvalid() ? (Date.parse(S.to) - Date.parse(S.from)) / 86400000 + 1 : 0; }
 
   function valid() {
     switch (STEPS[i]) {
-      case "destination": return S.dest.length > 0;
-      case "dates": return S.dateMode === "flex" ? true : !!S.from;
+      case "destination": return S.dest.length >= (chooseCombination ? 2 : 1);
+      case "dates": return S.dateMode === "flex" || Boolean(S.from && !datesInvalid());
       case "duration": return !!S.duration;
       case "highlights": return S.dunno || S.highlights.length > 0;
       case "budget": return !!S.budget;
@@ -295,7 +299,7 @@
     if (photo.getAttribute("src") !== c.photo) photo.src = c.photo;
     vtitle.textContent = S.dest.length ? t("Votre voyage – ") + destLabel() : t("Votre voyage sur‑mesure");
     if (i > 0) preloadHighlights();
-    var first = body.querySelector("button, input");
+    var first = body.querySelector(step === "sent" ? "h2" : "button, input");
     if (render.focus && first) first.focus({ preventScroll: true });
     render.focus = true;
   }
@@ -315,39 +319,47 @@
   }
 
   function messageLines() {
-    var lines = [LANG === "fr" ? "Bonjour Selamat Voyage ! Voici ma demande d'itinéraire sur-mesure :" : "Hello Selamat Voyage! Here is my custom itinerary request:", ""];
+    var lines = [t("Bonjour Selamat Voyage ! Voici ma demande d’itinéraire sur mesure."), ""];
     recap().forEach(function (r) { lines.push("• " + r[0] + " : " + r[1]); });
-    lines.push("", LANG === "fr" ? "Merci !" : "Thank you!");
+    lines.push("", t("Merci !"));
     return lines;
   }
   function waURL() { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(messageLines().join("\n")); }
   function mailURL() {
-    var lines = messageLines().concat(["", "WhatsApp : " + phoneIntl()]);
-    return "mailto:selamatvoyage@gmail.com?subject=" + encodeURIComponent(LANG === "fr" ? "Ma demande d'itinéraire" : "My itinerary request") +
+    var lines = messageLines();
+    return "mailto:selamatvoyage@gmail.com?subject=" + encodeURIComponent(t("Ma demande d’itinéraire")) +
       "&body=" + encodeURIComponent(lines.join("\n"));
   }
 
-  function sendWhatsApp() {
-    // Enregistre la demande (base du VPS, via /api/lead/) sans attendre la réponse, pour que l'ouverture de WhatsApp
-    // reste liée au clic (sinon le navigateur la bloque). Puis écran de confirmation avec un bouton « Ouvrir WhatsApp »
-    // de secours : dans le navigateur intégré d'Instagram ou de Facebook, l'ouverture automatique peut échouer.
+  async function saveRequest() {
+    if (submitting) return;
+    submitting = true;
+    saveFailed = false;
+    var button = body.querySelector(".ee-send");
+    var feedback = document.getElementById("ee-save-error");
+    var label = button.querySelector(".btn__label");
+    var idle = label.textContent;
+    button.disabled = true;
+    feedback.hidden = true;
+    label.textContent = t("Envoi…");
     var answers = {};
     recap().forEach(function (r) { answers[r[0]] = r[1]; });
-    answers.Origine = originText();
     try {
-      // « /api/lead/ » avec la barre finale : le site ajoute cette barre à toutes les adresses (trailingSlash).
-      fetch("/api/lead/", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ whatsapp: phoneIntl(), email: S.email.trim(), answers: answers, source: (location.pathname + " | " + originText()).slice(0, 200) }) })
-        .then(function (r) { if (!r.ok) track("lead_save_failed", { status: r.status }); })
-        .catch(function () { track("lead_save_failed", { status: "network" }); });
-    } catch (err) { /* ancien navigateur : WhatsApp s'ouvre quand même */ }
-    // Mesure d'audience (analytics.js) : seulement les choix du questionnaire et l'origine, jamais le numéro ni l'e-mail.
-    var o = origin();
-    track("quiz_completed", { answers: answers, with_email: !!S.email.trim(), country_code: ccInfo()[0],
-      utm_source: o.utm_source || null, utm_campaign: o.utm_campaign || null, in_app: o.app || null });
-    var w = null;
-    try { w = window.open(waURL(), "_blank", "noopener"); } catch (err) { /* bloqué */ }
-    track("whatsapp_open", { from: "quiz" });
+      var r = await fetch("/api/lead/", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ whatsapp: phoneIntl(), email: S.email.trim(), answers: answers, source: location.pathname,
+          from: S.dateMode === "cal" ? S.from : "", to: S.dateMode === "cal" ? S.to : "" }) });
+      if (!r.ok || (await r.json()).ok !== true) throw new Error("lead");
+    } catch (err) {
+      saveFailed = true;
+      feedback.hidden = false;
+      label.textContent = idle;
+      track("lead_save_failed", {});
+      return;
+    } finally {
+      submitting = false;
+      button.disabled = !phoneOK();
+    }
+    track("quiz_completed", {});
     i = STEPS.indexOf("sent");
     render();
     var box = host || document.getElementById("ee");
@@ -358,7 +370,8 @@
   body.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
-    if (b.hasAttribute("data-back")) { i = STEPS[i] === "sent" ? STEPS.indexOf("done") : 0; render(); return; }
+    if (submitting) return;
+    if (b.hasAttribute("data-back")) { i = 0; render(); return; }
     trackStart();
     var g = b.dataset.group, v = b.dataset.value;
     if (g === "dest") {
@@ -402,12 +415,24 @@
   // (en quittant le champ ou en essayant d'envoyer), et retiré dès que le numéro devient valide.
   function phoneState(show) {
     var ok = phoneOK(), send = body.querySelector(".ee-send"), err = document.getElementById("ee-wa-err"), inp = document.getElementById("ee-wa");
-    if (send && send.tagName === "BUTTON") send.disabled = !ok;
+    if (send && send.tagName === "BUTTON") send.disabled = submitting || !ok;
     if (show && S.wa.trim()) S.waTouched = true;
     if (err) err.hidden = ok || !S.waTouched;
     if (inp) { if (!ok && S.waTouched) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid"); }
   }
   body.addEventListener("focusout", function (e) { if (e.target.id === "ee-wa") phoneState(true); });
+  function updateDates(target) {
+    if (target.id === "ee-from") {
+      S.from = target.value;
+      document.getElementById("ee-to").min = S.from >= localDay() ? S.from : localDay();
+    } else if (target.id === "ee-to") {
+      S.to = target.value;
+    } else {
+      return;
+    }
+    document.getElementById("ee-date-error").hidden = !datesInvalid();
+    next.disabled = !valid();
+  }
   body.addEventListener("change", function (e) {
     if (e.target.id === "ee-cc") {
       S.cc = e.target.value;
@@ -416,12 +441,12 @@
       if (err) err.textContent = t("Numéro incomplet. Exemple :") + " " + ccInfo()[3];
       phoneState(false);
     }
-    if (e.target.id === "ee-from") { S.from = e.target.value; if (S.to && S.to < S.from) S.to = ""; render.focus = false; render(); }
-    if (e.target.id === "ee-to") { S.to = e.target.value; next.disabled = !valid(); }
+    updateDates(e.target);
   });
   body.addEventListener("input", function (e) {
     if (e.target.id === "ee-wa") { S.wa = e.target.value; phoneState(false); }
     if (e.target.id === "ee-email") { S.email = e.target.value; }
+    updateDates(e.target);
   });
   document.getElementById("ee").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -430,17 +455,21 @@
       if (STEPS[i] === "done") { S.waTouched = true; phoneState(true); var inp = document.getElementById("ee-wa"); if (inp) inp.focus(); }
       return;
     }
-    if (STEPS[i] === "done") { track("quiz_answered", { step: "done", step_index: i + 1 }); sendWhatsApp(); return; }
+    if (STEPS[i] === "done") {
+      if (!document.getElementById("ee-email").reportValidity()) return;
+      saveRequest();
+      return;
+    }
     trackStart();
     track("quiz_answered", { step: STEPS[i], step_index: i + 1 });
-    i++;
+    i += STEPS[i] === "dates" && exactDays() ? 2 : 1;
     render();
     if (!host) window.scrollTo({ top: 0, behavior: "smooth" });
     else if (document.getElementById("ee").getBoundingClientRect().top < 0) document.getElementById("ee").scrollIntoView({ behavior: "smooth" });
   });
   back.addEventListener("click", function () {
     if (i === 0) return;
-    i--;
+    i -= STEPS[i] === "highlights" && exactDays() ? 2 : 1;
     render();
   });
 
@@ -452,9 +481,12 @@
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
       e.preventDefault();
       var q = new URL(a.href, location.href).searchParams;
-      var d = (q.get("dest") || "").split(",").filter(function (x) { return COUNTRIES[x]; });
-      if (d.length && i === 0) { S.dest = d; S.highlights = []; }
-      ["adults", "children", "babies"].forEach(function (k) { if (q.get(k) !== null && !isNaN(+q.get(k))) S[k] = +q.get(k); });
+      var d = selectedCountries(q.get("dest"));
+      if (d.length && i === 0) { S.dest = d; S.highlights = []; chooseCombination = q.get("dest") === "combine"; }
+      ["adults", "children", "babies"].forEach(function (k) {
+        var n = Number.parseInt(q.get(k), 10);
+        if (!Number.isNaN(n)) S[k] = Math.max(k === "adults" ? 1 : 0, Math.min(12, n));
+      });
       render.focus = false;
       render();
       host.scrollIntoView({ behavior: "smooth" });

@@ -3,6 +3,41 @@
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bubble = document.querySelector('.wa-fab');
+  if (bubble) {
+    var contacts = document.querySelectorAll('main a[href*="wa.me/"]:not(.wa-fab), .hcta a[href*="wa.me/"], .tsticky');
+    var pendingFrame = false;
+    function preventOverlap() {
+      if (pendingFrame) return;
+      pendingFrame = true;
+      requestAnimationFrame(function () {
+        var box = bubble.getBoundingClientRect();
+        var overlap = Array.from(contacts).some(function (target) {
+          var other = target.getBoundingClientRect();
+          return other.width && other.height && other.top < box.bottom && other.bottom > box.top &&
+            other.left < box.right && other.right > box.left && getComputedStyle(target).visibility === 'visible';
+        });
+        bubble.classList.toggle('wa-fab--overlap', overlap);
+        pendingFrame = false;
+      });
+    }
+    preventOverlap();
+    window.addEventListener('scroll', preventOverlap, { passive: true });
+    window.addEventListener('resize', preventOverlap);
+    window.addEventListener('load', preventOverlap, { once: true });
+  }
+
+  var languageMenu = document.querySelector('.langs--header');
+  if (languageMenu) {
+    document.addEventListener('click', function (event) {
+      if (!languageMenu.contains(event.target)) languageMenu.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !languageMenu.open) return;
+      languageMenu.open = false;
+      languageMenu.querySelector('summary').focus();
+    });
+  }
 
   /* ------------------------------------------------------------------
      Méga-menus : ouverture au survol (CSS) + clavier / tactile (JS)
@@ -74,6 +109,7 @@
   /* Placeholder court sur mobile, comme le site */
   var mqMobile = window.matchMedia('(max-width: 599.98px)');
   function placeholders() {
+    if (document.documentElement.lang !== 'fr') return;
     document.querySelectorAll('input[type="search"].search__input').forEach(function (input) {
       var text = mqMobile.matches ? 'Où partir ?' : 'Où souhaitez-vous partir ?';
       input.placeholder = text;

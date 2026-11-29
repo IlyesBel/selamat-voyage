@@ -13,6 +13,13 @@
 const ENDPOINT = process.env.LEADS_ENDPOINT || "https://demo.novalyagency.com/selamat-leads/lead";
 const PHONE_RE = /^\+?[0-9 ().-]{6,24}$/;
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,253}\.[a-z]{2,}$/i;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isDate(value) {
+  if (typeof value !== "string" || !ISO_DATE.test(value)) return false;
+  const date = new Date(value);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
 
 function readBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
@@ -38,6 +45,10 @@ module.exports = async function handler(req, res) {
   if (body.website) return res.status(200).json({ ok: true }); // champ piège anti-robots
   if (!PHONE_RE.test(whatsapp)) return res.status(400).json({ ok: false, error: "whatsapp" });
   if (email && !EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "email" });
+  if ((body.from && !isDate(body.from)) ||
+      (body.to && (!isDate(body.to) || !body.from || body.to < body.from))) {
+    return res.status(400).json({ ok: false, error: "dates" });
+  }
   const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
   const source = String(body.source || "").slice(0, 200);
 
@@ -54,8 +65,8 @@ module.exports = async function handler(req, res) {
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ whatsapp, email: email || null, answers, source }),
     });
-    saved = r.ok;
-    if (!r.ok) console.error("lead: enregistrement VPS refusé", r.status);
+    saved = r.ok && (await r.json()).ok === true;
+    if (!saved) console.error("lead: enregistrement VPS non confirmé", r.status);
   } catch (err) {
     console.error("lead: VPS injoignable", err && err.message);
   }
