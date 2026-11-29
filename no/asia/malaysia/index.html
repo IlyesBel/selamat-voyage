@@ -2420,6 +2420,16 @@ body:has(.tsticky) .wa-fab { display: none; }
   }
 }
 </style>
+<style data-sv-fold-render>
+@media (max-width: 599px) {
+  .main--inner :is(section.block:not(.intro), .lead, .quality-entry),
+  .page--inner > :is(.lead, .footer),
+  .tlayout__main > section:not(.titin) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 440px;
+  }
+}
+</style>
 </head>
 <body>
 <div class="page page--inner">
