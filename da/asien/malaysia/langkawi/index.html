@@ -2721,6 +2721,15 @@ body:has(.tsticky) .wa-fab { display: none; }
   }
 }
 </style>
+<style data-sv-destination-render>
+@media (max-width: 599px) {
+  .main--inner > :is(.chero, .mhero) { contain: layout style; }
+  .main--inner > .content {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 2600px;
+  }
+}
+</style>
 </head>
 <body>
 <div class="page page--inner">
