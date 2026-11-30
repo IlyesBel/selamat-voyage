@@ -3,4 +3,3 @@ main{max-width:50rem;margin:14vh auto;padding:1.5rem;text-align:center}
 h1{font:600 clamp(2rem,8vw,4rem) Georgia,serif;margin:1.5rem 0}
 a{display:inline-block;background:#0a6268;color:#fff;padding:.7rem 1.2rem;border-radius:3rem}
 a:focus-visible{outline:2px solid #0a6268;outline-offset:4px}
-.not-found-languages{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-top:1.5rem}
