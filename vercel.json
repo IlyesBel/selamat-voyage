@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/:locale(en|es|de|it|nl|pt|pl|sv|da|no)/:missing*",
-      "destination": "/api/localized-not-found?lang=:locale"
+      "destination": "/api/localized-not-found/?lang=:locale"
     }
   ],
   "redirects": [
