@@ -131,7 +131,7 @@
 
   // Mesure du questionnaire (analytics.js, sans cookie) : démarrage, chaque étape franchie, fin. Jamais le numéro ni l'e-mail.
   function track(ev, props) {
-    if (window.posthog && window.posthog.capture) window.posthog.capture(ev, Object.assign({ page: location.pathname, embedded: !!host }, props || {}));
+    window.SVMeasurement?.track(ev, props);
   }
   var started = false;
   function trackStart() { if (!started) { started = true; track("quiz_started", { step: STEPS[i] }); } }
@@ -290,6 +290,10 @@
 
   function render() {
     var step = STEPS[i];
+    if (render.lastStep !== step && step !== "sent") {
+      render.lastStep = step;
+      track("quiz_step_viewed", { step: step });
+    }
     if (step === "travelers") loadPhoneLibrary();
     var fresh = render.last !== step; // le fondu ne joue qu'au changement d'écran
     render.last = step;
@@ -366,8 +370,9 @@
       if (!lastSubmission || lastSubmission.draft !== draft) {
         lastSubmission = { draft: draft, id: crypto.randomUUID() };
       }
+      track("lead_submit_attempt");
       var r = await fetch("/api/lead/", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.assign(payload, { requestId: lastSubmission.id })) });
+        body: JSON.stringify(Object.assign(payload, { requestId: lastSubmission.id, measurement: window.SVMeasurement?.context() })) });
       if (!r.ok || (await r.json()).ok !== true) throw new Error("lead");
     } catch (err) {
       saveFailed = true;
@@ -381,7 +386,6 @@
       body.removeAttribute("aria-busy");
       button.disabled = !phoneOK();
     }
-    track("quiz_completed", {});
     i = STEPS.indexOf("sent");
     render();
     var box = host || document.getElementById("ee");

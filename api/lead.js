@@ -12,6 +12,7 @@
 
 const ENDPOINT = process.env.LEADS_ENDPOINT || "https://demo.novalyagency.com/selamat-leads/lead";
 const { isValidPhoneNumber } = require("../assets/js/vendor/libphonenumber-1.13.17.js");
+const { capture, hasConsent } = require("./_measurement");
 const REQUEST_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,253}\.[a-z]{2,}$/i;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -81,6 +82,10 @@ module.exports = async function handler(req, res) {
     console.error("lead: VPS injoignable", err && err.message);
   }
 
+  const measurement = created && hasConsent(req) && body.measurement
+    ? capture("lead_saved", body.measurement)
+    : Promise.resolve(false);
+
   if (created && process.env.DISCORD_WEBHOOK_URL) {
     try {
       await fetch(process.env.DISCORD_WEBHOOK_URL, {
@@ -105,5 +110,6 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  await measurement;
   return saved ? res.status(200).json({ ok: true }) : res.status(502).json({ ok: false, error: "storage" });
 };
