@@ -74,6 +74,7 @@
   var chooseCombination = requested === "combine";
   var submitting = false;
   var saveFailed = false;
+  var lastSubmission;
   var S = {
     dest: preset,
     adults: 2, children: 0, babies: 0,
@@ -92,20 +93,23 @@
   S.cc = { fr: "FR", en: "GB", de: "DE", es: "ES", it: "IT", nl: "NL", pt: "PT", pl: "PL", sv: "SE", da: "DK", nb: "NO", no: "NO" }[LANG] || "FR";
   var regionNames = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames([LANG], { type: "region" }) : null;
   function ccInfo() { return CC.filter(function (c) { return c[0] === S.cc; })[0] || CC[0]; }
-  function phoneIntl() {
-    var raw = S.wa.trim(), digits = raw.replace(/\D/g, "");
-    if (/^(\+|00)/.test(raw)) return "+" + digits.replace(/^00/, "");
-    return "+" + ccInfo()[2] + (S.cc === "IT" ? digits : digits.replace(/^0+/, ""));
+  var phoneLibraryRequested = false;
+  function loadPhoneLibrary() {
+    if (phoneLibraryRequested || window.libphonenumber) return;
+    phoneLibraryRequested = true;
+    var script = document.createElement("script");
+    script.src = "/assets/js/vendor/libphonenumber-1.13.17.js";
+    script.onload = function () { phoneState(false); };
+    script.onerror = function () { phoneLibraryRequested = false; };
+    document.head.appendChild(script);
   }
-  function phoneShow() {  // numéro lisible pour l'écran de confirmation : « +33 6 12 34 56 78 »
-    var raw = S.wa.trim().replace(/\s+/g, " ");
-    return /^(\+|00)/.test(raw) ? raw.replace(/^00/, "+") : "+" + ccInfo()[2] + " " + (S.cc === "IT" ? raw : raw.replace(/^0+/, ""));
+  function parsedPhone() {
+    return window.libphonenumber?.parsePhoneNumberFromString(S.wa.trim().replace(/^00/, "+"), {
+      defaultCountry: S.cc,
+      extract: false
+    });
   }
-  function phoneOK() {
-    var raw = S.wa.trim(), all = phoneIntl().replace(/\D/g, "");
-    var national = /^(\+|00)/.test(raw) ? all : raw.replace(/\D/g, "").replace(/^0+/, "");
-    return /^\+?[0-9 ().-]{6,24}$/.test(raw) && national.length >= 6 && /^[1-9]\d{7,14}$/.test(all);
-  }
+  function phoneOK() { return Boolean(parsedPhone()?.isValid()); }
 
   ["adults", "children", "babies"].forEach(function (k) { // nombre de voyageurs venant d'une page pays
     var v = parseInt(params.get(k), 10);
@@ -217,6 +221,7 @@
         '<p class="ee__note">' + ico("info") + "<span>" + t("Aucun prix n'est affiché sur le site : nous vous faisons une proposition personnalisée sur WhatsApp.") + "</span></p>";
     },
     done: function () {
+      loadPhoneLibrary();
       var rows = recap().map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
       var c = ccInfo(), bad = S.waTouched && !phoneOK();
       var opts = CC.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === S.cc ? " selected" : "") + ">" + esc((regionNames ? regionNames.of(x[0]) : x[0]) + " +" + x[2]) + "</option>"; }).join("");
@@ -240,7 +245,7 @@
     sent: function () {
       return '<div class="ee-done ee-sent"><svg class="ee-done__icon" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 49l12 12 25-26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '<h2 class="ee-done__title" tabindex="-1">' + t("Votre demande est enregistrée.") + "</h2>" +
-        '<p class="ee-done__text">' + t("Nous vous écrivons sur WhatsApp au numéro") + " <b>" + esc(phoneShow()) + "</b>.</p>" +
+        '<p class="ee-done__text">' + t("Nous vous écrivons sur WhatsApp au numéro") + " <b>" + esc(parsedPhone().formatInternational()) + "</b>.</p>" +
         '<a class="btn btn--filled btn--lg ee-send" href="' + esc(waURL()) + '" target="_blank" rel="noopener"><span class="btn__label">' + t("Ouvrir WhatsApp") + "</span></a>" +
         '<p class="ee-small">' + t("Pour ouvrir la conversation, utilisez ce bouton. Le message reste à envoyer dans WhatsApp.") + "</p>" +
         '<p class="ee-small">' + t("Pas de WhatsApp sur cet appareil ?") + ' <a href="' + esc(mailURL()) + '">' + t("Envoyez-nous votre demande par e-mail") + "</a></p>" +
@@ -354,9 +359,14 @@
     var answers = {};
     recap().forEach(function (r) { answers[r[0]] = r[1]; });
     try {
+      var payload = { whatsapp: parsedPhone().number, email: S.email.trim(), answers: answers, source: location.pathname,
+        from: S.dateMode === "cal" ? S.from : "", to: S.dateMode === "cal" ? S.to : "" };
+      var draft = JSON.stringify(payload);
+      if (!lastSubmission || lastSubmission.draft !== draft) {
+        lastSubmission = { draft: draft, id: crypto.randomUUID() };
+      }
       var r = await fetch("/api/lead/", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ whatsapp: phoneIntl(), email: S.email.trim(), answers: answers, source: location.pathname,
-          from: S.dateMode === "cal" ? S.from : "", to: S.dateMode === "cal" ? S.to : "" }) });
+        body: JSON.stringify(Object.assign(payload, { requestId: lastSubmission.id })) });
       if (!r.ok || (await r.json()).ok !== true) throw new Error("lead");
     } catch (err) {
       saveFailed = true;

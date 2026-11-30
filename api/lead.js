@@ -11,7 +11,8 @@
 //   DISCORD_WEBHOOK_URL  facultatif (déjà présent pour l'ancien site)
 
 const ENDPOINT = process.env.LEADS_ENDPOINT || "https://demo.novalyagency.com/selamat-leads/lead";
-const PHONE_RE = /^\+?[0-9 ().-]{6,24}$/;
+const { isValidPhoneNumber } = require("../assets/js/vendor/libphonenumber-1.13.17.js");
+const REQUEST_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,253}\.[a-z]{2,}$/i;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -42,9 +43,13 @@ module.exports = async function handler(req, res) {
   const body = readBody(req);
   const whatsapp = String(body.whatsapp || "").trim();
   const email = String(body.email || "").trim();
+  const requestId = body.requestId;
   if (body.website) return res.status(200).json({ ok: true }); // champ piège anti-robots
-  if (!PHONE_RE.test(whatsapp)) return res.status(400).json({ ok: false, error: "whatsapp" });
+  if (!/^\+[1-9]\d{1,14}$/.test(whatsapp) || !isValidPhoneNumber(whatsapp)) return res.status(400).json({ ok: false, error: "whatsapp" });
   if (email && !EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "email" });
+  if (requestId !== undefined && (typeof requestId !== "string" || !REQUEST_ID.test(requestId))) {
+    return res.status(400).json({ ok: false, error: "requestId" });
+  }
   if ((body.from && !isDate(body.from)) ||
       (body.to && (!isDate(body.to) || !body.from || body.to < body.from))) {
     return res.status(400).json({ ok: false, error: "dates" });
@@ -59,26 +64,31 @@ module.exports = async function handler(req, res) {
   }
 
   let saved = false;
+  let created = false;
   try {
     const r = await fetch(ENDPOINT, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ whatsapp, email: email || null, answers, source }),
+      body: JSON.stringify({ whatsapp, email: email || null, answers, source, requestId }),
     });
-    saved = r.ok && (await r.json()).ok === true;
+    if (r.ok) {
+      const result = await r.json();
+      saved = result.ok === true;
+      created = saved && result.created !== false;
+    }
     if (!saved) console.error("lead: enregistrement VPS non confirmé", r.status);
   } catch (err) {
     console.error("lead: VPS injoignable", err && err.message);
   }
 
-  if (process.env.DISCORD_WEBHOOK_URL) {
+  if (created && process.env.DISCORD_WEBHOOK_URL) {
     try {
       await fetch(process.env.DISCORD_WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           embeds: [{
-            title: saved ? "🚀 Nouveau lead !" : "🚀 Nouveau lead ! (⚠️ non enregistré en base)",
+            title: "🚀 Nouveau lead !",
             color: 0x0e7c86,
             fields: [
               { name: "📱 WhatsApp", value: whatsapp, inline: true },
