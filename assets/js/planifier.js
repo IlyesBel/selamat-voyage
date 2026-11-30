@@ -290,6 +290,7 @@
 
   function render() {
     var step = STEPS[i];
+    if (step === "travelers") loadPhoneLibrary();
     var fresh = render.last !== step; // le fondu ne joue qu'au changement d'écran
     render.last = step;
     body.innerHTML = '<div class="ee__step' + (fresh ? " ee__step--in" : "") + '">' + R[step]() + "</div>";
@@ -442,6 +443,7 @@
     if (inp) { if (!ok && S.waTouched) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid"); }
   }
   body.addEventListener("focusout", function (e) { if (e.target.id === "ee-wa") phoneState(true); });
+  body.addEventListener("focusin", function (e) { if (e.target.id === "ee-wa") loadPhoneLibrary(); });
   function updateDates(target) {
     if (target.id === "ee-from") {
       S.from = target.value;
