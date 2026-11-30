@@ -109,6 +109,7 @@
     document.cookie = `sv_measurement=${choice}; Path=/; Max-Age=15552000; SameSite=Lax; Secure`;
     const restoreFocus = document.activeElement?.closest(".sv-measurement");
     panel.hidden = true;
+    settings.hidden = false;
     if (restoreFocus) settings.focus({ preventScroll: true });
     if (choice === "yes") start();
     else {
@@ -123,15 +124,13 @@
   accept.dataset.svMeasurementAccept = "";
   decline.dataset.svMeasurementDecline = "";
   panel.append(description, accept, decline);
-  document.querySelector("main")?.before(panel);
   const settings = button(copy[0], () => {
     panel.hidden = false;
     accept.focus();
   });
   settings.className = "sv-measurement-settings";
-  const footer = document.querySelector("footer");
-  if (footer) footer.prepend(settings);
-  else document.body.append(settings);
+  settings.hidden = !cookie();
+  document.querySelector("main")?.before(panel, settings);
 
   function position(anchor) {
     if (anchor.closest(".ee-sent")) return "confirmation";

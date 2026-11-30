@@ -46,7 +46,14 @@ async function capture(event, input) {
   try {
     const response = await fetch("https://eu.i.posthog.com/i/v1/analytics/events", {
       method: "POST",
-      headers: { Authorization: `Bearer ${process.env.POSTHOG_PROJECT_TOKEN || projectToken}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${process.env.POSTHOG_PROJECT_TOKEN || projectToken}`,
+        "Content-Type": "application/json",
+        "PostHog-Sdk-Info": "selamat-measurement/1.0.0",
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Id": randomUUID(),
+        "PostHog-Request-Timestamp": timestamp,
+      },
       signal: AbortSignal.timeout(2000),
       body: JSON.stringify({ created_at: timestamp, batch: [{
         event, uuid, distinct_id: uuid, timestamp, options: { process_person_profile: false }, properties: data,
