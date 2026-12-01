@@ -2,23 +2,23 @@
   "use strict";
 
   const labels = {
-    fr: ["Statistiques du site", "Autoriser", "Refuser", "Mesurer la navigation et les prises de contact avec PostHog."],
-    en: ["Site analytics", "Allow", "Decline", "Measure browsing and contact actions with PostHog."],
-    es: ["Estadísticas del sitio", "Permitir", "Rechazar", "Medir la navegación y los contactos con PostHog."],
-    de: ["Website-Statistik", "Erlauben", "Ablehnen", "Navigation und Kontaktaktionen mit PostHog messen."],
-    it: ["Statistiche del sito", "Consenti", "Rifiuta", "Misurare la navigazione e le richieste di contatto con PostHog."],
-    nl: ["Websitestatistieken", "Toestaan", "Weigeren", "Navigatie en contactacties meten met PostHog."],
-    pt: ["Estatísticas do site", "Permitir", "Recusar", "Medir a navegação e os contactos com o PostHog."],
-    pl: ["Statystyki witryny", "Zezwól", "Odrzuć", "Mierzenie nawigacji i prób kontaktu za pomocą PostHog."],
-    sv: ["Webbplatsstatistik", "Tillåt", "Avböj", "Mät navigering och kontaktåtgärder med PostHog."],
-    da: ["Webstatistik", "Tillad", "Afvis", "Mål navigation og kontakt med PostHog."],
-    nb: ["Nettstedstatistikk", "Tillat", "Avslå", "Mål navigasjon og kontakt med PostHog."],
+    fr: ["Autoriser", "Refuser"],
+    en: ["Allow", "Decline"],
+    es: ["Permitir", "Rechazar"],
+    de: ["Erlauben", "Ablehnen"],
+    it: ["Consenti", "Rifiuta"],
+    nl: ["Toestaan", "Weigeren"],
+    pt: ["Permitir", "Recusar"],
+    pl: ["Zezwól", "Odrzuć"],
+    sv: ["Tillåt", "Avböj"],
+    da: ["Tillad", "Afvis"],
+    nb: ["Tillat", "Avslå"],
   };
   const page = document.querySelector('link[hreflang="fr"]')?.getAttribute("href");
   if (!page) return;
   const path = new URL(page, location.origin).pathname;
   const locale = document.documentElement.lang;
-  const copy = labels[locale] || labels.fr;
+  const preferences = document.querySelector("#statistics-privacy");
   const key = "sv_measurement_journey";
   const cookie = () => document.cookie.match(/(?:^|;\s*)sv_measurement=(yes|no)(?:;|$)/)?.[1];
   const sources = new Set("google bing facebook instagram tiktok newsletter partner qa".split(" "));
@@ -61,11 +61,13 @@
 
   function start() {
     journey = readJourney();
-    const query = new URLSearchParams(location.search);
+    const previous = document.referrer ? new URL(document.referrer) : null;
+    const incomingPage = preferences && previous?.origin === location.origin && !journey.source ? previous : null;
+    const query = incomingPage?.searchParams || new URLSearchParams(location.search);
     if (!journey.source || query.has("utm_source") || query.has("utm_campaign") || query.has("utm_medium")) {
       journey = {};
       const incoming = query.get("utm_source")?.toLowerCase();
-      const host = document.referrer ? new URL(document.referrer).hostname : "";
+      const host = previous?.hostname;
       const external = host && host !== location.hostname && host !== "selamatvoyage.com";
       const campaignMedium = query.get("utm_medium")?.toLowerCase();
       journey.source = incoming ? (sources.has(incoming) ? incoming : "other") : external ? "referral" : "direct";
@@ -79,58 +81,41 @@
     }
   }
 
-  function button(label, action) {
-    const node = document.createElement("button");
-    node.type = "button";
-    node.textContent = label;
-    node.addEventListener("click", action);
-    return node;
-  }
+  if (preferences) {
+    const [allow, decline] = labels[locale] || labels.fr;
+    const controls = document.createElement("div");
+    controls.className = "sv-measurement-controls";
+    const style = document.createElement("style");
+    style.textContent = ".sv-measurement-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem}.sv-measurement-controls button{border:1px solid #47736a;border-radius:.35rem;background:#fff;color:#173b33;padding:.65rem .9rem;font:inherit;cursor:pointer}.sv-measurement-controls button[aria-pressed=true]{background:#173b33;color:#fff}.sv-measurement-controls button:focus-visible{outline:2px solid #173b33;outline-offset:3px}";
+    document.head.append(style);
 
-  const style = document.createElement("style");
-  style.textContent = ".sv-measurement{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;background:#edf5ef;color:#173b33;padding:.55rem 1rem;font:inherit}.sv-measurement[hidden]{display:none}.sv-measurement p{flex:1 1 14rem;margin:0;font-size:.85rem}.sv-measurement button,.sv-measurement-settings{background:#fff;color:#173b33;border:1px solid #47736a;border-radius:.35rem;padding:.4rem .65rem;font:inherit;font-size:.83rem;cursor:pointer}.sv-measurement-settings{margin:.5rem 1rem}";
-  document.head.append(style);
-  const panel = document.createElement("aside");
-  panel.className = "sv-measurement";
-  panel.setAttribute("aria-label", copy[0]);
-  panel.hidden = Boolean(cookie());
-  const description = document.createElement("p");
-  description.textContent = copy[3];
-  const privacy = document.querySelector("a[data-sv-privacy]");
-  if (privacy) {
-    description.append(" ");
-    const link = document.createElement("a");
-    link.href = privacy.getAttribute("href");
-    link.textContent = privacy.textContent.trim();
-    description.append(link);
-  }
-
-  function choose(choice) {
-    document.cookie = `sv_measurement=${choice}; Path=/; Max-Age=15552000; SameSite=Lax; Secure`;
-    const restoreFocus = document.activeElement?.closest(".sv-measurement");
-    panel.hidden = true;
-    settings.hidden = false;
-    if (restoreFocus) settings.focus({ preventScroll: true });
-    if (choice === "yes") start();
-    else {
-      journey = {};
-      viewed = false;
-      try { sessionStorage.removeItem(key); } catch {}
+    function button(label, choice) {
+      const node = document.createElement("button");
+      node.type = "button";
+      node.textContent = label;
+      node.setAttribute("aria-pressed", String(cookie() === choice));
+      node.addEventListener("click", () => {
+        document.cookie = `sv_measurement=${choice}; Path=/; Max-Age=15552000; SameSite=Lax; Secure`;
+        const saved = cookie();
+        accept.setAttribute("aria-pressed", String(saved === "yes"));
+        refuse.setAttribute("aria-pressed", String(saved === "no"));
+        if (saved === "yes") start();
+        else {
+          journey = {};
+          viewed = false;
+          try { sessionStorage.removeItem(key); } catch {}
+        }
+      });
+      return node;
     }
-  }
 
-  const accept = button(copy[1], () => choose("yes"));
-  const decline = button(copy[2], () => choose("no"));
-  accept.dataset.svMeasurementAccept = "";
-  decline.dataset.svMeasurementDecline = "";
-  panel.append(description, accept, decline);
-  const settings = button(copy[0], () => {
-    panel.hidden = false;
-    accept.focus();
-  });
-  settings.className = "sv-measurement-settings";
-  settings.hidden = !cookie();
-  document.querySelector("main")?.before(panel, settings);
+    const accept = button(allow, "yes");
+    const refuse = button(decline, "no");
+    accept.dataset.svMeasurementAccept = "";
+    refuse.dataset.svMeasurementDecline = "";
+    controls.append(accept, refuse);
+    preferences.append(controls);
+  }
 
   function position(anchor) {
     if (anchor.closest(".ee-sent")) return "confirmation";
