@@ -514,9 +514,10 @@
         var n = Number.parseInt(q.get(k), 10);
         if (!Number.isNaN(n)) S[k] = Math.max(k === "adults" ? 1 : 0, Math.min(12, n));
       });
-      render.focus = false;
+      render.focus = true;
       render();
-      host.scrollIntoView({ behavior: "smooth" });
+      var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      host.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth" });
     });
   }
 
