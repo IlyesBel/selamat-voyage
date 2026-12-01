@@ -16,3 +16,26 @@
     margin-top: 28px;
   }
 }
+
+/* Le formulaire et son bandeau suivent la hauteur de chaque étape. */
+#quiz { isolation: isolate; }
+#quiz .lead__press--selamat {
+  height: auto;
+  min-height: 64px;
+}
+#quiz .lead__press--selamat span {
+  white-space: normal;
+  text-align: center;
+}
+#quiz .ee-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#quiz .ee-dates input {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 599.98px) {
+  #quiz .lead__press--selamat { min-height: 44px; }
+  #quiz .lead__press--selamat .lead__vr { display: none; }
+}
+@media (max-width: 479px) {
+  #quiz .ee-dates { grid-template-columns: minmax(0, 1fr); }
+}

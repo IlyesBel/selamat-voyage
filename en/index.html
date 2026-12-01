@@ -45,7 +45,7 @@
 <script defer src="/assets/js/i18n/en.js?v=d1c0a3aa"></script>
 <noscript><style>#ee{display:none}</style></noscript><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "@id": "https://www.selamatvoyage.com/#agence", "name": "Selamat Voyage", "url": "https://www.selamatvoyage.com/", "logo": "https://www.selamatvoyage.com/assets/img/email/logo.png", "image": "https://www.selamatvoyage.com/assets/img/email/hero.jpg", "telephone": "+33756893198", "email": "selamatvoyage@gmail.com", "areaServed": [{"@type": "Country", "name": "Malaisie"}, {"@type": "Country", "name": "Vietnam"}, {"@type": "Country", "name": "Thaïlande"}], "knowsLanguage": ["fr", "en"], "sameAs": ["https://www.instagram.com/selamatvoyage/"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.selamatvoyage.com/#site", "name": "Selamat Voyage", "url": "https://www.selamatvoyage.com/", "inLanguage": ["fr", "en", "es", "de", "it", "nl", "pt", "pl", "sv", "da", "nb"], "publisher": {"@id": "https://www.selamatvoyage.com/#agence"}}</script>
 
-<style data-sv-home="78be6dc5">
+<style data-sv-home="bdc0bbf8">
 /* ==========================================================================
    Selamat Voyage – page d'accueil
    Breakpoints identiques au site : sm 600px · md 905px · lg 1280px · xl 1440px
@@ -1518,6 +1518,29 @@ body:has(.tsticky) .wa-fab { display: none; }
     width: 100%;
     margin-top: 28px;
   }
+}
+
+/* Le formulaire et son bandeau suivent la hauteur de chaque étape. */
+#quiz { isolation: isolate; }
+#quiz .lead__press--selamat {
+  height: auto;
+  min-height: 64px;
+}
+#quiz .lead__press--selamat span {
+  white-space: normal;
+  text-align: center;
+}
+#quiz .ee-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#quiz .ee-dates input {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 599.98px) {
+  #quiz .lead__press--selamat { min-height: 44px; }
+  #quiz .lead__press--selamat .lead__vr { display: none; }
+}
+@media (max-width: 479px) {
+  #quiz .ee-dates { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Bloc « Je planifie mon voyage » (section .lead) pour les pages qui ne chargent pas pages.css (accueil).
