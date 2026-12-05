@@ -9,10 +9,12 @@
 //   LEADS_TOKEN          jeton partagé avec le VPS (contenu de /etc/selamat-leads/token) — obligatoire
 //   LEADS_ENDPOINT       facultatif, par défaut https://demo.novalyagency.com/selamat-leads/lead
 //   DISCORD_WEBHOOK_URL  facultatif (déjà présent pour l'ancien site)
+//   SUPPORT_BOT_TOKEN, SUPPORT_CHAT_ID, SUPPORT_THREAD_ID : notification interne Telegram (facultative)
 
 const ENDPOINT = process.env.LEADS_ENDPOINT || "https://demo.novalyagency.com/selamat-leads/lead";
 const { isValidPhoneNumber } = require("../assets/js/vendor/libphonenumber-1.13.17.js");
 const { capture, hasConsent } = require("./_measurement");
+const { notifySupport } = require("../lib/support");
 const REQUEST_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,253}\.[a-z]{2,}$/i;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -85,6 +87,9 @@ module.exports = async function handler(req, res) {
   const measurement = created && hasConsent(req) && body.measurement
     ? capture("lead_saved", body.measurement)
     : Promise.resolve(false);
+  const telegram = created && (process.env.SUPPORT_BOT_TOKEN || process.env.SUPPORT_CHAT_ID || process.env.SUPPORT_THREAD_ID)
+    ? notifySupport({ answers, whatsapp, email, source }).catch(() => console.error("lead: notification Telegram non confirmée"))
+    : Promise.resolve();
 
   if (created && process.env.DISCORD_WEBHOOK_URL) {
     try {
@@ -110,6 +115,6 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  await measurement;
+  await Promise.all([measurement, telegram]);
   return saved ? res.status(200).json({ ok: true }) : res.status(502).json({ ok: false, error: "storage" });
 };
