@@ -38,7 +38,7 @@
   function context(fields = {}) {
     if (cookie() !== "yes") return undefined;
     return {
-      page: path, locale, device: matchMedia("(max-width: 599px)").matches ? "mobile" : "desktop",
+      journeyId: journey.id, page: path, locale, device: matchMedia("(max-width: 599px)").matches ? "mobile" : "desktop",
       source: journey.source, medium: journey.medium, campaign: journey.campaign,
       excursion: journey.excursion, contacted: journey.contacted === true, started: journey.started === true,
       channel: fields.channel, position: fields.position, step: fields.step,
@@ -74,6 +74,8 @@
       journey.medium = campaignMedium ? (Object.hasOwn(media, campaignMedium) ? media[campaignMedium] : "other") : external ? "referral" : "none";
       journey.campaign = query.has("utm_campaign") ? "tagged" : "none";
     }
+    // Random per consented tab journey; never use a contact or lead identifier.
+    if (!journey.id) journey.id = crypto.randomUUID();
     if (document.querySelector(".tmosaic__main")) journey.excursion = path;
     if (!viewed) {
       viewed = true;
@@ -129,7 +131,8 @@
 
   const plans = new Set(["/planifier/", "/en/plan/", "/es/planificar/", "/de/planen/", "/it/pianifica/",
     "/nl/plannen/", "/pt/planear/", "/pl/zaplanuj/", "/sv/planera/", "/da/planlaeg/", "/no/planlegg/"]);
-  document.addEventListener("click", event => {
+  function contactClick(event) {
+    if (event.type === "auxclick" && event.button !== 1) return;
     const anchor = event.target.closest?.("a[href]");
     if (!anchor || cookie() !== "yes") return;
     const url = new URL(anchor.href);
@@ -139,7 +142,9 @@
     const fields = { channel, position: position(anchor) };
     if (channel === "quiz" || anchor.closest(".tcardhead__cta,.tprice__row,.tsticky")) track("quote_cta_clicked", fields);
     if (channel !== "quiz") track(channel === "whatsapp" ? "whatsapp_click" : "email_click", fields);
-  }, true);
+  }
+  document.addEventListener("click", contactClick, true);
+  document.addEventListener("auxclick", contactClick, true);
 
   window.SVMeasurement = { context, track };
   if (cookie() === "yes") start();

@@ -42,6 +42,7 @@ async function capture(event, input) {
   const data = properties(input);
   if (!data) return false;
   const uuid = randomUUID();
+  const journeyId = typeof input.journeyId === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.journeyId) ? input.journeyId : uuid;
   const timestamp = new Date().toISOString();
   try {
     const response = await fetch("https://eu.i.posthog.com/i/v1/analytics/events", {
@@ -56,7 +57,7 @@ async function capture(event, input) {
       },
       signal: AbortSignal.timeout(2000),
       body: JSON.stringify({ created_at: timestamp, batch: [{
-        event, uuid, distinct_id: uuid, timestamp, options: { process_person_profile: false }, properties: data,
+        event, uuid, distinct_id: journeyId, timestamp, options: { process_person_profile: false }, properties: data,
       }] }),
     });
     if (!response.ok) return false;
