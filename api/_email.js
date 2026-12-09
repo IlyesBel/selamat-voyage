@@ -11,7 +11,7 @@ const TEAL = "#0e7c86";
 const INK = "#1d1d1b";
 const MUTED = "#5b615c";
 const BG = "#f1efe9";
-const WA_BASE = "https://wa.me/33764136623?text=";
+const WA_BASE = "https://wa.me/33761076318?text=";
 const WA_EN = "Hello Selamat Voyage, I've just subscribed to the newsletter and I'm planning a trip!";
 
 // [planifier, Malaisie, Vietnam, Thaïlande] dans chaque langue

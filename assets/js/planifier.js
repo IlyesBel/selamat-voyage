@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var WA = "33764136623";
+  var WA = "33761076318";
   var IMG = "/assets/img/selamat/";
   var TL = "/assets/img/content/"; // photos Thaïlande provisoires (voir IMAGES.md)
 
