@@ -10,11 +10,13 @@
 //   LEADS_ENDPOINT       facultatif, par défaut https://demo.novalyagency.com/selamat-leads/lead
 //   DISCORD_WEBHOOK_URL  facultatif (déjà présent pour l'ancien site)
 //   SUPPORT_BOT_TOKEN, SUPPORT_CHAT_ID, SUPPORT_THREAD_ID : notification interne Telegram (facultative)
+//   OPENBOT_QUIZ_WEBHOOK_URL, OPENBOT_QUIZ_WEBHOOK_SECRET : fil des demandes OpenBot (facultatif)
 
 const ENDPOINT = process.env.LEADS_ENDPOINT || "https://demo.novalyagency.com/selamat-leads/lead";
 const { isValidPhoneNumber } = require("../assets/js/vendor/libphonenumber-1.13.17.js");
 const { capture, hasConsent } = require("./_measurement");
 const { notifySupport } = require("../lib/support");
+const { notifyOpenBot } = require("../lib/openbot-quiz");
 const REQUEST_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,253}\.[a-z]{2,}$/i;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -90,6 +92,9 @@ module.exports = async function handler(req, res) {
   const telegram = created && (process.env.SUPPORT_BOT_TOKEN || process.env.SUPPORT_CHAT_ID || process.env.SUPPORT_THREAD_ID)
     ? notifySupport({ answers, whatsapp, email, source }).catch(() => console.error("lead: notification Telegram non confirmée"))
     : Promise.resolve();
+  const openBot = created
+    ? notifyOpenBot({ requestId, whatsapp, email, answers, source, from: body.from, to: body.to })
+    : Promise.resolve();
 
   if (created && process.env.DISCORD_WEBHOOK_URL) {
     try {
@@ -115,6 +120,6 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  await Promise.all([measurement, telegram]);
+  await Promise.all([measurement, telegram, openBot]);
   return saved ? res.status(200).json({ ok: true }) : res.status(502).json({ ok: false, error: "storage" });
 };
