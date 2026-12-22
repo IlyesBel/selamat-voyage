@@ -227,7 +227,7 @@
       var opts = CC.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === S.cc ? " selected" : "") + ">" + esc((regionNames ? regionNames.of(x[0]) : x[0]) + " +" + x[2]) + "</option>"; }).join("");
       return '<div class="ee-done">' +
         '<h2 class="ee-done__title">' + t("Dernière étape : où vous envoyer votre itinéraire ?") + "</h2>" +
-        '<p class="ee-done__text">' + t("Nous vous répondons en français sur WhatsApp avec un itinéraire sur‑mesure et gratuit.") + "</p>" +
+        '<p class="ee-done__text">' + t("Nous vous répondons en français sur WhatsApp avec un itinéraire sur mesure et gratuit.") + "</p>" +
         '<div class="ee-contact"><div class="ee-contact__field"><label for="ee-wa">' + t("Votre numéro WhatsApp") + "</label>" +
         '<div class="ee-phone"><select id="ee-cc" aria-label="' + t("Indicatif du pays") + '">' + opts + "</select>" +
         '<input id="ee-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="' + c[3] + '" value="' + esc(S.wa) + '" required aria-describedby="ee-wa-err ee-phone-help"' + (bad ? ' aria-invalid="true"' : "") + "></div>" +
@@ -313,7 +313,7 @@
       if (mobilePhoto.getAttribute("srcset") !== mobileURL) mobilePhoto.srcset = mobileURL;
     }
     if (photo.getAttribute("src") !== c.photo) photo.src = c.photo;
-    vtitle.textContent = S.dest.length ? t("Votre voyage – ") + destLabel() : t("Votre voyage sur‑mesure");
+    vtitle.textContent = S.dest.length ? t("Votre voyage – ") + destLabel() : t("Votre voyage sur mesure");
     if (i > 0) preloadHighlights();
     var first = body.querySelector(step === "sent" ? "h2" : "button:not(:disabled), input:not(:disabled), select:not(:disabled)");
     if (render.focus && first) first.focus({ preventScroll: true });
