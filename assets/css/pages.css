@@ -24,7 +24,7 @@
 .rich p + p { margin-top: 0; }
 .rich a, .block__text > p a { color: var(--primary); font-weight: 600; text-decoration: underline; }
 .rich b, .rich strong { font-weight: 600; }
-.rich h4 { line-height: 28px; font-weight: 500; letter-spacing: 0.15px; font-variation-settings: var(--vf-title); }
+.rich h4, .rich .sv-plan-title { line-height: 28px; font-weight: 500; letter-spacing: 0.15px; font-variation-settings: var(--vf-title); }
 .rich ul { list-style: disc; padding-left: 16.6px; }
 
 /* ---------- Boutons ---------- */
@@ -113,6 +113,35 @@
 .subnav__cta { display: none; }
 .subnav.is-stuck .subnav__cta { display: block; }
 .subnav__cta .cta-lg__sub { display: none; }
+/* Keep the trip action and country menus within reach, including long labels. */
+@media (max-width: 904.98px) {
+  .subnav .subnav__inner { overflow: visible; padding-inline: 10px; gap: 4px; }
+  .subnav .subnav__items { flex: 1 1 auto; min-width: 0; justify-content: space-evenly; }
+  .subnav .subnav__item { padding-inline: 6px; text-align: center; justify-content: center; white-space: normal; }
+  .subnav .subnav__item--menu.is-ready { padding: 0; }
+  .subnav .subnav__toggle { padding-inline: 6px; white-space: normal; }
+  .subnav .subnav__cta .btn--lg { padding-inline: 14px; }
+}
+@media (max-width: 599.98px) {
+  .subnav .subnav__inner { flex-direction: column; gap: 0; padding-inline: 8px; }
+  .subnav .subnav__items, .subnav .subnav__cta, .subnav .subnav__cta .cta-lg, .subnav .subnav__cta .btn--lg { width: 100%; }
+  .subnav .subnav__item { height: 42px; font-size: 13px; line-height: 16px; padding-inline: 4px; }
+  .subnav .subnav__toggle { padding-inline: 4px; }
+  /* Keep the plan button out of the document flow while the bar sticks. */
+  .subnav + .breadcrumb-wrap { margin-block: 56px 24px; }
+  .subnav .subnav__items { position: relative; z-index: 1; }
+  .subnav .subnav__cta {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    padding: 3px 8px 5px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--surface-container-highest);
+  }
+  body:has(.subnav) #quiz.quiz, body:has(.subnav) .h2s[id] { scroll-margin-top: 100px; }
+}
+/* Leave the focused breadcrumb below the sticky navigation. */
+.subnav + .breadcrumb-wrap a { scroll-margin-block-start: 100px; }
 .subnav__cta .btn--lg { height: 40px; padding: 10px 24px; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-variation-settings: initial; }
 
 /* ---------- Fil d'Ariane ---------- */
@@ -199,7 +228,7 @@
 .tcard__top { display: flex; flex-direction: column; gap: 8px; }
 .tcard__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 500; letter-spacing: 0.15px; font-variation-settings: var(--vf-title); }
 .tcard__meta { display: flex; flex-wrap: wrap; gap: 8px; }
-.tcard__meta > span { display: flex; align-items: center; gap: 8px; color: var(--outline); }
+.tcard__meta > div { display: flex; align-items: center; gap: 8px; color: var(--outline); }
 .tcard__meta svg { font-size: 24px; }
 .tcard__meta p { font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: 0.25px; }
 .tcard__price { color: var(--outline); font-weight: 500; letter-spacing: 0.5px; }
@@ -291,6 +320,7 @@
 .plan__title { margin-bottom: 8px; }
 .plan__more summary { display: flex; align-items: center; padding: 8px 0 16px; color: var(--primary); font-weight: 600; text-decoration: underline; list-style: none; cursor: pointer; }
 .plan__more summary::-webkit-details-marker { display: none; }
+.plan__more[open]>summary>.sv-closed,.plan__more:not([open])>summary>.sv-open { display: none; }
 .plan__chev { font-size: 24px; transform: rotate(-90deg); transition: transform .2s; }
 .plan__more[open] .plan__chev { transform: rotate(0); }
 .plan__content { display: grid; gap: 24px; }
@@ -511,6 +541,17 @@
 .mrow__media { position: relative; width: 50%; flex-shrink: 0; order: 1; aspect-ratio: 480 / 273; }
 .mrow--left .mrow__media { order: 0; }
 .mrow__media img { width: 100%; height: auto; max-height: 100%; object-fit: cover; object-position: top; border-radius: 12px; }
+/* Le calendrier reste lisible sans image, sans script et sans dépendre de la couleur. */
+.mrow__media:has(> .sv-season) { aspect-ratio: auto; min-width: 0; }
+.sv-season { box-sizing: border-box; width: 100%; padding: 16px; border-radius: 12px; background: #f7f4eb; color: #142e28; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; text-align: left; }
+.sv-season strong { display: block; font-size: 17px; line-height: 1.25; margin-bottom: 4px; }
+.sv-season__months { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 4px; margin: 14px 0 12px; }
+.sv-season [data-mo] { border-radius: 6px; padding: 6px 0; font-size: 13px; font-weight: 600; text-align: center; background: #d1eadc; color: #123d32; }
+.sv-season [data-grade="I"] { background: #006747; color: white; }
+.sv-season [data-grade="A"] { background: #e6e1d9; color: #463628; }
+.sv-season [data-mo] b { display: block; color: inherit; font-size: 15px; line-height: 1.15; }
+.sv-season__key { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; font-size: 13px; font-weight: 600; }
+@media (max-width: 359px) { .sv-season { padding: 12px; } .sv-season__months { gap: 3px; } }
 .mrow__text { width: 50%; display: grid; gap: 24px; align-content: start; }
 .mrow__text h4 { font-size: 22px; line-height: 28px; font-weight: 400; }
 .mrow__text p { margin-bottom: 16px; }
@@ -597,7 +638,7 @@
 .xq__cta { align-self: flex-start; }
 @media (max-width: 904.98px) { .mrow__text h2 { font-size: 28px; line-height: 32px; } }
 /* .block__text--headless: no extra margin */
-.rich h4 { font-size: 22px; }
+.rich h4, .rich .sv-plan-title { font-size: 22px; }
 .rimg img { max-height: none; }
 /* barre collante de bas d'écran (aide) */
 .sbar { position: sticky; bottom: 0; left: 0; right: 0; z-index: 10; height: 80px; background: var(--surface); box-shadow: 0 4px 8px 3px #00000026, 0 1px 3px #0000004d; transform: translateY(80px); transition: transform .3s ease; }

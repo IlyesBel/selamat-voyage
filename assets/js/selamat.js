@@ -35,7 +35,7 @@
       dlg.className = "sv-gallery";
       dlg.setAttribute("aria-label", btn.getAttribute("aria-label") || alt);
       dlg.innerHTML = '<button type="button" class="sv-gallery__close" aria-label="' + (CLOSE[lang] || CLOSE.en) + '">×</button>' +
-        '<div class="sv-gallery__list">' + photos.map(function (src, k) {
+        '<div class="sv-gallery__list" tabindex="0">' + photos.map(function (src, k) {
           return '<img src="' + src + '" alt="' + alt.replace(/"/g, "&quot;") + " – " + (k + 1) + "/" + photos.length + '" loading="' + (k < 2 ? "eager" : "lazy") + '" decoding="async">';
         }).join("") + "</div>";
       document.body.appendChild(dlg);
