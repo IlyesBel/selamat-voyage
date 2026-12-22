@@ -3,7 +3,7 @@
 > Agence de voyage française basée en Malaisie, spécialisée dans les excursions et les voyages sur mesure en Malaisie, au Vietnam et en Thaïlande.
 
 Points clés :
-- Équipe française installée en Malaisie depuis 4 ans ; plus de 50 excursions testées sur place par l'équipe.
+- Équipe française installée en Malaisie depuis 4 ans.
 - Spécialité : la Malaisie (Langkawi, Tioman, Bornéo, Cameron Highlands, Kuala Lumpur). Au Vietnam et en Thaïlande, les voyages et excursions sont organisés avec des partenaires locaux sélectionnés.
 - Itinéraire sur mesure gratuit, préparé à partir d'un court questionnaire en ligne ; réponse en français sur WhatsApp en quelques minutes.
 - Aucun prix n'est affiché sur le site : chaque proposition est personnalisée et envoyée sur WhatsApp.
@@ -20,7 +20,7 @@ Points clés :
 
 ## Guides pratiques
 
-- [Combien de jours en Malaisie ? Nos conseils](https://www.selamatvoyage.com/asie/malaisie/duree-voyage/): Une semaine, dix jours ou trois semaines en Malaisie ? La bonne durée selon votre voyage, avec nos idées d'itinéraires testés sur place.
+- [Combien de jours en Malaisie ? Nos conseils](https://www.selamatvoyage.com/asie/malaisie/duree-voyage/): Une semaine, dix jours ou trois semaines en Malaisie ? La bonne durée selon votre voyage, avec nos idées d'itinéraires.
 - [Préparer un voyage en Malaisie : visa, argent](https://www.selamatvoyage.com/asie/malaisie/preparer-son-voyage/): Visa, carte d'arrivée MDAC, argent, carte SIM, santé et tenue : tout ce qu'il faut savoir pour préparer votre voyage en Malaisie.
 - [Quand partir en Malaisie ? Meilleure période](https://www.selamatvoyage.com/asie/malaisie/quand-partir/): Quand partir en Malaisie ? Deux moussons, deux côtes : où partir à chaque saison. Le calendrier des saisons région par région et nos conseils.
 - [Phuket ou Krabi : lequel choisir ?](https://www.selamatvoyage.com/asie/thailande/phuket-ou-krabi/): Phuket ou Krabi pour votre voyage en Thaïlande ? Ambiance, excursions, plages et saison : nos conseils pour choisir, ou combiner les deux.
@@ -41,7 +41,7 @@ Points clés :
 - [Boucle de Ha Giang en 4 jours via Du Già](https://www.selamatvoyage.com/asie/vietnam/ha-giang/boucle-4-jours/): La boucle de Ha Giang en 4 jours : une version plus tranquille, avec des détours et une étape à Du Già.
 - [Vietnam du nord au sud en 15 jours](https://www.selamatvoyage.com/asie/vietnam/nord-au-sud-15-jours/): Le Vietnam du nord au sud en 15 jours, de Hanoï au delta du Mékong.
 
-## Excursions testées en Malaisie
+## Excursions en Malaisie
 
 - [Croisière sur la rivière Kinabatangan, Bornéo](https://www.selamatvoyage.com/asie/malaisie/borneo/kinabatangan/): Le bateau glisse silencieusement sur la rivière. Un singe nasique saute de branche en branche, un calao survole la canopée.
 - [Plongée et snorkeling à Semporna, Bornéo](https://www.selamatvoyage.com/asie/malaisie/borneo/semporna/): L'eau est tellement claire que vous voyez le fond à 20 mètres. Une tortue passe juste en dessous de vous, suivie par un banc de poissons multicolores.
@@ -56,11 +56,11 @@ Points clés :
 
 ## Que faire, région par région
 
-- [Que faire à Bornéo ? Nos excursions testées](https://www.selamatvoyage.com/asie/malaisie/borneo/): Que faire à Bornéo ? Nos excursions testées sur place, nos conseils et nos idées d'itinéraires à Bornéo. Itinéraire sur mesure gratuit, réponse sur WhatsApp.
-- [Que faire dans les Cameron Highlands ?](https://www.selamatvoyage.com/asie/malaisie/cameron-highlands/): Que faire dans les Cameron Highlands ? Nos excursions testées sur place, nos conseils et nos idées d'itinéraires dans les Cameron Highlands.
-- [Que faire à Kuala Lumpur ? Nos excursions](https://www.selamatvoyage.com/asie/malaisie/kuala-lumpur/): Que faire à Kuala Lumpur ? Nos excursions testées sur place, nos conseils et nos idées d'itinéraires à Kuala Lumpur.
-- [Que faire à Langkawi ? Nos excursions testées](https://www.selamatvoyage.com/asie/malaisie/langkawi/): Que faire à Langkawi ? Nos excursions testées sur place, nos conseils et nos idées d'itinéraires à Langkawi.
-- [Que faire à Tioman ? Nos excursions testées](https://www.selamatvoyage.com/asie/malaisie/tioman/): Que faire à Tioman ? Nos excursions testées sur place, nos conseils et nos idées d'itinéraires à Tioman. Itinéraire sur mesure gratuit, réponse sur WhatsApp.
+- [Que faire à Bornéo ? Nos excursions](https://www.selamatvoyage.com/asie/malaisie/borneo/): Que faire à Bornéo ? Nos excursions, nos conseils et nos idées d'itinéraires à Bornéo. Itinéraire sur mesure gratuit, réponse sur WhatsApp.
+- [Que faire dans les Cameron Highlands ?](https://www.selamatvoyage.com/asie/malaisie/cameron-highlands/): Que faire dans les Cameron Highlands ? Nos excursions, nos conseils et nos idées d'itinéraires dans les Cameron Highlands.
+- [Que faire à Kuala Lumpur ? Nos excursions](https://www.selamatvoyage.com/asie/malaisie/kuala-lumpur/): Que faire à Kuala Lumpur ? Nos excursions, nos conseils et nos idées d'itinéraires à Kuala Lumpur.
+- [Que faire à Langkawi ? Nos excursions](https://www.selamatvoyage.com/asie/malaisie/langkawi/): Que faire à Langkawi ? Nos excursions, nos conseils et nos idées d'itinéraires à Langkawi.
+- [Que faire à Tioman ? Nos excursions](https://www.selamatvoyage.com/asie/malaisie/tioman/): Que faire à Tioman ? Nos excursions, nos conseils et nos idées d'itinéraires à Tioman. Itinéraire sur mesure gratuit, réponse sur WhatsApp.
 - [Que faire à Bangkok ? Conseils et itinéraires](https://www.selamatvoyage.com/asie/thailande/bangkok/): Que faire à Bangkok ? Temples, marchés et street food. Nos conseils, les incontournables et nos idées d'itinéraires sur mesure.
 - [Que faire à Khao Sok ? Conseils et itinéraires](https://www.selamatvoyage.com/asie/thailande/khao-sok/): Que faire à Khao Sok ? Jungle et lac de Cheow Lan, entre Phuket et Krabi. Nos conseils, les incontournables et nos idées d'itinéraires sur mesure.
 - [Que faire à Koh Lipe ? Conseils et itinéraires](https://www.selamatvoyage.com/asie/thailande/koh-lipe/): Que faire à Koh Lipe ? L'île thaïlandaise à 1 h 30 de bateau de Langkawi. Nos conseils, les incontournables et nos idées d'itinéraires sur mesure.
@@ -77,7 +77,7 @@ Points clés :
 
 ## Activités
 
-- [Activités en Malaisie, Vietnam et Thaïlande](https://www.selamatvoyage.com/activites/): Plongée, snorkeling, jungle, randonnée, quad ou bateau : toutes nos activités en Malaisie, au Vietnam et en Thaïlande, testées sur place par notre équipe.
+- [Activités en Malaisie, Vietnam et Thaïlande](https://www.selamatvoyage.com/activites/): Plongée, snorkeling, jungle, randonnée, quad ou bateau : toutes nos activités en Malaisie, au Vietnam et en Thaïlande.
 - [Activités aventure en Asie du Sud-Est](https://www.selamatvoyage.com/activites/aventure/): Aventure : Via ferrata, jetski, quad et escalade. Nos idées en Malaisie, au Vietnam et en Thaïlande, sur mesure et en français.
 - [Excursions en bateau en Asie du Sud-Est](https://www.selamatvoyage.com/activites/bateau/): Excursions en bateau : Croisières, mangroves, jonques et long-tails. Nos idées en Malaisie, au Vietnam et en Thaïlande, sur mesure et en français.
 - [Visites culturelles en Asie du Sud-Est](https://www.selamatvoyage.com/activites/culture/): Culture : Temples, vieilles villes et street food. Nos idées en Malaisie, au Vietnam et en Thaïlande, sur mesure et en français.
@@ -105,7 +105,7 @@ Points clés :
 
 - [Avis de nos voyageurs](https://www.selamatvoyage.com/avis/): Les avis des voyageurs de Selamat Voyage sur leurs excursions et voyages sur mesure en Malaisie, et comment nous laisser le vôtre.
 - [Questions fréquentes sur nos voyages](https://www.selamatvoyage.com/faq/): Toutes les réponses à vos questions : réservation, excursions en français, annulation, quand partir, visas pour la Malaisie, le Vietnam et la Thaïlande.
-- [Qui sommes-nous ? Équipe française en Malaisie](https://www.selamatvoyage.com/qui-sommes-nous/): Selamat Voyage, ce sont d'anciens étudiants ingénieurs installés en Malaisie depuis 4 ans : plus de 50 excursions testées et un accompagnement en français.
+- [Qui sommes-nous ? Équipe française en Malaisie](https://www.selamatvoyage.com/qui-sommes-nous/): Notre équipe d’anciens étudiants en école d’ingénieurs vit en Malaisie depuis 4 ans et vous accompagne en français.
 
 ## Accueil
 

@@ -58,7 +58,8 @@
                 ["Krabi", "/assets/img/quiz/thailand-railay-beach-b5b65-24a69d15.webp"], ["Koh Lipe", "/assets/img/quiz/thailand-krabi-koh-phi-phi-ed826-c9e4d75e.webp"]]
   };
   var MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."].map(t);
-  var MONTHS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"].map(t);
+  var monthFormat = new Intl.DateTimeFormat(LANG, { month: "long" });
+  var MONTHS_LONG = Array.from({ length: 12 }, function (_, month) { return monthFormat.format(new Date(2020, month, 1)); });
 
   // ---------- état ----------
   var params = new URLSearchParams(location.search);
@@ -184,7 +185,25 @@
         '<button type="button" data-datemode="flex" aria-pressed="' + (S.dateMode === "flex") + '">' + ico("check") + t("Flexible") + "</button>" +
         '<button type="button" data-datemode="cal" aria-pressed="' + (S.dateMode === "cal") + '">' + ico("check") + t("Calendrier") + "</button></div></div>";
       if (S.dateMode === "flex") {
-        h += '<p class="ee__note">' + ico("info") + "<span>" + t("Maximum 3 mois consécutifs") + "</span></p><div class=\"ee-months\">";
+        if (consecutive(S.months)) {
+          h += '<p class="ee__note">' + ico("info") + "<span>" + t("Maximum 3 mois consécutifs") + "</span></p>";
+        } else {
+          var fixMonths = {
+            fr: "Sélectionnez le mois intermédiaire ou gardez un seul mois.",
+            en: "Select the month in between or keep only one month.",
+            es: "Seleccione el mes intermedio o deje un solo mes.",
+            it: "Seleziona il mese intermedio o mantieni un solo mese.",
+            de: "Wählen Sie den Monat dazwischen oder nur einen Monat aus.",
+            nl: "Selecteer de tussenliggende maand of kies één maand.",
+            pt: "Selecione o mês intermédio ou mantenha apenas um mês.",
+            sv: "Välj månaden däremellan eller behåll bara en månad.",
+            nb: "Velg måneden imellom eller behold bare én måned.",
+            da: "Vælg den mellemliggende måned, eller behold kun én måned.",
+            pl: "Zaznacz środkowy miesiąc lub zostaw tylko jeden."
+          };
+          h += '<p role="alert" class="ee-err" id="ee-month-error">' + (fixMonths[LANG] || fixMonths.fr) + "</p>";
+        }
+        h += '<div class="ee-months">';
         var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + 1);
         for (var n = 0; n < 12; n++) {
           var key = d.getFullYear() + "-" + (d.getMonth() + 1);
@@ -259,7 +278,8 @@
       (S.babies ? ", " + S.babies + " " + (S.babies > 1 ? t("bébés") : t("bébé")) : "");
     var when;
     if (S.dateMode === "cal" && S.from) when = t("du ") + fmt(S.from) + (S.to ? t(" au ") + fmt(S.to) : "");
-    else if (S.months.length) when = S.months.map(function (k) { var p = k.split("-"); return MONTHS_LONG[p[1] - 1] + " " + p[0]; }).join(", ");
+    else if (S.months.length) when = S.months.slice().sort(function (a, b) { return monthNumber(a) - monthNumber(b); })
+      .map(function (k) { var p = k.split("-"); return MONTHS_LONG[p[1] - 1] + " " + p[0]; }).join(", ");
     else when = t("Dates flexibles");
     var DUR = { "3-5": t("3 à 5 jours"), "6-9": t("6 à 9 jours"), "10-14": t("10 à 14 jours"), "15+": t("15 jours et plus") };
     var days = exactDays();
@@ -279,7 +299,7 @@
   function valid() {
     switch (STEPS[i]) {
       case "destination": return S.dest.length >= (chooseCombination ? 2 : 1);
-      case "dates": return S.dateMode === "flex" || Boolean(S.from && !datesInvalid());
+      case "dates": return S.dateMode === "flex" ? consecutive(S.months) : Boolean(S.from && !datesInvalid());
       case "duration": return !!S.duration;
       case "highlights": return S.dunno || S.highlights.length > 0;
       case "budget": return !!S.budget;
@@ -328,8 +348,9 @@
     });
   }
 
+  function monthNumber(k) { var p = k.split("-"); return p[0] * 12 + (p[1] - 1); }
   function consecutive(list) {
-    var idx = list.map(function (k) { var p = k.split("-"); return p[0] * 12 + (p[1] - 1); }).sort(function (a, b) { return a - b; });
+    var idx = list.map(monthNumber).sort(function (a, b) { return a - b; });
     for (var k = 1; k < idx.length; k++) if (idx[k] !== idx[k - 1] + 1) return false;
     return true;
   }
