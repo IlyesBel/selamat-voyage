@@ -69,10 +69,16 @@ module.exports = async function handler(req, res) {
 
     const from = process.env.NEWSLETTER_FROM;
     if (from && !already) {
-      const mail = await resend("/emails", {
-        from, to: [email], subject: welcomeSubject(body.lang), html: welcomeEmail(body.lang),
-      }, key);
-      if (!mail.ok) console.error("newsletter: e-mail de bienvenue non envoyé", mail.status, mail.data && mail.data.message);
+      // Le contact est déjà inscrit. Une coupure lors de l’envoi facultatif ne doit pas
+      // annuler en apparence cette inscription ou inciter à la soumettre une seconde fois.
+      try {
+        const mail = await resend("/emails", {
+          from, to: [email], subject: welcomeSubject(body.lang), html: welcomeEmail(body.lang),
+        }, key);
+        if (!mail.ok) console.error("newsletter: e-mail de bienvenue non envoyé", mail.status);
+      } catch (_) {
+        console.error("newsletter: envoi de bienvenue interrompu après inscription");
+      }
     }
     return res.status(200).json({ ok: true, already });
   } catch (err) {
