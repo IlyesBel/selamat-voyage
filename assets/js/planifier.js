@@ -44,18 +44,18 @@
 
   // ---------- données ----------
   var COUNTRIES = {
-    malaisie: { name: t("Malaisie"), photo: IMG + "malaisie-paysage-w1080.webp", thumb: IMG + "tioman-snorkeling-w500.webp" },
-    vietnam: { name: t("Vietnam"), photo: IMG + "vietnam/ha-giang-2-w1080.webp", thumb: IMG + "vietnam/ha-giang-2-w500.webp" },
-    thailande: { name: t("Thaïlande"), photo: TL + "thailand-krabi-maya-bay-1b154-w1080.webp", thumb: TL + "thailand-ang-thong-marine-nationalpark-b46f9-w480.webp" }
+    malaisie: { name: t("Malaisie"), photo: IMG + "malaisie-paysage-w1080.webp", thumb: "/assets/img/quiz/tioman-snorkeling-12ae4e76.webp" },
+    vietnam: { name: t("Vietnam"), photo: IMG + "vietnam/ha-giang-2-w1080.webp", thumb: "/assets/img/quiz/ha-giang-2-103e33b1.webp" },
+    thailande: { name: t("Thaïlande"), photo: TL + "thailand-krabi-maya-bay-1b154-w1080.webp", thumb: "/assets/img/quiz/thailand-ang-thong-marine-nationalpark-b46f9-c1259fa2.webp" }
   };
   var HIGHLIGHTS = {
-    malaisie: [["Langkawi", IMG + "langkawi-skycab-w500.webp"], ["Tioman", IMG + "tioman-snorkeling-2-w500.webp"],
-               [t("Semporna (Bornéo)"), IMG + "borneo-semporna-w500.webp"], [t("Kinabatangan (Bornéo)"), IMG + "borneo-kinabatangan-w500.webp"],
-               ["Cameron Highlands", IMG + "cameron-the-w500.webp"], [t("Kuala Lumpur et Kuala Gandah"), IMG + "kuala-gandah-elephants-w500.webp"]],
-    vietnam: [[t("Boucle de Ha Giang"), IMG + "vietnam/ha-giang-2-w500.webp"], ["Mui Né", IMG + "vietnam/mui-ne-1-w500.webp"],
-              [t("Baie d'Halong"), IMG + "vietnam/halong-3-w500.webp"], ["Hội An", IMG + "vietnam/hoi-an-4-w500.webp"]],
-    thailande: [["Koh Samui", TL + "thailand-ang-thong-marine-nationalpark-b46f9-w480.webp"], ["Phuket", TL + "tha-phuket-w600.webp"],
-                ["Krabi", TL + "thailand-railay-beach-b5b65-w800.webp"], ["Koh Lipe", TL + "thailand-krabi-koh-phi-phi-ed826-w480.webp"]]
+    malaisie: [["Langkawi", "/assets/img/quiz/langkawi-skycab-ec75d6b8.webp"], ["Tioman", "/assets/img/quiz/tioman-snorkeling-2-bd033613.webp"],
+               [t("Semporna (Bornéo)"), "/assets/img/quiz/borneo-semporna-44036a02.webp"], [t("Kinabatangan (Bornéo)"), "/assets/img/quiz/borneo-kinabatangan-a6528f32.webp"],
+               ["Cameron Highlands", "/assets/img/quiz/cameron-the-87dd3d75.webp"], [t("Kuala Lumpur et Kuala Gandah"), "/assets/img/quiz/kuala-gandah-elephants-f610cc35.webp"]],
+    vietnam: [[t("Boucle de Ha Giang"), "/assets/img/quiz/ha-giang-2-103e33b1.webp"], ["Mui Né", "/assets/img/quiz/mui-ne-1-33bd55ba.webp"],
+              [t("Baie d'Halong"), "/assets/img/quiz/halong-3-eb67c535.webp"], ["Hội An", "/assets/img/quiz/hoi-an-4-e98452d3.webp"]],
+    thailande: [["Koh Samui", "/assets/img/quiz/thailand-ang-thong-marine-nationalpark-b46f9-c1259fa2.webp"], ["Phuket", "/assets/img/quiz/tha-phuket-24a0c31d.webp"],
+                ["Krabi", "/assets/img/quiz/thailand-railay-beach-b5b65-24a69d15.webp"], ["Koh Lipe", "/assets/img/quiz/thailand-krabi-koh-phi-phi-ed826-c9e4d75e.webp"]]
   };
   var MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."].map(t);
   var MONTHS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"].map(t);
@@ -315,7 +315,7 @@
     if (photo.getAttribute("src") !== c.photo) photo.src = c.photo;
     vtitle.textContent = S.dest.length ? t("Votre voyage – ") + destLabel() : t("Votre voyage sur‑mesure");
     if (i > 0) preloadHighlights();
-    var first = body.querySelector(step === "sent" ? "h2" : "button, input");
+    var first = body.querySelector(step === "sent" ? "h2" : "button:not(:disabled), input:not(:disabled), select:not(:disabled)");
     if (render.focus && first) first.focus({ preventScroll: true });
     render.focus = true;
   }
@@ -388,6 +388,7 @@
     }
     i = STEPS.indexOf("sent");
     render();
+    if (revealShortStep()) return;
     var box = host || document.getElementById("ee");
     if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: "smooth" });
   }
@@ -435,8 +436,20 @@
       (b.dataset.month && body.querySelector('[data-month="' + b.dataset.month + '"]')) ||
       (b.dataset.datemode && body.querySelector('[data-datemode="' + b.dataset.datemode + '"]')) ||
       (b.hasAttribute("data-dunno") && body.querySelector("[data-dunno]"));
+    // À la borne, la commande activée devient indisponible. Garder le clavier sur le même compteur.
+    if (again && again.disabled && b.dataset.count) {
+      again = again.closest(".ee-counter__ctrl").querySelector("button:not(:disabled)");
+    }
     if (again && !again.disabled) again.focus({ preventScroll: true });
   });
+  // Un écran court ne doit pas revenir sur le bandeau et la photo à chaque étape.
+  function revealShortStep() {
+    if (host || !matchMedia("(max-width: 904px) and (max-height: 600px)").matches) return false;
+    var motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    body.scrollIntoView({ block: "start", behavior: motion });
+    return true;
+  }
+
   // État du numéro : bouton d'envoi actif seulement si le numéro est complet ; message d'aide affiché après la saisie
   // (en quittant le champ ou en essayant d'envoyer), et retiré dès que le numéro devient valide.
   function phoneState(show) {
@@ -491,6 +504,7 @@
     track("quiz_answered", { step: STEPS[i], step_index: i + 1 });
     i += STEPS[i] === "dates" && exactDays() ? 2 : 1;
     render();
+    if (revealShortStep()) return;
     if (!host) window.scrollTo({ top: 0, behavior: "smooth" });
     else if (document.getElementById("ee").getBoundingClientRect().top < 0) document.getElementById("ee").scrollIntoView({ behavior: "smooth" });
   });
@@ -498,6 +512,7 @@
     if (i === 0) return;
     i -= STEPS[i] === "highlights" && exactDays() ? 2 : 1;
     render();
+    revealShortStep();
   });
 
   // Sur les pages avec la section, les liens « Je planifie mon voyage » (/planifier/…) y mènent directement,
@@ -521,9 +536,15 @@
     });
   }
 
-  var fab = document.querySelector(".wa-fab"), form = document.getElementById("ee");
-  if (fab && form && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (en) { fab.classList.toggle("wa-fab--away", en[0].isIntersecting); }, { threshold: 0.1 }).observe(form);
+  // Sur mobile, la carte autonome est en display:contents (sans boîte à observer).
+  var fab = document.querySelector(".wa-fab"), sticky = document.querySelector("[data-tsticky]");
+  var region = host || document.querySelector(".ee-page main") || document.getElementById("ee");
+  if ((fab || sticky) && region && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      var visible = entries[0].isIntersecting;
+      if (fab) fab.classList.toggle("wa-fab--away", visible);
+      if (sticky) sticky.classList.toggle("tsticky--quiz", visible);
+    }).observe(region);
   }
 
   render.focus = false;

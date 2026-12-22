@@ -30,3 +30,111 @@
 @media (max-width: 400px) {
   body:has(.hcta a[href*="wa.me/"]) .wa-fab { display: none; }
 }
+
+/* Correctifs d’affichage communs. Ces règles prolongent les styles déjà intégrés aux pages. */
+/* groupe: navigation */
+.nav__item--mega.is-dismissed > .mega { display: none; }
+.nav__mega-group { margin-inline: 0; }
+.nav > .langs--header { align-self: center; }
+.nav .mega__grid { max-width: 100%; }
+@media (max-width: 904.98px) {
+  .nav > .langs--header { position: relative; inset: auto; transform: none; margin-inline: auto 8px; }
+  .nav__burger { flex: none; order: 1; }
+  .nav > .langs--header .langs__menu { right: -12px; }
+}
+@media (min-width: 905px) and (max-width: 1160px) {
+  .nav { padding-inline: 16px; }
+  .nav__menu, .nav__actions { gap: 6px; }
+  .nav__link > span { padding-inline: 8px; }
+  .nav__link--expert { padding-inline: 3px; }
+  .nav__link--expert > span { padding-inline: 0; }
+  .nav__actions .btn { padding-inline: 12px; }
+  .nav > .langs--header { margin-inline-start: 4px; }
+  .nav .langs--header .market { padding-inline: 6px; }
+  .nav .langs__globe { display: none; }
+}
+/* groupe: sous-navigation */
+.subnav__cta { flex: none; }
+.subnav__cta .cta-lg .btn, .subnav__cta .cta-lg .btn__label { white-space: nowrap; }
+.subnav__item--menu.is-ready { padding: 0; }
+.subnav__toggle { color: inherit; font: inherit; letter-spacing: inherit; height: 100%; padding-inline: 20px; white-space: nowrap; cursor: pointer; }
+.subnav__toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
+.subnav__item--menu.is-ready .subnav__menu { display: none; }
+.subnav__item--menu.is-open .subnav__menu { display: flex; }
+.subnav__menu { white-space: normal; max-width: calc(100vw - 32px); max-height: min(60vh, 23rem); overflow-y: auto; }
+@media (max-width: 904.98px) {
+  .subnav__item--menu { position: static; }
+  .subnav__menu { left: 16px; }
+}
+/* groupe: questionnaire */
+/* Le picture de hauteur automatique agrandissait le fond au-delà du formulaire. */
+.lead__bg { overflow: hidden; }
+.lead__bg > picture { height: 100%; width: 100%; }
+.lead__shade { background: rgba(0, 0, 0, .56); }
+@media (max-width: 904px) {
+  .ee__visual::after { background: linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .46) 20%, rgba(0, 0, 0, .58) 100%); }
+  .ee-page .ee__foot { z-index: 2; }
+}
+@media (max-width: 370px) {
+  .ee-page .ee__visual-title { font-size: 24px; line-height: 30px; }
+}
+@media (max-width: 904px) and (max-height: 480px) {
+  .ee-page .ee__visual { height: auto; }
+  .ee-page .ee__visual::after { background: rgba(0, 0, 0, .57); }
+  .ee-page .ee__visual-title { position: relative; inset: auto; padding: 6px 16px; font-size: 20px; line-height: 26px; }
+  .ee-page .ee__body { padding-top: 12px; }
+}
+.ee-phone { flex-wrap: wrap; }
+.ee-phone select { width: auto; min-width: min(100%, 14rem); max-width: 100%; flex: 1 1 auto; }
+.ee-phone input { flex: 1 1 12rem; }
+.wa-fab.wa-fab--away, .tsticky.tsticky--quiz { visibility: hidden; pointer-events: none; }
+.ee-page ~ aside .wa-fab { bottom: 104px; }
+@media (max-width: 904px) { .ee-page ~ aside .wa-fab { display: none; } }
+/* groupe: commun */
+.tcard__media .tcard__nav:focus-visible { opacity: 1; outline: 3px solid var(--primary); outline-offset: 2px; }
+.tcard__dot:focus-visible { outline: 2px solid var(--white); outline-offset: -3px; box-shadow: 0 0 0 2px var(--primary); }
+.tcard__dot::before { box-shadow: 0 0 0 1px #0007; }
+.tcard__dot.is-active::before { inset: 6px; }
+.chero__content .cta-lg { width: max-content; max-width: 100%; }
+.feature__text, .mrow__text, .block__text, .cta-lg, .cta-lg__sub, .tcardhead__main, .tlayout__main, .tside { min-width: 0; overflow-wrap: anywhere; }
+html .feature__text > :is(h3, p) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 370px) {
+  .feature { gap: 12px; }
+  .feature img { width: 72px; height: 72px; }
+  html[lang="de"] .feature__text > h3 { font-size: 19px; line-height: 25px; }
+  html[lang="de"] .h2 { font-size: 30px; line-height: 38px; }
+}
+.feature__text, .block__text { hyphens: auto; }
+.mrow__text { grid-template-columns: minmax(0, 1fr); }
+.mrow__text .btn, .cta-lg .btn, .tprice__row .btn, .tsticky .btn { min-width: 0; max-width: 100%; min-height: 40px; height: auto; white-space: normal; }
+.mrow__text .btn__label, .cta-lg .btn__label, .tprice__row .btn__label, .tsticky .btn__label { min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+.mhero__cta { width: max-content; max-width: 100%; }
+.mhero__cta .btn { white-space: normal; }
+/* groupe: excursion */
+.sv-gallery__list:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.tcardhead__tags { flex-wrap: wrap; gap: 8px 12px; }
+.tmeta__item, .ttag { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.tmeta__item svg, .ttag svg { flex: none; }
+.ttag { min-height: 32px; height: auto; }
+.tprice__row { flex-wrap: wrap; align-items: center; }
+.tprice__row > div { max-width: 100%; flex: 1 1 12rem; }
+.tprice__row .btn { flex: 1 1 18rem; padding-inline: 16px; }
+.tsticky__inner { min-height: 72px; height: auto; padding-block: 8px; }
+.tsticky__price { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 904.98px) {
+  .tcardhead { grid-template-columns: minmax(0, 1fr); }
+  .tcardhead__cta .btn { padding-inline: 16px; }
+}
+@media (max-width: 599.98px) {
+  .mhero__cta { width: 100%; }
+  .tsticky__inner { gap: 10px; }
+  .tsticky__price { flex: 0 1 32%; }
+  .tsticky .btn { flex: 1 1 63%; padding-inline: 12px; }
+}
+/* groupe: accueil */
+.exp-card img { object-fit: cover; }
+.exp-card__overlay { top: auto; background-image: linear-gradient(transparent, rgba(0, 0, 0, .56) 48px, rgba(0, 0, 0, .94) 100%); }
+.exp-card:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.marquee__pause { position: absolute; z-index: 3; right: 12px; top: 12px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--outline-variant); background: var(--surface); color: var(--primary); font-size: 18px; line-height: 1; font-weight: 700; cursor: pointer; box-shadow: 0 2px 5px #0002; }
+.marquee__pause:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 370px) { .tile__label { padding-inline: 7px; font-size: 11px; letter-spacing: 0; overflow-wrap: anywhere; } }
