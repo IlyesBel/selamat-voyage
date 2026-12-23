@@ -2458,6 +2458,18 @@ body:has(.tsticky) .wa-fab { display: none; }
 <style>
 @media (min-width:1280px) { .guide__grid.guide__grid--four { grid-template-columns:repeat(4,minmax(0,1fr)); } .guide__grid--four .pcard__media img { aspect-ratio:1.5!important; height:auto; object-fit:cover; } .guide__grid--four .pcard__title { text-wrap:balance; } }
 </style>
+<style>
+.sg-directory { margin-top:26px; padding:4px 0; color:#1b1c17; border-block:1px solid #bec9c1; }
+.sg-directory summary { color:#085f68; display:list-item; list-style:disclosure-closed inside; padding:16px 4px; font-size:18px; line-height:1.4; font-weight:600; cursor:pointer; }
+.sg-directory[open] summary { list-style:disclosure-open inside; }
+.sg-directory>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:8px 4px 22px; }
+.sg-directory h3 { font-size:18px; font-weight:600; line-height:1.4; margin-bottom:6px; }
+.sg-directory ul { list-style:none; padding:0; margin:0; }
+.sg-directory a { scroll-margin-block:110px; display:inline-block; padding:8px 0; color:#085f68; text-decoration:underline; text-underline-offset:3px; font-size:16px; line-height:1.45; overflow-wrap:anywhere; }
+.sg-directory a:hover { text-decoration-thickness:2px; }
+.sg-directory :focus-visible { outline:3px solid #a4410a; outline-offset:3px; }
+@media(max-width:740px){.sg-directory>div {grid-template-columns:minmax(0,1fr);gap:16px;}.sg-directory a {padding:10px 0;}.sg-directory summary {font-size:17px;}}
+</style>
 </head>
 <body>
 <div class="page page--inner">
@@ -2852,6 +2864,7 @@ body:has(.tsticky) .wa-fab { display: none; }
 <section class="block">
 <h2 class="h2s">Nos guides</h2>
 <div class="guide__grid guide__grid--four"><div class="pcard pcard--landscape"><a href="/asie/thailande/quand-partir/"><div class="pcard__media"><img alt="" decoding="async" fetchpriority="low" loading="lazy" src="/assets/img/content/vue-aerienne-koh-phi-phi-don-thailandetcg-9a8cd-w480.webp" style="aspect-ratio:auto 480/359"/></div><div class="pcard__body"><div><p class="pcard__cat">Guide de voyage</p><h3 class="pcard__title">Quand partir en Thaïlande ?</h3></div></div></a></div><div class="pcard pcard--landscape"><a href="/asie/thailande/koh-samui/"><div class="pcard__media"><img alt="" decoding="async" fetchpriority="low" loading="lazy" src="/assets/img/content/thailand-ang-thong-marine-nationalpark-b46f9-w480.webp" style="aspect-ratio:auto 480/320"/></div><div class="pcard__body"><div><p class="pcard__cat">Guide de voyage</p><h3 class="pcard__title">Que faire à Koh Samui ?</h3></div></div></a></div><div class="pcard pcard--landscape"><a href="/asie/thailande/phuket-ou-krabi/"><div class="pcard__media"><img alt="" decoding="async" fetchpriority="low" loading="lazy" src="/assets/img/content/thailand-railay-beach-b5b65-w800.webp" style="aspect-ratio:auto 800/534"/></div><div class="pcard__body"><div><p class="pcard__cat">Guide de voyage</p><h3 class="pcard__title">Phuket ou Krabi ?</h3></div></div></a></div><div class="pcard pcard--landscape"><a href="/asie/thailande/excursions-sud-thailande/"><div class="pcard__media"><img alt="" decoding="async" fetchpriority="low" loading="lazy" src="/assets/img/content/donald-duck-bay-similan-islands-thailand-f4cc7-w480.webp" style="aspect-ratio:auto 480/270"/></div><div class="pcard__body"><div><p class="pcard__cat">Guide de voyage</p><h3 class="pcard__title">9 sorties dans le sud de la Thaïlande</h3></div></div></a></div></div>
+<details class="sg-directory"><summary>Les 9 guides du Sud par lieu de départ</summary><div><div><h3>Depuis Phuket</h3><ul><li><a href="/asie/thailande/excursions-sud-thailande/racha-coral-catamaran/">Racha et Coral en catamaran</a></li><li><a href="/asie/thailande/excursions-sud-thailande/james-bond-phang-nga-canoe/">James Bond Island et canoë</a></li><li><a href="/asie/thailande/excursions-sud-thailande/phang-nga-bateau-prive/">Phang Nga en bateau privé</a></li><li><a href="/asie/thailande/excursions-sud-thailande/similan-snorkeling/">Snorkeling aux îles Similan</a></li><li><a href="/asie/thailande/excursions-sud-thailande/rafting-quad-tyrolienne/">Rafting, quad et tyrolienne</a></li></ul></div><div><h3>Depuis Krabi</h3><ul><li><a href="/asie/thailande/excursions-sud-thailande/ao-thalane-kayak/">Kayak à Ao Thalane</a></li><li><a href="/asie/thailande/excursions-sud-thailande/emerald-pool-sources-chaudes/">Emerald Pool et sources chaudes</a></li><li><a href="/asie/thailande/excursions-sud-thailande/koh-hong-collectif/">Koh Hong en bateau collectif</a></li></ul></div><div><h3>Depuis Koh Samui</h3><ul><li><a href="/asie/thailande/excursions-sud-thailande/safari-jungle-4x4-prive/">Safari privé en 4×4</a></li></ul></div></div></details>
 </section>
 <section class="block faq">
 <h2 class="h2s">Questions fréquentes</h2>
